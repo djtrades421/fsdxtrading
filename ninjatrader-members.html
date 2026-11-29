@@ -165,8 +165,9 @@
       <nav class="nt-tabs" aria-label="NinjaTrader hub sections">
         <div class="max-w-5xl mx-auto nt-tabrow" role="tablist">
           <button type="button" role="tab" data-tab="setup">Knightfall setup</button>
+          <button type="button" role="tab" data-tab="kfpanel">KF Panel</button>
           <button type="button" role="tab" data-tab="settings">Knightfall settings</button>
-          <button type="button" role="tab" data-tab="dashboard">Knightfall dashboard</button>
+          <button type="button" role="tab" data-tab="dashboard">Dashboard rows</button>
           <button type="button" role="tab" data-tab="volume">Volume</button>
           <button type="button" role="tab" data-tab="raven">Raven</button>
           <button type="button" role="tab" data-tab="help">Troubleshooting</button>
@@ -183,7 +184,7 @@
                 <li><a href="#s1"><span class="n">01</span><b>Install</b><span>Download the zip. Tools &rarr; Import &rarr; NinjaScript Add-On. Restart.</span></a></li>
                 <li><a href="#s2"><span class="n">02</span><b>Chart settings</b><span>Merge non back adjusted. 5 min, Last, 365 days, ETH. Save as default.</span></a></li>
                 <li><a href="#s3"><span class="n">03</span><b>Add the strategy</b><span>Check Variant, Risk, DLL, Auto Trade, Account. Enable. Save workspace.</span></a></li>
-                <li><a href="#s7"><span class="n">04</span><b>Check and go live</b><span>Dashboard clean. Watch it on Sim first. Then live.</span></a></li>
+                <li><a href="#s7"><span class="n">04</span><b>Check and go live</b><span>KF Panel clean. Watch it on Sim first. Then live.</span></a></li>
               </ol>
 
               <div class="nt-card" id="need">
@@ -249,9 +250,9 @@
                 <ol class="nt-steps">
                   <li><b>Save the Data Series as your default.</b> In the Data Series window, click <b>preset</b> at the bottom right → <b>Save as default</b>. New 5-minute charts now open with 365 days and ETH.</li>
                   <li><b>Save the workspace.</b> After the strategy is added (step 3), go to <b>Control Center → Workspaces → Save Workspace</b>. NinjaTrader reopens this chart with these settings next time.</li>
-                  <li>Each new session, glance at the dashboard. If it shows a red <b>WARMING UP</b> or ETH warning, the chart isn't on these settings.</li>
+                  <li>Each new session, glance at the KF Panel. If it shows a red <b>WARMING UP</b> or ETH warning, the chart isn't on these settings.</li>
                 </ol>
-                <p class="nt-p mt-3"><b>Why 365 days:</b> the strategy reads a 4-hour trend, a 5-day ORB average and a 14-day volatility average. A short chart gives wrong grades and targets. The dashboard shows <b>WARMING UP</b> in red until enough history loads.</p>
+                <p class="nt-p mt-3"><b>Why 365 days:</b> the strategy reads a 4-hour trend, a 5-day ORB average and a 14-day volatility average. A short chart gives wrong grades and targets. The KF Panel shows <b>WARMING UP</b> in red until enough history loads.</p>
               </div>
 
               <div class="nt-card" id="s3">
@@ -269,26 +270,201 @@
                       <li><b>Auto Trade</b>: <b>on</b> = it places and manages the trades for you. <b>Off</b> = signals only (popup and sound with direction, grade, contracts, entry, stop and TP1), and you place the trade yourself.</li>
                       <li><b>Account</b>: the exact account it will trade. Use <span class="nt-code">Sim101</span> first. On a fleet, double-check you picked the right one.</li>
                     </ul></li>
-                  <li>Leave <b>Start behavior</b> on <b>Wait until flat</b>. If you enable it mid-session, it waits instead of jumping into a trade already running.</li>
+                  <li><b>Start behavior</b>: leave it as it loads. From v1.4.13 Knightfall sets it each time it starts: <b>Wait until flat</b> when the account is flat, so it never jumps into a trade already running, and <b>Immediately submit</b> when you&rsquo;re in a position, so your live stop and target stay. <a href="#kfp-restart" class="text-green-400 font-bold">More &rarr;</a></li>
                   <li>Scroll to the bottom of the settings. Tick <b>Enabled</b>, then click <b>OK</b>. Leave the rest of the NinjaTrader defaults (Calculate, Order handling) as they are.
                     <div class="nt-shot" data-shot="nt-strategy-enabled"><img src="nt-strategy-enabled.webp" alt="Bottom of the strategy settings: Start behavior Wait until flat, Enabled ticked" loading="lazy" width="454" height="542" style="max-width:min(100%,400px)"></div></li>
                   <li><b>Save your workspace</b>: Control Center → Workspaces → Save Workspace. The chart, its data settings and the strategy reload together next time.</li>
                 </ol>
                 <p class="nt-p">Changing settings restarts the strategy. If the chart markings disappear, open Strategies and check <b>Enabled</b> is still ticked.</p>
                 <p class="nt-p mt-2"><b>Want alerts on your phone?</b> Optional: <a href="#discord" class="text-green-400 font-bold">set up Discord alerts &rarr;</a></p>
-                <p class="nt-p mt-2"><b>One strategy per account.</b> Don't place manual trades on an account it's trading. For several accounts, enable it on each one or use a trade copier.</p>
+                <p class="nt-p mt-2"><b>One strategy per account.</b> Don't place trades by hand while it's in a trade. To trade a setup it passed on, use <a href="#kfp-take" class="text-green-400 font-bold">TAKE on the KF Panel</a>: it keeps the strategy's stop and targets. For several accounts, enable it on each one or use a trade copier.</p>
               </div>
 
               <div class="nt-card" id="s7">
                 <h3 class="text-base font-black text-white mb-3">4. Check and go live</h3>
                 <ul class="nt-steps">
-                  <li><b>Check the dashboard:</b> v1.4.12 in the header, your variant and risk in the config strip, the right account, and no red warning rows. <a href="#dashboard" class="text-green-400 font-bold">Reading the dashboard &rarr;</a></li>
+                  <li><b>Check the KF Panel</b> on the right of the chart: v1.4.13 in the header, your variant and risk under it, the right account above Day P&amp;L, <b>AUTO</b> (or MANUAL if you chose signals only), and no red warning rows. <a href="#kf-panel" class="text-green-400 font-bold">Using the KF Panel &rarr;</a></li>
                   <li><b>Run it on Sim101 first</b> for at least a few sessions. Check entries, stops, targets and the 3:30 PM flatten.</li>
                   <li><b>Keep NinjaTrader running and connected</b> during the session. It only manages trades while it's running. A VPS is recommended.</li>
                   <li><b>Built-in safety:</b> flattens at 3:30 PM CT (and before half-day closes), NinjaTrader's session-close exit runs as a backup, and if an order is rejected it cancels, flattens, turns itself off and alerts you.</li>
                   <li><b>Rollover:</b> a red <b>ROLLOVER</b> warning shows about 8 days before expiry. Switch the chart to the next contract month and re-enable.</li>
                   <li><b>You're responsible for your account.</b> Watch it, especially the first weeks. Check your prop firm's rules on automation before running it there.</li>
                 </ul>
+              </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="kf-panel" class="nt-panel py-10 md:py-12 px-6 md:px-12" data-panel="kfpanel">
+        <div class="max-w-5xl mx-auto">
+          <h2 class="text-lg md:text-xl font-black text-white">KF Panel <span class="text-xs font-bold text-green-400 align-middle">v1.4.13+</span></h2>
+          <p class="text-xs text-zinc-500 mt-1">Trade management beside your chart. Every button, what it does, and what it won&rsquo;t do. NinjaTrader 8 only.</p>
+          <div class="space-y-5 mt-6">
+              <div class="nt-card" id="kfp-overview">
+                <h3 class="text-base font-black text-white mb-2">What it is</h3>
+                <ul class="nt-steps">
+                  <li>A side panel docked on the right of the chart, like Chart Trader. <b>On by default</b> from v1.4.13.</li>
+                  <li>It shows everything the dashboard showed, plus your day and the trade controls, in one column.</li>
+                  <li>The on-chart dashboard is <b>off by default</b> now. Want both? Turn on <b>9. Dashboard &rarr; Show Dashboard</b>.</li>
+                  <li><b>Controls work live only</b>: Sim, live and Playback. Historical bars and backtests never see them, so backtests don&rsquo;t change.</li>
+                  <li><b>Nothing in the system changed.</b> Entries, stops, targets and sizing are the same as v1.4.12. The panel only adds ways for you to step in.</li>
+                </ul>
+                <div class="grid md:grid-cols-2 gap-4 mt-3 items-start">
+                  <div class="nt-shot" data-shot="kf-panel-trade"><img src="kf-panel-trade.webp" alt="KF Panel during a V2 short: Day P&amp;L, loss limit and trades, AUTO, LOOKING FOR IN TRADE, market context, bear breakout graded B+, orders, stop tools with the trail running, next breakout only, and FLATTEN ALL" loading="lazy" width="286" height="1069" style="max-width:min(100%,300px);width:100%"></div>
+                  <div>
+                    <div class="nt-scroll">
+                      <table class="nt-table">
+                        <tr><th>Section</th><th>What it shows</th></tr>
+                        <tr><td>Header</td><td>Version, variant, Risk Profile, and <b class="text-white">FS</b> when Flag Sizing is on</td></tr>
+                        <tr><td>Day P&amp;L</td><td>The account, today&rsquo;s P&amp;L, open P&amp;L and position, e.g. <span class="nt-code">SHORT 1c @ 27171.25</span> or FLAT</td></tr>
+                        <tr><td>Loss limit &middot; Trades</td><td>Closed loss today against your Daily Loss Limit, and trades today against the session max</td></tr>
+                        <tr><td>Status</td><td>Win rate of the last 40 trades: normal, cold run or hot run. Information only</td></tr>
+                        <tr><td>Strategy</td><td>The <b class="text-white">AUTO / MANUAL</b> switch and <b class="text-white">LOOKING FOR</b></td></tr>
+                        <tr><td>Market context &middot; breakout</td><td>The same rows as the dashboard: ORB vs 5D avg, volume, trend, the breakout&rsquo;s grade, levels, $ risk and R, and <b class="text-white">TAKE TRADE / NO TRADE</b> with the reason. <a href="#s6" class="text-green-400 font-bold">Row by row &rarr;</a></td></tr>
+                        <tr><td>Orders</td><td>The setup on deck, Contracts, <b class="text-white">TAKE</b>, Buy / Sell Mkt, Reverse, Close</td></tr>
+                        <tr><td>Stop</td><td>The open trade and its stop, BE buttons, Trail, Start trail, Auto BE</td></tr>
+                        <tr><td>Next breakout only</td><td>Unlock side+gate, Half size</td></tr>
+                        <tr><td>FLATTEN ALL</td><td>Out of everything on this chart&rsquo;s instrument and account</td></tr>
+                      </table>
+                    </div>
+                    <p class="nt-p mt-3">Messages from your last click show in orange under the buttons, e.g. <span class="nt-code">Sent SHORT 1c at market · tagged -OVR</span> or <span class="nt-code">Price isn&rsquo;t past BE +5 yet. Stop not moved.</span></p>
+                  </div>
+                </div>
+                <p class="text-xs text-zinc-500 mt-2">Playback demo account. A V2 short with the trail running. Dollar figures are one open position, not a performance result.</p>
+              </div>
+
+              <div class="nt-card" id="kfp-auto">
+                <h3 class="text-base font-black text-white mb-2">AUTO / MANUAL</h3>
+                <ul class="nt-steps">
+                  <li><b class="text-white">AUTO</b> (green): the system takes and manages its own trades.</li>
+                  <li><b class="text-white">MANUAL</b> (yellow): no new system entries. Breakouts still alert you, same as Auto Trade off. You can still use TAKE.</li>
+                  <li>An open trade keeps its stop, targets and trail either way.</li>
+                  <li>With <b>Auto Trade</b> off in the settings, it always reads MANUAL.</li>
+                  <li>Want it off for the rest of the day? Disable the strategy instead.</li>
+                </ul>
+              </div>
+
+              <div class="nt-card" id="kfp-take">
+                <h3 class="text-base font-black text-white mb-2">TAKE: trade a setup the system passed on</h3>
+                <p class="nt-p mb-3">The system skips some graded breakouts on purpose: over 60 points outside the range, a locked side, a failed gate. If you see it differently, TAKE enters that setup with the system&rsquo;s own stop and targets.</p>
+                <ol class="nt-steps">
+                  <li><b>A breakout closes.</b> If the system won&rsquo;t take it, the Orders header reads <b class="text-white">AUDIBLE READY</b> and the button turns red or green: <b class="text-white">TAKE SHORT &middot; 1c</b> or <b class="text-white">TAKE LONG</b>.
+                    <div class="nt-shot" data-shot="kf-chart-audible"><img src="kf-chart-audible.webp" alt="NinjaTrader chart: A+ bear breakout marked NO TRADE because the close was over 60 points outside the range; the KF Panel shows ORDERS AUDIBLE READY and a red TAKE SHORT button" loading="lazy" width="1907" height="860"></div>
+                    <div class="nt-shot" data-shot="kf-audible"><img src="kf-audible.webp" alt="Close-up: BEAR BREAKOUT A+ 98, NO TRADE, Over 60 pts, flags 3/3, ORDERS AUDIBLE READY, entry 27564.25, stop 27739.25, Contracts 1, risk -$350, TAKE SHORT 1c" loading="lazy" width="286" height="335" style="max-width:min(100%,300px);width:100%"></div>
+                    <p class="text-xs text-zinc-500 mt-1">Playback demo. An A+ short the system passed on: the close was over 60 points outside the range.</p></li>
+                  <li><b>Set Contracts</b> with &minus; and +. The red number beside it is your dollar risk to the stop at that size.</li>
+                  <li><b>Click TAKE, then Confirm.</b> Nothing is sent until you confirm. Cancel backs out.
+                    <div class="nt-shot" data-shot="kf-confirm"><img src="kf-confirm.webp" alt="Confirm prompt: Send SHORT 1c at market? Risk -$350, strategy bracket, with Confirm and Cancel buttons" loading="lazy" width="286" height="182" style="max-width:min(100%,300px);width:100%"></div></li>
+                  <li><b>It enters at market</b> with the setup&rsquo;s stop and targets on the chart as working orders. The order is tagged <span class="nt-code">-OVR</span>. From here it&rsquo;s managed like a system trade: targets, the V2 trail, BE and Auto BE all work.
+                    <div class="nt-shot" data-shot="kf-chart-take"><img src="kf-chart-take.webp" alt="The TAKE short filled: stop and TP2 placed as working orders on the chart, panel shows SHORT 1c at 27564.50, IN TRADE, and Sent SHORT 1c at market tagged -OVR" loading="lazy" width="1906" height="860"></div>
+                    <p class="text-xs text-zinc-500 mt-1">Playback demo. One open position, not a performance result.</p></li>
+                </ol>
+                <p class="nt-p mt-3"><b>When TAKE is greyed out</b> (it reads TAKE SETUP):</p>
+                <ul class="nt-steps">
+                  <li>No setup on the chart, or the breakout bar is still forming. TAKE unlocks when the bar closes.</li>
+                  <li>You&rsquo;re already in a trade.</li>
+                  <li>Inside the end-of-day window, or the strategy isn&rsquo;t live.</li>
+                </ul>
+                <p class="nt-p mt-3"><b>When TAKE refuses</b> (orange message):</p>
+                <ul class="nt-steps">
+                  <li><b>Daily loss limit hit.</b> The limit blocks TAKE too.</li>
+                  <li><b>Price is past the stop or a target.</b> The setup is stale. Let it go.</li>
+                  <li><b>Setup changed.</b> A newer breakout replaced it. Check the new one and try again.</li>
+                </ul>
+                <p class="nt-p mt-3"><b>Good to know.</b> It&rsquo;s a market order, so the fill can differ from the setup&rsquo;s entry price. The stop and targets stay at the setup&rsquo;s levels. Size is what you set in Contracts, not the grade size. A TAKE counts toward trades today, so it can use up the system&rsquo;s last trade of the session. Wait one 5-minute bar after a TAKE before you disable or re-enable the strategy (<a href="#kfp-restart" class="text-green-400 font-bold">why</a>).</p>
+              </div>
+
+              <div class="nt-card" id="kfp-manual">
+                <h3 class="text-base font-black text-white mb-2">Buy Mkt, Sell Mkt, Reverse, Close</h3>
+                <ul class="nt-steps">
+                  <li><b class="text-white">Buy Mkt / Sell Mkt</b>: a market order for the Contracts size on the strategy&rsquo;s account, like Chart Trader. <b>No stop, no target.</b> Set them on the chart yourself.</li>
+                  <li><b class="text-white">Reverse</b>: flips your manual position to the other side, same size.</li>
+                  <li><b class="text-white">Close</b>: closes the strategy&rsquo;s trade and any manual position on this instrument, and cancels the manual position&rsquo;s working orders.</li>
+                  <li>The strategy doesn&rsquo;t manage manual positions. BE, Trail and Auto BE only work on system and TAKE trades.</li>
+                  <li>For a setup the system passed on, use <b>TAKE</b> instead. It keeps the system&rsquo;s stop and targets and survives a restart.</li>
+                </ul>
+              </div>
+
+              <div class="nt-card" id="kfp-stop">
+                <h3 class="text-base font-black text-white mb-2">Stop tools</h3>
+                <p class="nt-p mb-3">For the strategy&rsquo;s open trade: system trades and TAKE trades. The STOP line shows the side, size, fill, exit plan, current stop and whether it&rsquo;s trailing.</p>
+                <div class="nt-shot" data-shot="kf-stop-tools"><img src="kf-stop-tools.webp" alt="STOP section: SHORT 1c at 27171.25, exits full to TP2, stop 27046.75 trailing 60; BE, BE +2, BE +5, BE +10; Trail on, 60 pts with minus and plus, Start trail; Auto BE off; Next breakout only: Unlock side+gate and Half size; FLATTEN ALL" loading="lazy" width="286" height="332" style="max-width:min(100%,300px);width:100%"></div>
+                <div class="nt-scroll mt-3">
+                  <table class="nt-table">
+                    <tr><th>Button</th><th>What it does</th></tr>
+                    <tr><td>BE</td><td>Moves the stop to your fill price. Only if price is already past it</td></tr>
+                    <tr><td>BE +2 / +5 / +10</td><td>Moves the stop to your fill plus that many points in your favour. Only if price is already past that level</td></tr>
+                    <tr><td>Trail: on / off</td><td>The variant&rsquo;s own trail (V2: starts at TP1, 60 pts). <b class="text-white">Off</b> = no trail for this session, the stop stays where it is. V1 has no preset trail, so it reads <b class="text-white">Trail: none</b></td></tr>
+                    <tr><td>&minus; 60 pts +</td><td>Trail distance, in 5-point steps (5 to 300). Used by the live trail and Start trail</td></tr>
+                    <tr><td>Start trail</td><td>Starts trailing now, from the best price so far, at that distance. Reads <b class="text-white">Trailing</b> once on. Works in V1 too</td></tr>
+                    <tr><td>Auto BE: on / off</td><td>Moves the stop to your fill once price is halfway to TP1</td></tr>
+                  </table>
+                </div>
+                <ul class="nt-steps" style="margin-top:16px">
+                  <li><b>The stop only moves in your favour.</b> If a button would loosen it, nothing happens and the panel tells you why.</li>
+                  <li>The trail and Auto BE update on each 5-minute bar close. BE buttons move the stop right away.</li>
+                  <li><b>Drag the stop or target on the chart</b> and it sticks. The strategy keeps your price, and the trail works from there.</li>
+                  <li>Panel changes last for this session. Trail distance and switches go back to your settings when the strategy restarts.</li>
+                </ul>
+              </div>
+
+              <div class="nt-card" id="kfp-next">
+                <h3 class="text-base font-black text-white mb-2">Next breakout only</h3>
+                <ul class="nt-steps">
+                  <li><b class="text-white">Unlock side+gate</b>: the next breakout ignores the evidence gate and the side lock. Every other rule still applies.</li>
+                  <li><b class="text-white">Half size</b>: the next breakout trades half its normal size, never below 1 contract.</li>
+                  <li>They light up green while armed. Click again to cancel.</li>
+                  <li>Both switch off after the next breakout closes, taken or not. One breakout, then back to normal.</li>
+                  <li>Hidden with <b>12. KF Panel &rarr; Panel: Next Breakout Rules</b> off.</li>
+                </ul>
+              </div>
+
+              <div class="nt-card" id="kfp-flatten">
+                <h3 class="text-base font-black text-white mb-2">FLATTEN ALL</h3>
+                <ul class="nt-steps">
+                  <li>Closes the strategy&rsquo;s trade and any manual position on this chart&rsquo;s instrument and account, and cancels the manual working orders.</li>
+                  <li>It doesn&rsquo;t turn the strategy off. The system can still take its next setup. To stop for the day, disable the strategy.</li>
+                  <li>Other accounts and other instruments aren&rsquo;t touched.</li>
+                </ul>
+              </div>
+
+              <div class="nt-card" id="kfp-system">
+                <h3 class="text-base font-black text-white mb-2">A system trade, start to finish</h3>
+                <p class="nt-p mb-3">On a normal day you don&rsquo;t touch anything. The panel just shows what&rsquo;s happening.</p>
+                <div class="nt-shot" data-shot="kf-chart-waiting"><img src="kf-chart-waiting.webp" alt="Before the breakout: opening range drawn, panel shows AUTO, LOOKING FOR SHORTS, strong bear trend, No setup on deck" loading="lazy" width="1906" height="846"></div>
+                <p class="text-xs text-zinc-500 mt-1">The range is set. LOOKING FOR reads SHORTS. No setup on deck yet.</p>
+                <div class="nt-shot" data-shot="kf-chart-entry"><img src="kf-chart-entry.webp" alt="Bear breakout graded B+ with TAKE TRADE: the system shorts 1 contract, stop and TP2 placed as working orders, panel shows IN TRADE" loading="lazy" width="1900" height="863"></div>
+                <p class="text-xs text-zinc-500 mt-1">B+ short, TAKE TRADE. The system enters and places the stop and target.</p>
+                <div class="nt-shot" data-shot="kf-chart-trail"><img src="kf-chart-trail.webp" alt="Price passed TP1, the V2 trail moved the stop to 27046.75, the chart shows Locked +249 USD, and the panel STOP line reads trailing 60" loading="lazy" width="1899" height="864"></div>
+                <p class="text-xs text-zinc-500 mt-1">Past TP1, the V2 trail takes over. The STOP line reads trailing 60. Playback demo; dollar figures are one open position, not a performance result.</p>
+              </div>
+
+              <div class="nt-card" id="kfp-restart">
+                <h3 class="text-base font-black text-white mb-2">Restarts and reconnects</h3>
+                <ul class="nt-steps">
+                  <li><b>Disable and re-enable mid-trade, or lose the connection</b>: your live stop and target stay. That covers system trades, TAKE trades, and trades made with Unlock or Half size.</li>
+                  <li><b>Start behavior is set for you</b> each time it starts. In a position: <b>Immediately submit</b>, so the bracket is kept. Flat: <b>Wait until flat</b>.</li>
+                  <li><b>Closed a trade by hand?</b> Re-enabling won&rsquo;t send that trade&rsquo;s old stop or target.</li>
+                  <li><b>After a TAKE, let one 5-minute bar close</b> before you disable or re-enable. Inside that same bar the bracket isn&rsquo;t rebuilt, and the panel says <span class="nt-code">Set your stop on the chart</span>.</li>
+                  <li><b>Yellow row in the Strategies tab</b> after re-enabling while flat, e.g. position <span class="nt-code">1 L</span>? Normal. It&rsquo;s the strategy&rsquo;s own replay of the day, waiting for that trade to finish. Your account is flat. It turns green once it lines up.</li>
+                  <li>The panel keeps a small log of today&rsquo;s clicks in <span class="nt-code">Documents\NinjaTrader 8\KnightfallPanel</span>. That&rsquo;s how restarts match. Nothing to set up or clean. Old entries clear themselves.</li>
+                </ul>
+              </div>
+
+              <div class="nt-card" id="kfp-settings">
+                <h3 class="text-base font-black text-white mb-2">Settings (12. KF Panel)</h3>
+                <div class="nt-scroll">
+                  <table class="nt-table">
+                    <tr><th>Setting</th><th>Default</th><th>What it does</th></tr>
+                    <tr><td>Show KF Panel</td><td>On</td><td>Docks the panel on the right of the chart</td></tr>
+                    <tr><td>Panel Width (px)</td><td>300</td><td>260 to 600</td></tr>
+                    <tr><td>Panel: Market Context</td><td>On</td><td>The ORB, volume and trend rows</td></tr>
+                    <tr><td>Panel: Key Levels</td><td>Off</td><td>Prior day and week levels</td></tr>
+                    <tr><td>Panel: Next Breakout Rules</td><td>On</td><td>The Unlock side+gate and Half size row</td></tr>
+                  </table>
+                </div>
+                <p class="nt-p mt-3"><b>Updating from v1.4.12 and kept your strategy on the chart?</b> It keeps your old display settings. Open its settings and turn <b>Show Dashboard</b> off (9. Dashboard) and <b>Show KF Panel</b> on (12. KF Panel). Or remove the strategy and add it again for the new defaults.</p>
+                <p class="nt-p mt-3"><b>Panel not showing?</b> Check Show KF Panel is on and the strategy is enabled. The panel builds once the chart has loaded.</p>
               </div>
           </div>
         </div>
@@ -421,18 +597,18 @@
 
       <section id="dashboard" class="nt-panel py-10 md:py-12 px-6 md:px-12" data-panel="dashboard">
         <div class="max-w-5xl mx-auto">
-          <h2 class="text-lg md:text-xl font-black text-white">Reading the dashboard</h2>
-          <p class="text-xs text-zinc-500 mt-1">What each row and chart marking means.</p>
+          <h2 class="text-lg md:text-xl font-black text-white">Reading the dashboard rows</h2>
+          <p class="text-xs text-zinc-500 mt-1">What each row means, in the KF Panel or the on-chart dashboard, and every chart marking.</p>
           <div class="space-y-5 mt-6">
               <div class="nt-card" id="s6">
                 <h3 class="text-base font-black text-white mb-2">Dashboard and chart</h3>
-                <p class="nt-p mb-3">The dashboard sits top right. <b>Red rows at the top are warnings.</b> Fix them before trading.</p>
+                <p class="nt-p mb-3"><b>From v1.4.13 these rows live in the <a href="#kf-panel" class="text-green-400 font-bold">KF Panel</a></b>, and the on-chart dashboard is off by default. Want it on the chart too? Turn on <b>9. Dashboard &rarr; Show Dashboard</b>. Either way, the rows read the same. <b>Red rows at the top are warnings.</b> Fix them before trading.</p>
                 <div class="nt-shot" data-shot="nt-dashboard"><img src="nt-dashboard.webp" alt="Chart with the Knightfall v1.4.7 dashboard: Variant 2 Runner, a bear breakout graded A with entry, stop, TP1, TP2 and the TAKE TRADE verdict" loading="lazy" width="868" height="896"></div>
                 <div class="nt-shot" data-shot="nt-dashboard-panel"><img src="nt-dashboard-panel.webp" alt="Close-up of the dashboard panel, row by row" loading="lazy" width="298" height="458" style="max-width:min(100%,420px);width:100%"></div>
                 <div class="nt-scroll mt-3">
                   <table class="nt-table">
                     <tr><th>Row</th><th>What it shows</th></tr>
-                    <tr><td>Header</td><td>Strategy name and version (v1.4.12). Match it to the version on this page.</td></tr>
+                    <tr><td>Header</td><td>Strategy name and version (v1.4.13). Match it to the version on this page.</td></tr>
                     <tr><td>Config strip</td><td>Variant (with <b class="text-white">locked</b>, or <b class="text-white">exits live</b> in V3) · Risk Profile · $/pt · <b class="text-white">FS</b> when Flag Sizing is on · <b class="text-white">GL off</b> when the side lock is turned off</td></tr>
                     <tr><td>Account row</td><td>The account it's trading (check it's the right one) · <b class="text-white">DLL</b> closed loss today / your limit, e.g. <span class="nt-code">DLL $0/$700</span> · AUTO or MANUAL · trades today out of the session max (2 in V2, 3 in V1 and V3). The DLL turns <b class="text-white">yellow</b> with <b class="text-white">low</b> or <b class="text-white">high</b> when the limit is under 1.5&times; or over 2.5&times; your Risk Profile. A sizing hint, not an error. With a Daily Profit Cap set, the row adds <span class="nt-code">CAP $made/$cap</span> (yellow <b class="text-white">low</b> when the cap is under 2&times; your Risk Profile). Once the loss limit or the cap is hit, it reads <b class="text-white">AUTO · done today</b>.</td></tr>
                     <tr><td>Status</td><td>Win rate of the last 40 trades against the normal 52&ndash;72% band: <b class="text-white">Normal</b>, <b class="text-white">Cold run</b> or <b class="text-white">Hot run</b>. Information only. It never changes size or stops trading.</td></tr>
@@ -997,7 +1173,17 @@
   }
 
   var FAQ = [
-    ['Nothing draws and there\'s no dashboard',
+    ['I don\'t see the KF Panel',
+     'Open Strategies, select KnightfallORB and check <b>12. KF Panel &rarr; Show KF Panel</b> is on and Enabled is ticked. Updated from v1.4.12 with the strategy still on the chart? It kept your old settings: turn Show KF Panel on and Show Dashboard off, or remove the strategy and add it again. The panel builds once the chart has loaded.'],
+    ['TAKE is greyed out',
+     'TAKE needs a closed breakout on the chart, no open trade, and time before the end-of-day window. While the breakout bar is still forming it reads TAKE SETUP. It unlocks when the bar closes. The panel controls only work live (Sim, live or Playback). <a href="#kfp-take" class="text-green-400 font-bold">TAKE guide</a>'],
+    ['Stop and target gone after I re-enabled',
+     'From v1.4.13 a disable / re-enable or reconnect keeps the live stop and target, including TAKE trades. One exception: re-enabling inside the same 5-minute bar as a TAKE. The panel warns you. Set your stop on the chart, and next time let one bar close first. On an older version, update to v1.4.13.'],
+    ['Strategies tab row is yellow and shows a position, but I\'m flat',
+     'Normal after re-enabling while flat. The strategy replays the day and is waiting for its own replayed trade to finish (Wait until flat). Your account is flat and nothing is sent. The row turns green once it lines up.'],
+    ['Buy Mkt / Sell Mkt has no stop',
+     'Right. Those are manual market orders, like Chart Trader. Set your stop and target on the chart. The strategy doesn\'t manage them. For a system setup with its stop and targets, use TAKE.'],
+    ['Nothing draws and there\'s no panel or dashboard',
      'Your license email has to match the email you\'re logged into NinjaTrader with. Check the "Licensed to" email above, and that the tool shows Licensed. Restart NinjaTrader after your license goes active. Then open Strategies and confirm Enabled is ticked.'],
     ['NinjaTrader says I\'m not licensed',
      'Import works without a license. The strategy won\'t run until your license is active. Either your license isn\'t active yet (see the card at the top), or you\'re logged into NinjaTrader with a different email. Log out and back into NinjaTrader with the licensed email, or update your email above and we\'ll move the license. Still stuck? Send us a screenshot of the error.'],
@@ -1075,11 +1261,11 @@
   document.addEventListener('DOMContentLoaded', function () { buildFaq(); load(); });
 })();
 
-/* ── Tabs: Knightfall setup · settings · dashboard · Volume · Raven · Troubleshooting · Updates ──
+/* ── Tabs: Knightfall setup · KF Panel · settings · dashboard · Volume · Raven · Troubleshooting · Updates ──
    Any #anchor on the page opens the tab that holds it, then scrolls to it. */
 (function () {
   'use strict';
-  var TABS = ['setup', 'settings', 'dashboard', 'volume', 'raven', 'help', 'updates'];
+  var TABS = ['setup', 'kfpanel', 'settings', 'dashboard', 'volume', 'raven', 'help', 'updates'];
   function panels() { return document.querySelectorAll('.nt-panel'); }
   function show(tab) {
     Array.prototype.forEach.call(panels(), function (p) { p.hidden = p.getAttribute('data-panel') !== tab; });

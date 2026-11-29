@@ -205,6 +205,14 @@
     },
     {
       "@type": "Question",
+      "name": "Can I take a trade the system skipped?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, on NinjaTrader 8, from v1.4.13. When the system passes on a graded breakout, TAKE on the KF Panel enters it with the system’s own stop and targets after you confirm. The panel also moves the stop to breakeven, controls the trailing stop, unlocks or half-sizes the next breakout, places manual market orders and flattens. The system’s own rules don’t change, and an override is your decision. TradingView can’t do clickable panels."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Can it stop for the day at a profit target?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -640,6 +648,16 @@
               </button>
               <div class="faq-answer">
                 <p class="px-5 pb-5 text-zinc-400 text-xs leading-relaxed border-t border-white/5 pt-4">We run V2 Runner with a daily loss limit of about 1.5–2× risk per trade, and Flag Sizing on from $400 risk up. Our two setups are $250 risk with a $500 limit, and $400 risk with Flag Sizing on and a $700 limit. Risk per trade is your call: the <a href="results.html" class="text-green-400 hover:underline">results page</a> shows the drawdown to plan for at each size.</p>
+              </div>
+            </div>
+
+            <div class="faq-item border border-white/10 bg-zinc-950/40 rounded-xl overflow-hidden hover:border-zinc-700 transition">
+              <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex justify-between items-center gap-4 focus:outline-none">
+                <span class="text-sm font-bold text-white leading-snug">Can I take a trade the system skipped?</span>
+                <span class="faq-icon text-zinc-400 text-xl font-light shrink-0">+</span>
+              </button>
+              <div class="faq-answer">
+                <p class="px-5 pb-5 text-zinc-400 text-xs leading-relaxed border-t border-white/5 pt-4">Yes, on NinjaTrader 8, from <a href="releases.html" class="text-green-400 hover:underline">v1.4.13</a>. When the system passes on a graded breakout, TAKE on the <a href="ninjatrader.html#kf-panel" class="text-green-400 hover:underline">KF Panel</a> enters it with the system&rsquo;s own stop and targets after you confirm. The panel also moves the stop to breakeven, controls the trailing stop, unlocks or half-sizes the next breakout, places manual market orders and flattens. The system&rsquo;s own rules don&rsquo;t change, and an override is your decision. TradingView can&rsquo;t do clickable panels.</p>
               </div>
             </div>
 
