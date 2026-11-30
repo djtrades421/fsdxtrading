@@ -283,7 +283,7 @@
               <div class="nt-card" id="s7">
                 <h3 class="text-base font-black text-white mb-3">4. Check and go live</h3>
                 <ul class="nt-steps">
-                  <li><b>Check the KF Panel</b> on the right of the chart: v1.4.13 in the header, your variant and risk under it, the right account above Day P&amp;L, <b>AUTO</b> (or MANUAL if you chose signals only), and no red warning rows. <a href="#kf-panel" class="text-green-400 font-bold">Using the KF Panel &rarr;</a></li>
+                  <li><b>Check the KF Panel</b> on the right of the chart: v1.4.14 in the header, your variant and risk under it, the right account above Day P&amp;L, <b>AUTO</b> (or MANUAL if you chose signals only), and no red warning rows. <a href="#kf-panel" class="text-green-400 font-bold">Using the KF Panel &rarr;</a></li>
                   <li><b>Run it on Sim101 first</b> for at least a few sessions. Check entries, stops, targets and the 3:30 PM flatten.</li>
                   <li><b>Keep NinjaTrader running and connected</b> during the session. It only manages trades while it's running. A VPS is recommended.</li>
                   <li><b>Built-in safety:</b> flattens at 3:30 PM CT (and before half-day closes), NinjaTrader's session-close exit runs as a backup, and if an order is rejected it cancels, flattens, turns itself off and alerts you.</li>
@@ -321,10 +321,10 @@
                         <tr><td>Status</td><td>Win rate of the last 40 trades: normal, cold run or hot run. Information only</td></tr>
                         <tr><td>Strategy</td><td>The <b class="text-white">AUTO / MANUAL</b> switch and <b class="text-white">LOOKING FOR</b></td></tr>
                         <tr><td>Market context &middot; breakout</td><td>The same rows as the dashboard: ORB vs 5D avg, volume, trend, the breakout&rsquo;s grade, levels, $ risk and R, and <b class="text-white">TAKE TRADE / NO TRADE</b> with the reason. <a href="#s6" class="text-green-400 font-bold">Row by row &rarr;</a></td></tr>
-                        <tr><td>Orders</td><td>The setup on deck, Contracts, <b class="text-white">TAKE</b>, Buy / Sell Mkt, Reverse, Close</td></tr>
+                        <tr><td>Orders</td><td>The setup on deck, Contracts, <b class="text-white">TAKE</b>, Buy / Sell Mkt, Reverse</td></tr>
                         <tr><td>Stop</td><td>The open trade and its stop, BE buttons, Trail, Start trail, Auto BE</td></tr>
                         <tr><td>Next breakout only</td><td>Unlock side+gate, Half size</td></tr>
-                        <tr><td>FLATTEN ALL</td><td>Out of everything on this chart&rsquo;s instrument and account</td></tr>
+                        <tr><td>FLATTEN ALL</td><td>Out of everything on this chart&rsquo;s instrument and account. The only close button on the panel</td></tr>
                       </table>
                     </div>
                     <p class="nt-p mt-3">Messages from your last click show in orange under the buttons, e.g. <span class="nt-code">Sent SHORT 1c at market · tagged -OVR</span> or <span class="nt-code">Price isn&rsquo;t past BE +5 yet. Stop not moved.</span></p>
@@ -375,11 +375,11 @@
               </div>
 
               <div class="nt-card" id="kfp-manual">
-                <h3 class="text-base font-black text-white mb-2">Buy Mkt, Sell Mkt, Reverse, Close</h3>
+                <h3 class="text-base font-black text-white mb-2">Buy Mkt, Sell Mkt, Reverse</h3>
                 <ul class="nt-steps">
                   <li><b class="text-white">Buy Mkt / Sell Mkt</b>: a market order for the Contracts size on the strategy&rsquo;s account, like Chart Trader. <b>No stop, no target.</b> Set them on the chart yourself.</li>
                   <li><b class="text-white">Reverse</b>: flips your manual position to the other side, same size.</li>
-                  <li><b class="text-white">Close</b>: closes the strategy&rsquo;s trade and any manual position on this instrument, and cancels the manual position&rsquo;s working orders.</li>
+                  <li><b class="text-white">To close</b>, use <a href="#kfp-flatten" class="text-green-400 font-bold">FLATTEN ALL</a>. The separate Close button was removed in v1.4.14.</li>
                   <li>The strategy doesn&rsquo;t manage manual positions. BE, Trail and Auto BE only work on system and TAKE trades.</li>
                   <li>For a setup the system passed on, use <b>TAKE</b> instead. It keeps the system&rsquo;s stop and targets and survives a restart.</li>
                 </ul>
@@ -423,6 +423,8 @@
                 <h3 class="text-base font-black text-white mb-2">FLATTEN ALL</h3>
                 <ul class="nt-steps">
                   <li>Closes the strategy&rsquo;s trade and any manual position on this chart&rsquo;s instrument and account, and cancels the manual working orders.</li>
+                  <li><b>It can only make your position smaller.</b> It never opens a trade. If the strategy and your account don&rsquo;t match, it sends nothing and tells you to use Chart Trader.</li>
+                  <li>Close strategy trades here, not in Chart Trader. Closing them outside the panel can leave the strategy thinking it&rsquo;s still in the trade.</li>
                   <li>It doesn&rsquo;t turn the strategy off. The system can still take its next setup. To stop for the day, disable the strategy.</li>
                   <li>Other accounts and other instruments aren&rsquo;t touched.</li>
                 </ul>
@@ -445,8 +447,9 @@
                   <li><b>Disable and re-enable mid-trade, or lose the connection</b>: your live stop and target stay. That covers system trades, TAKE trades, and trades made with Unlock or Half size.</li>
                   <li><b>Start behavior is set for you</b> each time it starts. In a position: <b>Immediately submit</b>, so the bracket is kept. Flat: <b>Wait until flat</b>.</li>
                   <li><b>Closed a trade by hand?</b> Re-enabling won&rsquo;t send that trade&rsquo;s old stop or target.</li>
+                  <li><b>Closed a TAKE trade, then re-enabled, reconnected or recompiled?</b> From v1.4.14 it stays closed. It still counts toward today&rsquo;s trades.</li>
                   <li><b>After a TAKE, let one 5-minute bar close</b> before you disable or re-enable. Inside that same bar the bracket isn&rsquo;t rebuilt, and the panel says <span class="nt-code">Set your stop on the chart</span>.</li>
-                  <li><b>Yellow row in the Strategies tab</b> after re-enabling while flat, e.g. position <span class="nt-code">1 L</span>? Normal. It&rsquo;s the strategy&rsquo;s own replay of the day, waiting for that trade to finish. Your account is flat. It turns green once it lines up.</li>
+                  <li><b>Yellow row in the Strategies tab</b> after re-enabling while flat, e.g. position <span class="nt-code">1 L</span>? Normal. It&rsquo;s the strategy&rsquo;s own replay of the day, waiting for that trade to finish. Your account is flat. It turns green once it lines up. The panel shows <span class="nt-code">Account FLAT &middot; strategy virtual</span> and TAKE is greyed out until then.</li>
                   <li>The panel keeps a small log of today&rsquo;s clicks in <span class="nt-code">Documents\NinjaTrader 8\KnightfallPanel</span>. That&rsquo;s how restarts match. Nothing to set up or clean. Old entries clear themselves.</li>
                 </ul>
               </div>
@@ -608,7 +611,7 @@
                 <div class="nt-scroll mt-3">
                   <table class="nt-table">
                     <tr><th>Row</th><th>What it shows</th></tr>
-                    <tr><td>Header</td><td>Strategy name and version (v1.4.13). Match it to the version on this page.</td></tr>
+                    <tr><td>Header</td><td>Strategy name and version (v1.4.14). Match it to the version on this page.</td></tr>
                     <tr><td>Config strip</td><td>Variant (with <b class="text-white">locked</b>, or <b class="text-white">exits live</b> in V3) · Risk Profile · $/pt · <b class="text-white">FS</b> when Flag Sizing is on · <b class="text-white">GL off</b> when the side lock is turned off</td></tr>
                     <tr><td>Account row</td><td>The account it's trading (check it's the right one) · <b class="text-white">DLL</b> closed loss today / your limit, e.g. <span class="nt-code">DLL $0/$700</span> · AUTO or MANUAL · trades today out of the session max (2 in V2, 3 in V1 and V3). The DLL turns <b class="text-white">yellow</b> with <b class="text-white">low</b> or <b class="text-white">high</b> when the limit is under 1.5&times; or over 2.5&times; your Risk Profile. A sizing hint, not an error. With a Daily Profit Cap set, the row adds <span class="nt-code">CAP $made/$cap</span> (yellow <b class="text-white">low</b> when the cap is under 2&times; your Risk Profile). Once the loss limit or the cap is hit, it reads <b class="text-white">AUTO · done today</b>.</td></tr>
                     <tr><td>Status</td><td>Win rate of the last 40 trades against the normal 52&ndash;72% band: <b class="text-white">Normal</b>, <b class="text-white">Cold run</b> or <b class="text-white">Hot run</b>. Information only. It never changes size or stops trading.</td></tr>
@@ -1176,11 +1179,11 @@
     ['I don\'t see the KF Panel',
      'Open Strategies, select KnightfallORB and check <b>12. KF Panel &rarr; Show KF Panel</b> is on and Enabled is ticked. Updated from v1.4.12 with the strategy still on the chart? It kept your old settings: turn Show KF Panel on and Show Dashboard off, or remove the strategy and add it again. The panel builds once the chart has loaded.'],
     ['TAKE is greyed out',
-     'TAKE needs a closed breakout on the chart, no open trade, and time before the end-of-day window. While the breakout bar is still forming it reads TAKE SETUP. It unlocks when the bar closes. The panel controls only work live (Sim, live or Playback). <a href="#kfp-take" class="text-green-400 font-bold">TAKE guide</a>'],
+     'TAKE needs a closed breakout on the chart, no open trade, and time before the end-of-day window. It also stays grey while the strategy shows a trade your account doesn\'t have (yellow row in the Strategies tab). While the breakout bar is still forming it reads TAKE SETUP. It unlocks when the bar closes. The panel controls only work live (Sim, live or Playback). <a href="#kfp-take" class="text-green-400 font-bold">TAKE guide</a>'],
     ['Stop and target gone after I re-enabled',
-     'From v1.4.13 a disable / re-enable or reconnect keeps the live stop and target, including TAKE trades. One exception: re-enabling inside the same 5-minute bar as a TAKE. The panel warns you. Set your stop on the chart, and next time let one bar close first. On an older version, update to v1.4.13.'],
+     'From v1.4.13 a disable / re-enable or reconnect keeps the live stop and target, including TAKE trades. One exception: re-enabling inside the same 5-minute bar as a TAKE. The panel warns you. Set your stop on the chart, and next time let one bar close first. On an older version, update to v1.4.14.'],
     ['Strategies tab row is yellow and shows a position, but I\'m flat',
-     'Normal after re-enabling while flat. The strategy replays the day and is waiting for its own replayed trade to finish (Wait until flat). Your account is flat and nothing is sent. The row turns green once it lines up.'],
+     'Normal after re-enabling while flat. The strategy replays the day and is waiting for its own replayed trade to finish (Wait until flat). Your account is flat and nothing is sent. The row turns green once it lines up. On v1.4.13 a closed TAKE trade could cause this on every restart. Update to v1.4.14.'],
     ['Buy Mkt / Sell Mkt has no stop',
      'Right. Those are manual market orders, like Chart Trader. Set your stop and target on the chart. The strategy doesn\'t manage them. For a system setup with its stop and targets, use TAKE.'],
     ['Nothing draws and there\'s no panel or dashboard',
