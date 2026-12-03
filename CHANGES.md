@@ -3,7 +3,7 @@
 Upload all files in this folder to the site root (keep the nt-checks folder). Site only, no worker change.
 
 V2 Runner on NinjaTrader changed three values: Fast EMA 32 -> 48, ORB Tolerance 10% -> 9%, Maximum SL 175 -> 165.
-V1, V3 and Custom unchanged. TradingView not updated.
+V1, V3 and Custom unchanged. TradingView v1.4.15 has the same preset change.
 
 Backtest data (V2)
 - knightfall-nt-v2-base.csv: new v1.4.15 NinjaTrader export ($400, Flag Sizing on, DLL $700, commission + 1-tick slippage),
@@ -18,9 +18,9 @@ Backtest data (V2)
 - results-nt.json, results-config.json: dates, version, V2 description, data end Nov 30.
 
 Pages
-- releases.json: "Knightfall NT8 v1.4.15: V2 Runner settings update".
+- releases.json: "Knightfall NT8 v1.4.15" and "Knightfall v1.4.15" (TradingView) release entries.
 - variant-settings.html: NinjaTrader V2 column (Fast EMA 48, ORB Tolerance 9, Max SL 165), header v1.4.15,
-  how to rebuild the old V2 in Custom; TradingView tab says TradingView V2 still uses the old three values.
+  TradingView V2 column updated the same way, header v1.4.15 on both, how to rebuild the old V2 in Custom.
 - results.html: backtest date range now from the data (V2 Nov 30, V1 Oct 13), Dec 2 update on the live card,
   note on the walk-forward section that it was run for the Oct 19 retune, entry-name note for the new -ORB/-AVG tags.
 - ninjatrader-members.html: V2 description (EMA 48 / 200, ORB tolerance 9%, max stop 165).
