@@ -204,7 +204,7 @@
       +     '<input id="ntx-a-email" class="ntx-in" placeholder="Site login email" style="flex:1 1 200px">'
       +     '<input id="ntx-a-name" class="ntx-in" placeholder="Name" style="flex:1 1 120px">'
       +     '<input id="ntx-a-nt" class="ntx-in" placeholder="NinjaTrader email" style="flex:1 1 200px">'
-      +     '<select id="ntx-a-plan" class="ntx-in"><option value="pro">Full Membership</option><option value="ntsolo">Knightfall NT8</option><option value="raven">Raven</option></select>'
+      +     '<select id="ntx-a-plan" class="ntx-in"><option value="pro">Full Membership</option><option value="ntsolo">Knightfall NT8</option><option value="raven">Raven</option><option value="copier">Copy Trader</option></select>'
       +   '</div>'
       +   '<div class="text-[11px] text-zinc-400 mt-3 mb-1 font-bold">Already on NinjaTrader for this email (tick what you\'ve added):</div>'
       +   '<div class="flex flex-wrap gap-2" id="ntx-a-held"></div>'
@@ -233,7 +233,7 @@
   function pname(id) { var p = prods().filter(function (x) { return x.id === id; })[0]; return p ? p.name : id; }
   function planLabel(r) {
     var g = (D && D.planGroups) || {};
-    var map = { pro: 'Full', plus: 'Full', ntsolo: 'Knightfall NT8', raven: 'Raven' };
+    var map = { pro: 'Full', plus: 'Full', ntsolo: 'Knightfall NT8', raven: 'Raven', copier: 'Copy Trader' };
     var out = [];
     (r.plans || []).forEach(function (p) { var l = map[p] || g[p] || 'Full'; if (out.indexOf(l) === -1) out.push(l); });
     return out.join(' + ') || 'Full';
@@ -603,7 +603,7 @@
       + '<input id="ntx-e-nt-' + id + '" class="ntx-in" placeholder="NinjaTrader email" style="flex:1 1 220px" value="' + esc(r.ntEmail || '') + '">'
       + '<input id="ntx-e-name-' + id + '" class="ntx-in" placeholder="Name" style="flex:1 1 140px" value="' + esc(r.name || '') + '">'
       + '<select id="ntx-e-plan-' + id + '" class="ntx-in">'
-      +   [['pro', 'Full Membership'], ['ntsolo', 'Knightfall NT8'], ['raven', 'Raven']].map(function (o) { return '<option value="' + o[0] + '"' + (plan === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('')
+      +   [['pro', 'Full Membership'], ['ntsolo', 'Knightfall NT8'], ['raven', 'Raven'], ['copier', 'Copy Trader']].map(function (o) { return '<option value="' + o[0] + '"' + (plan === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('')
       + '</select>'
       + '<input id="ntx-e-note-' + id + '" class="ntx-in" placeholder="Note" style="flex:1 1 200px" value="' + esc(r.note || '') + '">'
       + '</div>'

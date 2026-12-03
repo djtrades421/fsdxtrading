@@ -84,6 +84,8 @@
   function family(p) {
     p = low(p);
     if (/raven/.test(p)) return 'raven';
+    // FSD-X Copy Trader (NT8): one-time add-on, NinjaTrader Hub only.
+    if (/copy\s*trader|copier/.test(p)) return 'copier';
     // Knightfall NT8 standalone. Before the pro test: its name has "knightfall" in it.
     if (/ninja/.test(p) && /standalone/.test(p)) return 'ntsolo';
     if (/nightwing/.test(p)) return 'nightwing';
@@ -92,7 +94,7 @@
     return 'other';
   }
   /** Families whose membership includes a NinjaTrader 8 license. */
-  function hasNt(fam) { return fam === 'pro' || fam === 'ntsolo'; }
+  function hasNt(fam) { return fam === 'pro' || fam === 'ntsolo' || fam === 'copier'; }
   var TV_LIVE = ['active', 'trialing', 'canceling', 'trial_cancelled', 'yearly', 'legacy'];
   function tvFamily(product) {
     var x = low(product);
@@ -297,6 +299,7 @@
     ['needs', 'Needs action', function (p) { return p.needs; }],
     ['pro', 'Pro / NinjaTrader', function (p) { return p.live && p.fam === 'pro'; }],
     ['ntsolo', 'Knightfall NT8', function (p) { return p.live && p.fam === 'ntsolo'; }],
+    ['copier', 'Copy Trader', function (p) { return p.live && p.fam === 'copier'; }],
     ['tvusers', 'TradingView users', function (p) { return p.tv === 'seat' || p.tv === 'grand' || p.tv === 'lifetime'; }],
     ['tv', 'TV seats', function (p) { return p.tv === 'seat'; }],
     ['tvunknown', 'TV · unknown', function (p) { return p.tv === 'unknown' || p.tv === 'unknown_old'; }],

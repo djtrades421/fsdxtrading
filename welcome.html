@@ -25,7 +25,7 @@
       </div>
       <div class="text-2xl font-black tracking-wider text-green-400 mb-3">FSD-X</div>
       <h1 class="text-2xl font-black text-white tracking-tight">You're in.</h1>
-      <p class="text-zinc-500 text-sm mt-2">One step left — connect your membership to the site.</p>
+      <p id="w-sub" class="text-zinc-500 text-sm mt-2">One step left — connect your membership to the site.</p>
     </div>
 
     <!-- THE ONE ACTION -->
@@ -47,7 +47,7 @@
         <div class="flex-1 h-px bg-white/10"></div>
       </div>
 
-      <a href="login.html"
+      <a href="login.html" id="w-login"
          class="block w-full text-center bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 font-bold text-xs py-3 rounded-xl transition">
         Already have an FSD-X account? Sign in
       </a>
@@ -56,7 +56,7 @@
     <!-- WHAT HAPPENS NEXT -->
     <div class="mt-6 border border-white/10 bg-zinc-950/40 rounded-2xl p-5">
       <div class="text-[11px] uppercase tracking-widest text-zinc-600 mb-3">What happens next</div>
-      <ol class="space-y-2.5 text-xs text-zinc-400">
+      <ol id="w-steps" class="space-y-2.5 text-xs text-zinc-400">
         <li class="flex gap-2.5">
           <span class="text-green-400 font-black shrink-0">1.</span>
           <span>Whop confirms it's you and hands your membership to the site.</span>
@@ -90,8 +90,24 @@
        sends the browser back to login.html with a one-time code in the fragment;
        login.html swaps it for a session and forwards to `next`. So this page
        needs no return handling of its own — it is a launch pad, nothing more. */
+    /* ?p=copier — Whop's redirect for the FSD-X Copy Trader. Same sign-in,
+       but it lands on the NinjaTrader Hub, where the downloads are. */
+    var COPIER = /(?:^|[?&])p=copier(?:&|$)/.test(location.search);
+    var NEXT = COPIER ? 'ninjatrader-members.html' : 'dashboard.html';
+
     function whopStart() {
-      window.location.href = API + '/api/auth/whop/start?next=dashboard.html';
+      window.location.href = API + '/api/auth/whop/start?next=' + NEXT;
+    }
+
+    if (COPIER) {
+      document.title = 'FSD-X — Your Copy Trader';
+      document.getElementById('w-sub').textContent = 'One step left: sign in to download your Copy Trader.';
+      document.getElementById('w-login').setAttribute('href', 'login.html?next=ninjatrader-members.html');
+      document.getElementById('w-steps').innerHTML =
+          '<li class="flex gap-2.5"><span class="text-green-400 font-black shrink-0">1.</span><span>Whop confirms it\'s you and your account is created.</span></li>'
+        + '<li class="flex gap-2.5"><span class="text-green-400 font-black shrink-0">2.</span><span>You land on the NinjaTrader Hub. Confirm the email on your NinjaTrader account there if you didn\'t give it at checkout.</span></li>'
+        + '<li class="flex gap-2.5"><span class="text-green-400 font-black shrink-0">3.</span><span>We add your Copy Trader and Toolbar licenses by hand, usually within 24 hours. You get an email when they\'re active.</span></li>'
+        + '<li class="flex gap-2.5"><span class="text-green-400 font-black shrink-0">4.</span><span>Download both zips from the hub and follow the setup steps there. Set a password from your profile for your everyday sign-in.</span></li>';
     }
 
     /* Someone who is already signed in does not need this page. Send them
@@ -100,7 +116,7 @@
     (function () {
       try {
         if (localStorage.getItem('fsdx_token')) {
-          window.location.replace('dashboard.html');
+          window.location.replace(NEXT);
         }
       } catch (e) { /* storage blocked — show the page, the button still works */ }
     })();

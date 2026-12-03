@@ -19,6 +19,23 @@ window.FSDX_SCOUT_ENABLED = false;
   } catch (e) {}
 })();
 
+// ── Copy Trader plan: NinjaTrader Hub only ──
+// A Copy Trader-only buyer (plan "copier") gets the NinjaTrader Hub, Support,
+// Profile and Book a Call. The member tools aren't part of that purchase, so
+// those pages send them to the hub. Members who also bought the Copy Trader
+// keep their own plan and never hit this.
+window.FSDX_COPIER_BLOCKED = ['dashboard.html', 'journal.html', 'accounts.html', 'playbook.html',
+  'backtest.html', 'converter.html', 'alerts.html', 'variant-settings.html', 'course.html',
+  'auto-trader-guide.html', 'nexus-guide.html', 'refer.html', 'how-to.html', 'setup.html'];
+(function () {
+  try {
+    if (!localStorage.getItem('fsdx_token') || localStorage.getItem('fsdx_plan') !== 'copier') return;
+    var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (page.indexOf('.') === -1) page += '.html';   // clean URLs (/dashboard)
+    if (window.FSDX_COPIER_BLOCKED.indexOf(page) !== -1) location.replace('ninjatrader-members.html');
+  } catch (e) {}
+})();
+
 // ── Mobile menu toggle ──
 // The hamburger in the mobile header calls toggleMobileMenu() inline, but the
 // function itself was pasted into each page's own <script> block. Five pages
@@ -1326,9 +1343,11 @@ function prepareNavLabels(root) {
                        : plan === 'site'  ? 'Nightwing'
                        : plan === 'raven' ? 'Raven'
                        : plan === 'ntsolo' ? 'Knightfall NT8'
+                       : plan === 'copier' ? 'Copy Trader'
                        : 'VIP';
         let tierText;
-        if (tier === 'trial') tierText = planName + ' · Trial';
+        if (plan === 'copier') tierText = 'Copy Trader';
+        else if (tier === 'trial') tierText = planName + ' · Trial';
         else if (whopStatus === 'completed') tierText = planName + ' · Lifetime';
         else if (tier === 'pending' || whopStatus === 'pending') tierText = 'Setup incomplete';
         else tierText = plan ? planName : 'VIP Member';
@@ -1343,8 +1362,23 @@ function prepareNavLabels(root) {
            still promote the $129 membership; only the tier itself pays
            nothing. */
         if (plan === 'site') {
-          document.querySelectorAll('#nav-content a[href="alerts.html"], #nav-content a[href="ninjatrader-members.html"], #nav-content a[href="variant-settings.html"]')
+          /* Nightwing has no NT8 tools, unless they also bought the Copy
+             Trader: the hub sets fsdx_nt_hub when it finds a license. */
+          var ntHub = false; try { ntHub = localStorage.getItem('fsdx_nt_hub') === '1'; } catch (e) {}
+          document.querySelectorAll('#nav-content a[href="alerts.html"], #nav-content a[href="variant-settings.html"]' + (ntHub ? '' : ', #nav-content a[href="ninjatrader-members.html"]'))
             .forEach(el => el.classList.add('hidden'));
+        }
+        /* Copy Trader only: the hub, Support, Profile, Book a Call. */
+        if (plan === 'copier') {
+          window.FSDX_COPIER_BLOCKED.forEach(function (h) {
+            document.querySelectorAll('#nav-content a[href="' + h + '"]').forEach(el => el.classList.add('hidden'));
+          });
+          // Drop a section label left with no visible links (Learn).
+          document.querySelectorAll('#nav-content .nav-sec').forEach(function (sec) {
+            var box = sec.parentElement; if (!box) return;
+            var any = Array.prototype.some.call(box.querySelectorAll('a'), function (a) { return !a.classList.contains('hidden'); });
+            if (!any) box.classList.add('hidden');
+          });
         }
         /* Raven: Raven is live on NinjaTrader 8 (Nov 3 2026), so the
            NinjaTrader Hub stays visible. Scout and Variant Settings are
@@ -1392,6 +1426,9 @@ function prepareNavLabels(root) {
           }
           if (fbPlan === 'ntsolo') {
             vip = vip.filter(function (l) { return l[0] !== 'alerts.html'; });
+          }
+          if (fbPlan === 'copier') {
+            vip = vip.filter(function (l) { return window.FSDX_COPIER_BLOCKED.indexOf(l[0]) === -1; });
           }
         } catch (e) {}
         /* Labels here must match nav.html. They drifted once already: nav.html
@@ -1448,6 +1485,7 @@ function navLogout() {
   localStorage.removeItem('fsdx_admin');
   localStorage.removeItem('fsdx_fleet_badge');
   localStorage.removeItem('fsdx_fleet_pop_seen');
+  localStorage.removeItem('fsdx_nt_hub');
   window.location.href = 'index.html';
 }
 

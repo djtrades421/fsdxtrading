@@ -147,6 +147,15 @@
 
           <!-- Tools -->
           <div class="mt-8">
+            <!-- Copy Trader add-on (Copy Trader + free Toolbar). Filled by renderTools. -->
+            <div id="nt-copier-wrap" class="hidden mb-6">
+              <div class="flex items-baseline justify-between gap-3 flex-wrap mb-3">
+                <h2 class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">Copy Trader</h2>
+                <span id="nt-copier-hint" class="text-[11.5px] text-zinc-500"></span>
+              </div>
+              <div id="nt-copier" class="nt-tools"></div>
+            </div>
+            <div id="nt-kf-wrap">
             <div class="flex items-baseline justify-between gap-3 flex-wrap mb-3">
               <h2 class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">Core</h2>
             </div>
@@ -156,6 +165,7 @@
               <span id="nt-addon-hint" class="text-[11.5px] text-zinc-500"></span>
             </div>
             <div id="nt-addons" class="nt-tools"></div>
+            </div>
             <p class="text-[11.5px] text-zinc-500 mt-4">Each tool is its own .zip. Don't unzip it. Control Center &rarr; Tools &rarr; Import &rarr; NinjaScript Add-On, then restart NinjaTrader.</p>
           </div>
         </div>
@@ -170,6 +180,7 @@
           <button type="button" role="tab" data-tab="dashboard">Dashboard rows</button>
           <button type="button" role="tab" data-tab="volume">Volume</button>
           <button type="button" role="tab" data-tab="raven">Raven</button>
+          <button type="button" role="tab" data-tab="copier">Copy Trader</button>
           <button type="button" role="tab" data-tab="help">Troubleshooting</button>
           <button type="button" role="tab" data-tab="updates">Updates</button>
         </div>
@@ -879,6 +890,76 @@
         </div>
       </section>
 
+      <section id="copier" class="nt-panel py-10 md:py-12 px-6 md:px-12" data-panel="copier">
+        <div class="max-w-5xl mx-auto">
+          <h2 class="text-lg md:text-xl font-black text-white">FSD-X Copy Trader</h2>
+          <p class="text-xs text-zinc-500 mt-1">Copies trades from a master account to follower accounts inside NinjaTrader 8. The FSD-X Toolbar comes with it, free.</p>
+          <div class="space-y-5 mt-6">
+              <div class="nt-card" id="ct-need">
+                <h3 class="text-base font-black text-white mb-3">What you need</h3>
+                <ul class="nt-steps">
+                  <li><b>NinjaTrader 8 Desktop</b>, version <b>8.1.5.0 or later</b>. It doesn't run on NinjaTrader web, mobile or Tradovate.</li>
+                  <li><b>An active license</b> on the email you log into NinjaTrader with. The Copy Trader and the Toolbar each have their own license. Both are added for you.</li>
+                  <li><b>Your master and follower accounts connected</b> in NinjaTrader on the same PC.</li>
+                </ul>
+              </div>
+
+              <div class="nt-card" id="ct-install">
+                <h3 class="text-base font-black text-white mb-3">1. Install</h3>
+                <ol class="nt-steps">
+                  <li>Download both zips from your tools above. <b>Don't unzip them.</b></li>
+                  <li>Control Center &rarr; <b>Tools &rarr; Import &rarr; NinjaScript Add-On</b>. Import the <b>Copy Trader</b> zip first.</li>
+                  <li>Then import the <b>Toolbar</b> zip, if you want it. It's optional.</li>
+                  <li><b>Restart NinjaTrader.</b></li>
+                </ol>
+              </div>
+
+              <div class="nt-card" id="ct-add">
+                <h3 class="text-base font-black text-white mb-3">2. Add it to one chart</h3>
+                <ol class="nt-steps">
+                  <li>On any chart, right-click &rarr; <b>Indicators…</b> (<span class="nt-code">Ctrl+I</span>). Double-click <b>FSD-X Copy Trader</b>, then <b>OK</b>.</li>
+                  <li>Add it to <b>one chart only</b>. That one copy runs every group.</li>
+                  <li>Save your workspace (<b>Workspaces &rarr; Save Workspace</b>) so it loads next time.</li>
+                </ol>
+              </div>
+
+              <div class="nt-card" id="ct-setup">
+                <h3 class="text-base font-black text-white mb-3">3. Set up a group</h3>
+                <ol class="nt-steps">
+                  <li>Open the dashboard from the copier strip. In <b>Groups</b>, pick a master account and add followers.</li>
+                  <li>Set each follower's size: a <b>multiplier</b>, a <b>fixed quantity</b> (fixed wins), or <b>invert</b>.</li>
+                  <li>Optional: trading hours, max contracts per order, and per-account rules or templates.</li>
+                  <li>Press <b>Save</b> on the group. Changes only apply after you save.</li>
+                  <li>Turn on <b>Dry run</b> and arm it first. It logs what it would copy without sending orders. Check the Log, then turn Dry run off.</li>
+                </ol>
+                <p class="nt-p">Settings are saved in <span class="nt-code">Documents\NinjaTrader 8\FSD-X Copy Trader\</span>.</p>
+              </div>
+
+              <div class="nt-card" id="ct-toolbar">
+                <h3 class="text-base font-black text-white mb-3">FSD-X Toolbar (optional)</h3>
+                <ol class="nt-steps">
+                  <li>Right-click a chart &rarr; <b>Indicators…</b> &rarr; double-click <b>FSDXToolbar</b>. Add it to your chart template so every tab gets it.</li>
+                  <li>One bar per chart window: drawing tools, hide/delete all, account, quantity, Buy Mkt, Sell Mkt, Close, and live position and P&amp;L.</li>
+                  <li>The sliders button turns risk labels, the price line and the bar countdown on or off.</li>
+                  <li>With both on the same chart, the copier strip docks into the toolbar. Without the toolbar, it floats.</li>
+                </ol>
+                <p class="nt-p">Buy Mkt and Sell Mkt send market orders with no stop. Set your stop and target yourself.</p>
+              </div>
+
+              <div class="nt-card" id="ct-license">
+                <h3 class="text-base font-black text-white mb-2">License message?</h3>
+                <p class="nt-p">Your license is linked to your NinjaTrader login email. Check the "Licensed to" email at the top of this page matches the one you log into NinjaTrader with, then restart NinjaTrader. Still stuck? Contact us with that email.</p>
+              </div>
+
+              <div class="nt-card" id="ct-risk">
+                <h3 class="text-base font-black text-white mb-2">Before you use it</h3>
+                <p class="nt-p">Users are responsible for following their broker's and prop firm's rules on copy trading. Some firms restrict or prohibit copying between accounts or between traders. Check your firm's current rules before using the FSD-X Copy Trader.</p>
+                <p class="nt-p mt-2">Futures trading involves substantial risk of loss and is not suitable for every investor. The FSD-X Copy Trader is software that copies orders between accounts the user controls. It does not provide trading signals or advice, and it does not guarantee fills, timing or results. Use at your own risk.</p>
+              </div>
+          </div>
+        </div>
+      </section>
+
       <section id="help" class="nt-panel py-10 md:py-12 px-6 md:px-12" data-panel="help">
         <div class="max-w-5xl mx-auto">
           <h2 class="text-lg md:text-xl font-black text-white">Troubleshooting</h2>
@@ -919,6 +1000,7 @@
                   <li>Download it, then <b>Tools → Import → NinjaScript Add-On</b> and pick the new zip. Say yes to replace.</li>
                   <li>Restart NinjaTrader. Your license carries over.</li>
                   <li><b>Knightfall:</b> remove the strategy from the chart and add it again so the new defaults load. Check <b>Variant</b>, <b>Risk Profile</b> and <b>Daily Loss Limit</b> before you enable it. <b>Indicators</b> like Volume and Raven pick up the update after the restart. Raven: if the dashboard looks off, remove it and add it again.</li>
+                  <li><b>Copy Trader and Toolbar:</b> re-import the updated zip and restart NinjaTrader. Your groups, accounts and templates stay. They're saved in <span class="nt-code">Documents\NinjaTrader 8\FSD-X Copy Trader\</span>, not in the zip.</li>
                   <li>Save the workspace again (<b>Workspaces → Save Workspace</b>).</li>
                 </ol>
               </div>
@@ -1047,7 +1129,10 @@
     bindEmailForm();
   }
 
-  var GUIDE = { knightfall: ['#setup', 'Setup guide'], volume: ['#volume', 'How to use it'] };
+  var GUIDE = { knightfall: ['#setup', 'Setup guide'], volume: ['#volume', 'How to use it'],
+                copier: ['#copier', 'Setup guide'], toolbar: ['#ct-toolbar', 'How to use it'] };
+  var COPIER_IDS = ['copier', 'toolbar'];
+  var COPIER_CHECKOUT = 'https://whop.com/checkout/plan_w5iPR1ZwDPEQv';
 
   function toolCard(d, p, core) {
     var cls = 'nt-tool' + (core ? ' core' : '') + (p.state === 'soon' ? ' soon' : '') + (p.state === 'locked' ? ' locked' : '');
@@ -1083,8 +1168,13 @@
       note = 'Your membership isn\'t active.';
     } else {
       pill = '<span class="nt-pill none"><span class="dot"></span>Not in your plan</span>';
-      meta = p.id === 'raven' ? 'Included with the Full Membership or Raven' : 'Included with the Full Membership';
-      acts = '<a href="memberships.html" class="nt-btn ghost">See the Full Membership</a>';
+      if (COPIER_IDS.indexOf(p.id) !== -1) {
+        meta = p.id === 'toolbar' ? 'Free with the Copy Trader' : 'Sold separately · one-time purchase';
+        acts = p.id === 'copier' ? '<a href="' + COPIER_CHECKOUT + '" target="_blank" rel="noopener" class="nt-btn ghost">Get the Copy Trader</a>' : '';
+      } else {
+        meta = p.id === 'raven' ? 'Included with the Full Membership or Raven' : 'Included with the Full Membership';
+        acts = '<a href="memberships.html" class="nt-btn ghost">See the Full Membership</a>';
+      }
     }
     return '<div class="' + cls + '">'
       + '<div class="flex items-start justify-between gap-3 flex-wrap"><span class="t-name">' + esc(p.name) + '</span>' + pill + '</div>'
@@ -1098,8 +1188,23 @@
 
   function renderTools(d) {
     var list = d.products || [];
+    var isCopier = function (p) { return COPIER_IDS.indexOf(p.id) !== -1; };
     var core = list.filter(function (p) { return p.id === 'knightfall'; });
-    var rest = list.filter(function (p) { return p.id !== 'knightfall'; });
+    var rest = list.filter(function (p) { return p.id !== 'knightfall' && !isCopier(p); });
+    var cop = list.filter(isCopier);
+    // Copier products only show once released, or to someone who owns them.
+    var copShow = cop.filter(function (p) { return p.live || p.entitled; });
+    var hasCop = copShow.some(function (p) { return p.entitled; });
+    var hasOther = list.some(function (p) { return p.entitled && !isCopier(p); });
+    $('nt-copier').innerHTML = copShow.map(function (p) { return toolCard(d, p, false); }).join('');
+    $('nt-copier-wrap').classList.toggle('hidden', !copShow.length);
+    $('nt-copier-hint').textContent = hasCop ? 'Yours: one-time purchase' : 'Sold separately';
+    // Owners see it first. Everyone else sees it after their own tools.
+    var cw = $('nt-copier-wrap'), kw = $('nt-kf-wrap');
+    if (hasCop) kw.parentNode.insertBefore(cw, kw); else kw.parentNode.insertBefore(cw, kw.nextSibling);
+    cw.classList.toggle('mb-6', hasCop); cw.classList.toggle('mt-8', !hasCop);
+    // Copy Trader only: no Knightfall upsell wall, just their tools.
+    $('nt-kf-wrap').classList.toggle('hidden', hasCop && !hasOther);
     $('nt-core').innerHTML = core.map(function (p) { return toolCard(d, p, true); }).join('');
     $('nt-addons').innerHTML = rest.map(function (p) { return toolCard(d, p, false); }).join('');
     var full = rest.some(function (p) { return p.entitled; });
@@ -1226,6 +1331,14 @@
      'Set Days to load to 365 in Data Series and reload the chart. Raven needs the history for its stop and range averages.'],
     ['Raven: levels differ from TradingView',
      'Same fixes as Knightfall: 5-minute bars, CME US Index Futures ETH, 365 days loaded, Merge non back adjusted. Then right-click the chart &rarr; Reload All Historical Data.'],
+    ['Copy Trader: nothing copies',
+     'Check the strip says <b>Armed</b> and <b>Dry run</b> is off. Check the group is <b>Active</b>, was <b>saved</b>, and each follower is ticked ON. If you set trading hours, new entries only copy inside them. The <b>Log</b> tab says why each order was skipped.'],
+    ['Copy Trader: do I add it to every chart?',
+     'No. Add it to one chart. That one copy runs every group. A second copy on another chart isn\'t needed.'],
+    ['Copy Trader: is copying allowed at my prop firm?',
+     'It depends on the firm. Some restrict or prohibit copying between accounts or between traders. Check your firm\'s current rules before you use it.'],
+    ['Toolbar says I\'m not licensed',
+     'The Toolbar has its own license, separate from the Copy Trader. Check both show <b>Licensed</b> in your tools above. If only one does, contact us with your NinjaTrader email.'],
     ['Do I need a paid NinjaTrader license?',
      'No. A free NinjaTrader account can run it in simulation and with supported brokers. Your NinjaTrader platform license is separate from your FSD-X strategy license.']
   ];
@@ -1244,6 +1357,18 @@
     // Raven-only plan: open on the Raven tab instead of Knightfall setup.
     var ent = (d.products || []).filter(function (p) { return p.entitled; }).map(function (p) { return p.id; });
     if (!location.hash && ent.indexOf('raven') !== -1 && ent.indexOf('knightfall') === -1 && window.ntShowTab) window.ntShowTab('raven');
+    // Copy Trader: open its tab when it's all they hold, and hide the
+    // Knightfall-only tabs for them. Other members keep every tab.
+    var copOnly = ent.indexOf('copier') !== -1 && ent.every(function (id) { return COPIER_IDS.indexOf(id) !== -1; });
+    ['setup', 'kfpanel', 'settings', 'dashboard', 'volume', 'raven'].forEach(function (t) {
+      var b = document.querySelector('[data-tab="' + t + '"]'); if (b) b.hidden = copOnly;
+    });
+    var cb = document.querySelector('[data-tab="copier"]');
+    var copVisible = (d.products || []).some(function (p) { return p.id === 'copier' && (p.live || p.entitled); });
+    if (cb) cb.hidden = !copVisible;
+    if (copOnly && window.ntShowTab && (!location.hash || /^#(setup|s\d)?$/.test(location.hash))) window.ntShowTab('copier');
+    // Lets the menu show this hub to plans that normally hide it (Nightwing + Copy Trader).
+    try { if (d.eligible) localStorage.setItem('fsdx_nt_hub', '1'); else localStorage.removeItem('fsdx_nt_hub'); } catch (e) {}
     $('loading-screen').classList.add('hidden');
     $('nt-content').classList.remove('hidden');
   }
@@ -1268,7 +1393,7 @@
    Any #anchor on the page opens the tab that holds it, then scrolls to it. */
 (function () {
   'use strict';
-  var TABS = ['setup', 'kfpanel', 'settings', 'dashboard', 'volume', 'raven', 'help', 'updates'];
+  var TABS = ['setup', 'kfpanel', 'settings', 'dashboard', 'volume', 'raven', 'copier', 'help', 'updates'];
   function panels() { return document.querySelectorAll('.nt-panel'); }
   function show(tab) {
     Array.prototype.forEach.call(panels(), function (p) { p.hidden = p.getAttribute('data-panel') !== tab; });
