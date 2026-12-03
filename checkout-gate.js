@@ -263,17 +263,18 @@
     eyebrow: "Before You Continue",
     title: "FSD-X Copy Trader — Terms of Service",
     points: [
-      "FSD-X Copy Trader is a <strong>NinjaTrader 8 add-on</strong> that copies orders from a master account to follower accounts <strong>you control</strong>, inside NinjaTrader on your own PC. The FSD-X Toolbar is included. It is <strong>software, not financial advice</strong>, and it does not provide trading signals.",
-      "It is a <strong>one-time purchase</strong>, sold separately from the FSD-X membership. It does not include the membership, Knightfall, the platform, Nexus or the VIP Discord.",
-      "It needs <strong>NinjaTrader 8 Desktop 8.1.5.0 or later</strong>. It does not run on NinjaTrader web, mobile or Tradovate.",
-      "When armed, <strong>it places orders on your follower accounts</strong>. <strong>You</strong> choose the accounts, sizing and limits, and you are responsible for monitoring them. Test with dry run and sim accounts first.",
-      "<strong>You</strong> are responsible for following your broker's and prop firm's rules on copy trading. Some firms restrict or prohibit copying between accounts or between traders.",
-      "Trading involves <strong>substantial risk</strong>; you can lose some or all of your capital. The software does not guarantee fills, timing or results. Software, data feeds, connections and platforms can fail.",
-      "Your license is tied to the <strong>email you log into NinjaTrader with</strong>, entered at checkout, and is added by hand. Access is limited to <strong>one person</strong>; sharing, reselling, or redistributing it ends access without refund.",
-      "<strong>All sales are final.</strong> The payment is non-refundable once purchased.",
-      "I have read and agree to the full <a href='disclosures.html' target='_blank' rel='noopener' class='text-green-400 underline hover:text-green-300'>Disclosures &amp; Terms of Service</a>."
+      "FSD-X Copy Trader is a <strong>NinjaTrader 8 add-on</strong> that copies orders from a master account to follower accounts <strong>you control</strong>, inside NinjaTrader on your own PC. The FSD-X Toolbar is included. It is <strong>software provided as is</strong> &mdash; not financial advice, not a signal service and not a managed account.",
+      "It is a <strong>one-time purchase</strong>, sold separately from the FSD-X membership. It needs <strong>NinjaTrader 8 Desktop 8.1.5.0 or later</strong> and does not run on NinjaTrader web, mobile or Tradovate.",
+      "When armed, <strong>it places, changes and closes orders on your follower accounts</strong>. <strong>You</strong> choose the accounts, sizing and limits, and you are responsible for every order it places.",
+      "Copies can be <strong>delayed, partial, rejected, duplicated or missed</strong>, and fills can differ between accounts. Software, NinjaTrader, data feeds, brokers and connections can fail. The safety features reduce some risks; they don't remove them.",
+      "<strong>Test it first:</strong> dry run, then sim accounts, then small size. Monitor your accounts whenever it is armed.",
+      "<strong>You</strong> are responsible for following your broker's and prop firm's rules. Some firms restrict or prohibit copy trading. A rule violation, failed evaluation, closed account or withheld payout is your responsibility.",
+      "Trading involves <strong>substantial risk</strong>; you can lose some or all of your capital. <strong>FSD-X is not liable</strong> for any loss, missed trade, account breach, rule violation or other damage from using the Copy Trader or the Toolbar, however caused.",
+      "Your license is tied to the <strong>email you log into NinjaTrader with</strong>, entered at checkout, and is added by hand. It is for <strong>one person</strong>; sharing, reselling or redistributing it ends access without refund.",
+      "<strong>All sales are final.</strong> The payment is non-refundable once purchased, including if your broker or prop firm doesn't allow it or it doesn't suit your setup.",
+      "I have read and agree to the full <a href='disclosures.html#copier' target='_blank' rel='noopener' class='text-green-400 underline hover:text-green-300'>Copy Trader terms</a> and <a href='disclosures.html' target='_blank' rel='noopener' class='text-green-400 underline hover:text-green-300'>Disclosures &amp; Terms of Service</a>."
     ],
-    agree: "I accept the FSD-X Copy Trader Terms and take full responsibility for all activity, losses, and outcomes on my accounts, including every order the copier places. FSD-X is not liable for any result.",
+    agree: "I understand this is a final, non-refundable purchase. I accept the FSD-X Copy Trader Terms, I will test it on sim first, and I take full responsibility for my accounts and every order the copier places. FSD-X is not liable for any result.",
     proceed: "Continue to Checkout"
   };
 
