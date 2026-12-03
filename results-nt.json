@@ -1,7 +1,7 @@
 {
   "_how": "Knightfall results from NinjaTrader. One Strategy Analyzer Trades-grid export per variant (v1.3.0+ tagged entry names, commission on, slippage 1, any Flag Sizing setting; DLL must not have skipped a trade). Each variant gets its own tab on results.html: engine stats, setups, calculator and downloads, all rebuilt from that variant's one file. Run from the site root: python3 build_kf.py --config results-nt.json. It verifies the rebuild against the NT check exports first and stops if any trade differs.",
-  "updated": "Dec 2, 2026",
-  "version": "Knightfall MK2 · NinjaTrader build 1.4.15",
+  "updated": "Dec 3, 2026",
+  "version": "Knightfall MK2 · NinjaTrader build 1.4.16",
   "variants": {
     "v2": {
       "label": "V2 Runner",
@@ -27,7 +27,7 @@
       "recommended": true,
       "variant": "v2",
       "risk": 250,
-      "flags": false,
+      "flags": true,
       "dll": 500
     },
     {
@@ -128,6 +128,13 @@
       "variant": "v2",
       "risk": 250,
       "flags": false,
+      "dll": 500
+    },
+    {
+      "file": "nt-checks/v2-250-flagson-dll500-v1415.csv",
+      "variant": "v2",
+      "risk": 250,
+      "flags": true,
       "dll": 500
     }
   ],
