@@ -1132,7 +1132,7 @@
   var GUIDE = { knightfall: ['#setup', 'Setup guide'], volume: ['#volume', 'How to use it'],
                 copier: ['#copier', 'Setup guide'], toolbar: ['#ct-toolbar', 'How to use it'] };
   var COPIER_IDS = ['copier', 'toolbar'];
-  var COPIER_CHECKOUT = 'https://whop.com/checkout/plan_w5iPR1ZwDPEQv';
+  var COPIER_CHECKOUT = 'copier.html#pricing';
 
   function toolCard(d, p, core) {
     var cls = 'nt-tool' + (core ? ' core' : '') + (p.state === 'soon' ? ' soon' : '') + (p.state === 'locked' ? ' locked' : '');
@@ -1170,7 +1170,7 @@
       pill = '<span class="nt-pill none"><span class="dot"></span>Not in your plan</span>';
       if (COPIER_IDS.indexOf(p.id) !== -1) {
         meta = p.id === 'toolbar' ? 'Free with the Copy Trader' : 'Sold separately · one-time purchase';
-        acts = p.id === 'copier' ? '<a href="' + COPIER_CHECKOUT + '" target="_blank" rel="noopener" class="nt-btn ghost">Get the Copy Trader</a>' : '';
+        acts = p.id === 'copier' ? '<a href="' + COPIER_CHECKOUT + '" class="nt-btn ghost">See the Copy Trader</a>' : '';
       } else {
         meta = p.id === 'raven' ? 'Included with the Full Membership or Raven' : 'Included with the Full Membership';
         acts = '<a href="memberships.html" class="nt-btn ghost">See the Full Membership</a>';

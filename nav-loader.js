@@ -276,6 +276,19 @@ var FSDX_MENU = [
       ['tradingview-update.html', 'TradingView update', 'Seat terms and what changed for members', '', 'info', 'gray']
     ],
     either: [['nightwing.html', 'Nightwing $9.99/mo'], ['free-indicators.html', 'Free indicators'], ['nightwing.html#nexus', 'Nexus 3.0'], ['releases.html', 'Releases'], ['compare.html', 'Compare plans']] },
+  /* Dec 2 2026 — FSD-X Copy Trader: its own store. One-time add-on for NT8,
+     sold outside the membership. The Toolbar comes with it. */
+  { id: 'copier', label: 'Copy Trader', w: 820, eyebrow: 'NinjaTrader 8 add-on',
+    feature: { kind: 'plan', kicker: 'One-time purchase', title: 'FSD-X Copy Trader', href: 'copier.html', price: '$99.99', per: 'one time',
+      checks: ['Copy a master to your follower accounts', 'Groups, sizing and per-account rules', 'Exit Everything in one click', 'FSD-X Toolbar included'],
+      cta: 'See the Copy Trader', ctaMember: 'See the Copy Trader →' },
+    items: [
+      ['copier.html#features', 'What it does', 'Groups, sizing, rules and safety', '', 'layers', 'green'],
+      ['copier.html#tour', 'See the screens', 'Groups, strip, templates and trade history', '', 'monitor', 'blue'],
+      ['copier.html#toolbar', 'FSD-X Toolbar', 'Free with the Copy Trader. Tools and order buttons', '', 'list', 'orange'],
+      ['ninjatrader-members.html#copier', 'Setup and downloads', 'For buyers: install steps and the zips', '', 'rocket', 'gray'],
+      ['copier.html#faq', 'Copy Trader FAQ', 'Prop firm rules, requirements, updates', '', 'help', 'purple']
+    ] },
   { id: 'results', label: 'Results', w: 680, eyebrow: 'The proof',
     note: 'Backtests are hypothetical. Past performance doesn’t guarantee future results.',
     feature: { kind: 'chart', kicker: 'See the data', title: "Don't take our word for it",
@@ -401,6 +414,13 @@ var FSDX_DISCORD = 'https://discord.gg/RePdHESvSx';
     '.fxn-cta:hover{filter:brightness(1.08)}',
     '@media (max-width:1279px){html:not(.fx-guest) .fxn-dc{display:none}}',
     '@media (max-width:1100px){.fxn-in{padding:0 14px}.fxn-b{padding:9px 9px;font-size:13.5px}.fxn-login,.fxn-dc{display:none}.fxn-logo{margin-right:10px}}',
+    /* Dec 2026: the Copy Trader menu made the bar one item longer. Tighten
+       the items before anything has to wrap or clip. */
+    '@media (max-width:1439px){.fxn-b,.fxn-home{padding:9px 10px;font-size:14px}html.fx-guest .fxn-in{padding:0 24px}}',
+    '@media (max-width:1365px){html.fx-guest .fxn-dc{display:none}}',
+    '@media (max-width:1300px){html:not(.fx-guest) .fxn-b,html:not(.fx-guest) .fxn-home{padding:9px 8px;font-size:13.5px}html:not(.fx-guest) .fxn-in{padding:0 14px}}',
+    '@media (max-width:1250px){html.fx-guest .fxn-b{padding:9px 8px;font-size:13.5px}}',
+    '@media (max-width:1200px){.fxn-in > nav > .fxn-home{display:none}}',
     /* ── style A panels: featured column + icon rows ── */
     '.fxn-p.fx2{display:none;padding:0;overflow:hidden;border-radius:20px;box-shadow:0 30px 80px -24px rgba(0,0,0,.95)}',
     '.fxn-m.open .fxn-p.fx2{display:grid;grid-template-columns:260px minmax(0,1fr)}',
@@ -540,8 +560,8 @@ function fsdxMountTopNav() {
   }
 
   var menus = FSDX_MENU.map(function (m) {
-    var isHere = m.items.some(function (it) { return it[0] === here; }) || (m.foot && m.foot[0] === here);
     var fHref = m.feature && m.feature.href;
+    var isHere = m.items.some(function (it) { return it[0] === here; }) || (m.foot && m.foot[0] === here) || fHref === here;
     // the featured page already has its own panel on the left — don't list it twice
     var rows = m.items.filter(function (it) { return it[0] !== fHref; }).map(rowHtml).join('');
     var right = '<div class="fxn-r">'
@@ -1506,6 +1526,7 @@ function fsdxPlanCtas() {
     var g = a.getAttribute('data-gate') || '';
     var href = a.getAttribute('href') || '';
     if (g === 'ntsolo') return 'ntsolo';
+    if (g === 'copier') return 'copier';
     if (g === 'raven' || g === 'ravennt') return 'raven';
     if (g === 'nightwing') return 'nightwing';
     // ntpro / ntonetime = FSD-X Trading Pro — NinjaTrader 8; tvonetime = the TradingView one-time.
@@ -1520,12 +1541,16 @@ function fsdxPlanCtas() {
     ntsolo: VIP || plan === 'ntsolo',
     raven: VIP || plan === 'raven',
     nightwing: VIP || plan === 'site' || plan === 'raven' || plan === 'ntsolo',
+    // Only a copier-only account is known to own it; members who bought it
+    // keep their main plan here, so their button stays a normal buy link.
+    copier: plan === 'copier',
   };
   var GO = {
     membership: ['dashboard.html', 'Dashboard'],
     ntsolo: ['ninjatrader-members.html', 'NinjaTrader Hub'],
     raven: ['setup.html#step-4', 'Claim on Whop'],
     nightwing: ['dashboard.html', 'Dashboard'],
+    copier: ['ninjatrader-members.html#copier', 'NinjaTrader Hub'],
   };
 
   document.querySelectorAll('a[href*="whop.com/checkout/"]').forEach(function (a) {

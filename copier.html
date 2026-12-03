@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-fx="a">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FSD-X Copy Trader for NinjaTrader 8 — one-time add-on</title>
+  <meta name="description" content="FSD-X Copy Trader is a NinjaTrader 8 add-on that copies trades from a master account to your follower accounts inside NinjaTrader. Copy groups, follower sizing, per-account rules, pass protection and one-click Exit Everything. The FSD-X Toolbar is included." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FSD-X Copy Trader for NinjaTrader 8" />
+  <meta property="og:description" content="Copy trades from a master account to your follower accounts inside NinjaTrader 8. One-time purchase. FSD-X Toolbar included." />
+  <meta property="og:image" content="https://www.fsdxtrading.com/copier-og.jpg" />
+  <meta property="og:url" content="https://www.fsdxtrading.com/copier.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FSD-X Copy Trader for NinjaTrader 8" />
+  <meta name="twitter:description" content="Copy trades from a master account to your follower accounts inside NinjaTrader 8. One-time purchase. FSD-X Toolbar included." />
+  <meta name="twitter:image" content="https://www.fsdxtrading.com/copier-og.jpg" />
+  <link rel="canonical" href="https://www.fsdxtrading.com/copier.html" />
+  <link rel="stylesheet" href="tailwind.css">
+  <script src="fsdx-theme.js?v=20260830"></script>
+  <script src="analytics.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://www.fsdxtrading.com/copier.html#copier",
+  "name": "FSD-X Copy Trader",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Windows (NinjaTrader 8 Desktop 8.1.5.0 or later)",
+  "description": "A NinjaTrader 8 add-on that copies trades from a master account to follower accounts inside NinjaTrader, on the user's own PC, using NinjaTrader's own account connections. Features copy groups, follower sizing by multiplier, fixed quantity or inverted, per-account daily and per-trade limits, rule templates, pass protection, trading-hours windows, a safety stop, an out-of-sync guard, one-click Exit Everything, a dry run mode, and a dashboard with live P&L, trade history and logs. The FSD-X Toolbar is included. It does not provide trading signals or advice.",
+  "brand": { "@id": "https://www.fsdxtrading.com/#organization" },
+  "url": "https://www.fsdxtrading.com/copier.html",
+  "offers": { "@type": "Offer", "price": "99.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.fsdxtrading.com/copier.html#pricing" }
+}
+  </script>
+  <style>
+    body { background-color: #000; }
+    .ct-wrap { max-width: 72rem; margin: 0 auto; }
+    .ct-ey { color: #4ade80; text-transform: uppercase; letter-spacing: .3em; font-size: 10px; font-weight: 800; }
+    .ct-h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 900; letter-spacing: -.03em; line-height: 1.02; }
+    .ct-h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
+    .ct-g { color: #4ade80; }
+    .ct-lead { color: #a1a1aa; font-size: 1.05rem; line-height: 1.65; max-width: 44rem; }
+    .ct-sub { color: #a1a1aa; font-size: .92rem; line-height: 1.6; }
+    .ct-sec { padding: 4.5rem 1.5rem; border-top: 1px solid rgba(255,255,255,.07); }
+    @media (min-width: 768px) { .ct-sec { padding: 5.5rem 3rem; } }
+    .ct-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .95rem 1.6rem; border-radius: 1rem; font-weight: 800; font-size: .95rem; transition: all .15s; text-decoration: none; }
+    .ct-btn.solid { background: #22c55e; color: #000; }
+    .ct-btn.solid:hover { background: #4ade80; }
+    .ct-btn.ghost { border: 1px solid rgba(255,255,255,.15); color: #fff; }
+    .ct-btn.ghost:hover { background: rgba(255,255,255,.06); }
+    .ct-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
+    .ct-pill { font-size: 12px; font-weight: 700; color: #d4d4d8; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); padding: .4rem .8rem; border-radius: 999px; }
+    /* The screenshots carry their own framed card, so no second frame here. */
+    .ct-shot { border-radius: 1.25rem; overflow: hidden; }
+    .ct-shot img { display: block; width: 100%; height: auto; }
+    .ct-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 2rem 0 1.5rem; }
+    .ct-tab { padding: .55rem 1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.02); color: #a1a1aa; font-size: 13px; font-weight: 700; cursor: pointer; transition: all .15s; }
+    .ct-tab:hover { color: #fff; border-color: rgba(255,255,255,.25); }
+    .ct-tab[aria-selected="true"] { color: #4ade80; border-color: rgba(74,222,128,.55); background: rgba(74,222,128,.08); }
+    .ct-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 2.25rem; }
+    @media (min-width: 700px) { .ct-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1050px) { .ct-grid.c3 { grid-template-columns: repeat(3, 1fr); } }
+    .ct-card { background: #0c0c0f; border: 1px solid rgba(255,255,255,.08); border-radius: 1.1rem; padding: 1.4rem 1.4rem 1.3rem; }
+    .ct-card h3 { font-size: 1.05rem; font-weight: 800; color: #fff; margin: 0 0 .45rem; }
+    .ct-card p { color: #a1a1aa; font-size: .88rem; line-height: 1.6; margin: 0; }
+    .ct-num { display: inline-flex; width: 2rem; height: 2rem; border-radius: .6rem; align-items: center; justify-content: center; font-weight: 900; font-size: .85rem; color: #4ade80; background: rgba(74,222,128,.1); border: 1px solid rgba(74,222,128,.25); margin-bottom: .9rem; }
+    .ct-list { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: .7rem; }
+    .ct-list li { display: flex; gap: .65rem; color: #d4d4d8; font-size: .92rem; line-height: 1.5; }
+    .ct-list li::before { content: ""; flex: 0 0 auto; width: .5rem; height: .5rem; margin-top: .45rem; border-radius: 999px; background: #4ade80; }
+    .ct-price { background: linear-gradient(180deg, rgba(74,222,128,.07), rgba(12,12,15,1) 45%); border: 1px solid rgba(74,222,128,.3); border-radius: 1.5rem; padding: 2rem; }
+    .ct-amt { font-size: 3.2rem; font-weight: 900; letter-spacing: -.03em; line-height: 1; }
+    .ct-faq { border-bottom: 1px solid rgba(255,255,255,.07); padding: 1.1rem 0; cursor: pointer; }
+    .ct-faq summary { list-style: none; font-weight: 800; color: #fff; font-size: .95rem; display: flex; justify-content: space-between; gap: 1rem; }
+    .ct-faq summary::-webkit-details-marker { display: none; }
+    .ct-faq summary::after { content: "+"; color: #4ade80; font-weight: 900; }
+    .ct-faq[open] summary::after { content: "–"; }
+    .ct-faq p { color: #a1a1aa; font-size: .88rem; line-height: 1.6; margin: .7rem 0 0; }
+    .ct-note { border: 1px solid rgba(250,204,21,.25); background: rgba(250,204,21,.05); border-radius: 1rem; padding: 1.1rem 1.25rem; color: #d4d4d8; font-size: .86rem; line-height: 1.6; }
+    .ct-strip { border: 1px solid rgba(255,255,255,.1); border-radius: .9rem; overflow-x: auto; background: #0f0f12; }
+    .ct-strip img { display: block; min-width: 1100px; width: 100%; height: auto; }
+  </style>
+</head>
+
+<body class="text-white bg-black min-h-screen flex flex-col md:flex-row overflow-x-hidden antialiased">
+
+  <header class="md:hidden w-full bg-zinc-950 border-b border-white/10 p-4 sticky top-0 z-50 flex items-center justify-between">
+    <div class="text-2xl font-black tracking-wider text-green-400">FSD-X</div>
+    <button onclick="toggleMobileMenu()" class="border border-white/10 bg-zinc-900 px-3 py-1.5 rounded text-xs tracking-wider hover:bg-zinc-800 transition">// MENU</button>
+  </header>
+
+  <aside id="sidebar-panel" class="w-64 fixed inset-y-0 left-0 bg-zinc-950 border-r border-white/10 flex flex-col justify-between p-6 z-50 overflow-y-auto transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+    <div id="nav-content" class="flex flex-col justify-between h-full"></div>
+  </aside>
+
+  <main class="flex-1 md:pl-64 w-full flex flex-col justify-between min-h-screen h-auto">
+    <div class="w-full flex-1">
+
+      <!-- ══════════════ HERO ══════════════ -->
+      <section style="padding:4.5rem 1.5rem 3.5rem" class="md:px-12">
+        <div class="ct-wrap" style="text-align:center">
+          <div class="ct-ey">FSD-X · NinjaTrader 8 add-on</div>
+          <h1 class="ct-h1" style="margin-top:1rem">Copy every trade.<br><span class="ct-g">From one chart.</span></h1>
+          <p class="ct-lead" style="margin:1.4rem auto 0">FSD-X Copy Trader copies trades from a master account to your follower accounts inside NinjaTrader 8. It runs on your own PC through NinjaTrader's own account connections. No outside API, bridge or web service.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-top:2rem">
+            <a href="https://whop.com/checkout/plan_w5iPR1ZwDPEQv" data-gate="copier" target="_blank" rel="noopener" class="ct-btn solid">Get the Copy Trader · $99.99</a>
+            <a href="#features" class="ct-btn ghost">See what it does</a>
+          </div>
+          <div class="ct-pills" style="justify-content:center">
+            <span class="ct-pill">One-time purchase</span>
+            <span class="ct-pill">FSD-X Toolbar included</span>
+            <span class="ct-pill">NinjaTrader 8 Desktop</span>
+            <span class="ct-pill">Updates in the NinjaTrader Hub</span>
+          </div>
+        </div>
+        <div class="ct-wrap" style="margin-top:3rem">
+          <div class="ct-shot"><img src="copier-1-overview.webp" alt="FSD-X Copy Trader strip docked in the FSD-X Toolbar on a NinjaTrader 8 chart, with the group list open" width="1600" height="675"></div>
+        </div>
+      </section>
+
+      <!-- ══════════════ TOUR ══════════════ -->
+      <section class="ct-sec" id="tour">
+        <div class="ct-wrap" style="text-align:center">
+          <div class="ct-ey">// Look inside</div>
+          <h2 class="ct-h2" style="margin-top:.8rem">One dashboard for every account.</h2>
+          <div class="ct-tabs" role="tablist" aria-label="Copy Trader screens">
+            <button type="button" class="ct-tab" role="tab" aria-selected="true" data-shot="copier-2-groups.webp" data-cap="One master, its own followers. Each group gets its own hours, sizing and order cap." data-alt="Groups tab: master account, followers, sizing, trading hours and order cap">Groups</button>
+            <button type="button" class="ct-tab" role="tab" aria-selected="false" data-shot="copier-3-strip.webp" data-cap="Every group and account at a glance: position, open P&amp;L, day P&amp;L and status." data-alt="Compact strip: every group and account with position, open P&amp;L, day P&amp;L and status">Compact strip</button>
+            <button type="button" class="ct-tab" role="tab" aria-selected="false" data-shot="copier-4-templates.webp" data-cap="Set rules once and apply them to many accounts: daily limits, per-trade limits and pass protection." data-alt="Templates tab: daily limits, per-trade limits and pass protection">Rule templates</button>
+            <button type="button" class="ct-tab" role="tab" aria-selected="false" data-shot="copier-5-trades.webp" data-cap="Closed trades with P&amp;L per account, speed and slippage. Plus a full log." data-alt="Trades tab: closed trades with P&amp;L per account, speed and slippage">Trade history</button>
+            <button type="button" class="ct-tab" role="tab" aria-selected="false" data-shot="copier-6-safety.webp" data-cap="Exit everything in one click, backed by pass protection, trading hours and per-account limits." data-alt="Exit all button on the strip, with pass protection, trading hours and per-account limits">Safety</button>
+          </div>
+          <div class="ct-shot"><img id="ct-tour-img" src="copier-2-groups.webp" alt="Groups tab: master account, followers, sizing, trading hours and order cap" width="1600" height="675" loading="lazy"></div>
+          <p id="ct-tour-cap" class="ct-lead" style="margin:1.2rem auto 0;font-size:1rem">One master, its own followers. Each group gets its own hours, sizing and order cap.</p>
+          <p class="ct-sub" style="margin-top:.6rem;font-size:.8rem">Screens from simulated accounts. They show the software, not a performance record.</p>
+        </div>
+      </section>
+
+      <!-- ══════════════ FEATURES ══════════════ -->
+      <section class="ct-sec" id="features">
+        <div class="ct-wrap">
+          <div class="ct-ey">// What it does</div>
+          <h2 class="ct-h2" style="margin-top:.8rem">Your rules on every account.</h2>
+          <p class="ct-lead" style="margin-top:1rem">Set up groups once. Each follower gets its own size and its own limits.</p>
+          <div class="ct-grid c3">
+            <div class="ct-card"><h3>Copy groups</h3><p>Run several groups at once. Each has its own master, followers, trading hours and order cap.</p></div>
+            <div class="ct-card"><h3>Follower sizing</h3><p>Size each follower by a multiplier or a fixed quantity, or invert it to take the opposite side.</p></div>
+            <div class="ct-card"><h3>Per-account limits</h3><p>Max profit and max loss per day, max loss per trade, max trades per day and max contracts.</p></div>
+            <div class="ct-card"><h3>Rule templates</h3><p>Save a rule set once and apply it to many accounts. Edit the template and every account using it updates.</p></div>
+            <div class="ct-card"><h3>Pass protection</h3><p>Closes and locks an account when it reaches the profit target you set for it.</p></div>
+            <div class="ct-card"><h3>Trading hours</h3><p>Copy new entries only inside your window, with an optional flatten when it ends. Exits still copy.</p></div>
+            <div class="ct-card"><h3>Safety built in</h3><p>A safety stop, an out-of-sync guard, a fat-finger cap per order and one-click Exit Everything.</p></div>
+            <div class="ct-card"><h3>Dry run</h3><p>Arm it in dry run first. It logs what it would copy without sending a single order.</p></div>
+            <div class="ct-card"><h3>Dashboard and strip</h3><p>Live P&amp;L, trade history and logs in the dashboard. A compact strip keeps every group in view on your chart.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════ TOOLBAR ══════════════ -->
+      <section class="ct-sec" id="toolbar">
+        <div class="ct-wrap">
+          <div class="ct-ey">// Included free</div>
+          <h2 class="ct-h2" style="margin-top:.8rem">The FSD-X Toolbar comes with it.</h2>
+          <p class="ct-lead" style="margin-top:1rem">A chart toolbar for NinjaTrader 8. It's optional. Add it and the copier strip docks right into it.</p>
+          <div class="ct-strip" style="margin-top:2rem"><img src="copier-toolbar-row.webp" alt="FSD-X Toolbar on a NinjaTrader 8 chart: drawing tools, the docked Copy Trader strip, bar countdown, account, quantity, Buy Mkt, Sell Mkt and Close" width="1910" height="60" loading="lazy"></div>
+          <p class="ct-sub" style="margin-top:.6rem">Scroll sideways on a phone to see the whole bar.</p>
+          <div class="ct-grid">
+            <div class="ct-card">
+              <h3>Drawing tools</h3>
+              <ul class="ct-list">
+                <li>Seven FSD-X tools: Long/Short with an R ruler, Fib, Measure, 50% Box, Channel, Trend Line, Horizontal Line</li>
+                <li>Hide all and delete all, one click each</li>
+              </ul>
+            </div>
+            <div class="ct-card">
+              <h3>Orders and chart overlays</h3>
+              <ul class="ct-list">
+                <li>Account, quantity, Buy Mkt, Sell Mkt and Close, with live position and P&amp;L</li>
+                <li>Risk labels on stop and target lines in $, points, ticks or R</li>
+                <li>Last-price line colored by candle, plus a bar countdown</li>
+              </ul>
+            </div>
+          </div>
+          <p class="ct-sub" style="margin-top:1rem">Buy Mkt and Sell Mkt send market orders with no stop. Set your own stop and target.</p>
+        </div>
+      </section>
+
+      <!-- ══════════════ HOW YOU GET IT ══════════════ -->
+      <section class="ct-sec" id="how">
+        <div class="ct-wrap">
+          <div class="ct-ey">// How you get it</div>
+          <h2 class="ct-h2" style="margin-top:.8rem">Buy once. Download from the hub.</h2>
+          <div class="ct-grid c3">
+            <div class="ct-card"><span class="ct-num">01</span><h3>Check out</h3><p>Enter the email on your NinjaTrader account at checkout. Your license is tied to that login, not your PC.</p></div>
+            <div class="ct-card"><span class="ct-num">02</span><h3>License added</h3><p>We add your Copy Trader and Toolbar licenses by hand, usually within 24 hours. You get an email when they're active.</p></div>
+            <div class="ct-card"><span class="ct-num">03</span><h3>Download and set up</h3><p>Sign in to the NinjaTrader Hub, download both zips and follow the setup steps. New versions show up there too.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════ PRICING ══════════════ -->
+      <section class="ct-sec" id="pricing">
+        <div class="ct-wrap" style="display:grid;gap:2rem;align-items:start" id="ct-price-grid">
+          <div>
+            <div class="ct-ey">// Pricing</div>
+            <h2 class="ct-h2" style="margin-top:.8rem">One payment. No subscription.</h2>
+            <p class="ct-lead" style="margin-top:1rem">The Copy Trader is its own product. You don't need a membership to buy it, and it isn't part of the membership.</p>
+            <ul class="ct-list">
+              <li>FSD-X Copy Trader for NinjaTrader 8</li>
+              <li>FSD-X Toolbar and its 7 drawing tools</li>
+              <li>Updates through the NinjaTrader Hub</li>
+              <li>Needs NinjaTrader 8 Desktop 8.1.5.0 or later. Not NinjaTrader web, mobile or Tradovate</li>
+            </ul>
+          </div>
+          <div class="ct-price">
+            <div class="ct-ey">One-time purchase</div>
+            <div style="display:flex;align-items:baseline;gap:.6rem;margin-top:1rem"><span class="ct-amt">$99.99</span><span class="ct-sub">one time</span></div>
+            <p class="ct-sub" style="margin-top:.8rem">Toolbar included. All sales are final once purchased.</p>
+            <a href="https://whop.com/checkout/plan_w5iPR1ZwDPEQv" data-gate="copier" target="_blank" rel="noopener" class="ct-btn solid" style="width:100%;margin-top:1.5rem">Get the Copy Trader</a>
+            <p class="ct-sub" style="margin-top:1rem;font-size:.8rem">Already bought it? <a href="ninjatrader-members.html#copier" class="ct-g" style="font-weight:700">Open the NinjaTrader Hub &rarr;</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════ FAQ ══════════════ -->
+      <section class="ct-sec" id="faq">
+        <div class="ct-wrap" style="max-width:48rem">
+          <div class="ct-ey">// Questions</div>
+          <h2 class="ct-h2" style="margin-top:.8rem">Copy Trader FAQ</h2>
+          <div style="margin-top:1.5rem">
+            <details class="ct-faq"><summary>How do I get it after I buy?</summary><p>Enter the email on your NinjaTrader account at checkout. We add your license by hand, usually within 24 hours. Then sign in and download it from the NinjaTrader Hub on the site.</p></details>
+            <details class="ct-faq"><summary>Does it use an API or outside service?</summary><p>No. It runs inside NinjaTrader 8 on your PC and uses NinjaTrader's own account connections.</p></details>
+            <details class="ct-faq"><summary>Is copy trading allowed at my prop firm?</summary><p>It depends on the firm. Some restrict or prohibit copying between accounts or between traders. Check your firm's current rules before you use it.</p></details>
+            <details class="ct-faq"><summary>What do I need to run it?</summary><p>NinjaTrader 8 Desktop, version 8.1.5.0 or later, with your master and follower accounts connected on the same PC. It doesn't run on NinjaTrader web, mobile or Tradovate.</p></details>
+            <details class="ct-faq"><summary>Do I need a membership?</summary><p>No. The Copy Trader is sold on its own. Members can buy it too, and it shows up next to their other tools in the NinjaTrader Hub.</p></details>
+            <details class="ct-faq"><summary>Is it a subscription?</summary><p>No. It's a one-time purchase. Your license is tied to your NinjaTrader login.</p></details>
+            <details class="ct-faq"><summary>What's the FSD-X Toolbar?</summary><p>A free chart toolbar that comes with the Copy Trader: FSD-X drawing tools, order buttons and risk labels. It's optional. The copier works with or without it.</p></details>
+            <details class="ct-faq"><summary>How do updates work?</summary><p>New versions are posted in the NinjaTrader Hub. You'll see "Update available" there. Download it, re-import it and restart NinjaTrader. Your groups and settings stay.</p></details>
+            <details class="ct-faq"><summary>Can I get a refund?</summary><p>No. All sales are final once purchased. Check the requirements above before you buy. If you have a license or install issue, contact us and we'll help.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════ BEFORE YOU BUY ══════════════ -->
+      <section class="ct-sec" id="risk">
+        <div class="ct-wrap" style="max-width:48rem">
+          <div class="ct-note">
+            <p style="margin:0">Users are responsible for following their broker's and prop firm's rules on copy trading. Some firms restrict or prohibit copying between accounts or between traders. Check your firm's current rules before using the FSD-X Copy Trader.</p>
+            <p style="margin:.8rem 0 0">Futures trading involves substantial risk of loss and is not suitable for every investor. The FSD-X Copy Trader is software that copies orders between accounts the user controls. It does not provide trading signals or advice, and it does not guarantee fills, timing or results. Use at your own risk.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem;justify-content:center">
+            <a href="https://cal.com/fsdxtrading/questions" target="_blank" rel="noopener noreferrer" class="ct-btn ghost">Questions? Book a quick call</a>
+            <a href="https://discord.gg/RePdHESvSx" target="_blank" rel="noopener noreferrer" class="ct-btn ghost">Join the free Discord</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="bg-zinc-950 border-t border-white/10 px-6 md:px-12 py-12 w-full mt-auto">
+      <div class="max-w-5xl mx-auto space-y-6">
+        <div>
+          <span class="text-[10px] bg-zinc-900 border border-white/10 text-zinc-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">Futures & Forex Risk Disclosure</span>
+          <p class="text-xs text-zinc-400 leading-relaxed mt-2">Futures and forex trading contains substantial risk and is not for every investor. An investor could potentially lose all or more than the initial investment. Risk capital is money that can be lost without jeopardizing ones' financial security or life style. Only risk capital should be used for trading and only those with sufficient risk capital should consider trading. Past performance is not necessarily indicative of future results.</p>
+        </div>
+        <div>
+          <span class="text-[10px] bg-zinc-900 border border-white/10 text-zinc-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">Software Disclosure</span>
+          <p class="text-xs text-zinc-400 leading-relaxed mt-2">FSD-X Copy Trader is software that copies orders between NinjaTrader accounts the user controls. Features may change between versions. Screens shown use simulated accounts and illustrate the software; they are not a performance record. FSD-X is an independent software provider, not a broker or financial advisor. The user is solely responsible for their accounts, settings, and compliance with broker and prop-firm rules, some of which restrict or prohibit copy trading. Validate on sim accounts before risking real capital.</p>
+        </div>
+        <div>
+          <span class="text-[10px] bg-zinc-900 border border-white/10 text-zinc-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">Trademark Notice</span>
+          <p class="text-xs text-zinc-400 leading-relaxed mt-2">NinjaTrader® is a registered trademark of NinjaTrader Group, LLC. No NinjaTrader company has any affiliation with the owner, developer, or provider of the products or services described herein, or any interest, ownership or otherwise, in any such product or service, or endorses, recommends or approves any such product or service.</p>
+        </div>
+        <nav class="mt-8 pt-6 border-t border-white/5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-zinc-400">
+          <a href="index.html" class="hover:text-green-400 transition">Home</a>
+          <a href="ninjatrader.html" class="hover:text-green-400 transition">NinjaTrader</a>
+          <a href="copier.html" class="hover:text-green-400 transition">Copy Trader</a>
+          <a href="memberships.html" class="hover:text-green-400 transition">Membership</a>
+          <a href="releases.html" class="hover:text-green-400 transition">Releases</a>
+          <a href="faq.html" class="hover:text-green-400 transition">FAQ</a>
+          <a href="contact.html" class="hover:text-green-400 transition">Contact</a>
+          <a href="disclosures.html" class="hover:text-green-400 transition">Disclosures</a>
+        </nav>
+        <div class="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-500 gap-4 text-center sm:text-left">
+          <div>FSD-X · Systematic Futures Trading • NinjaTrader® Ecosystem Vendor</div>
+          <div>&copy; 2026 FSD-X Trading by DJ Trades. All rights reserved.</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Screen tour tabs
+    (function () {
+      var img = document.getElementById('ct-tour-img');
+      var tabs = document.querySelectorAll('.ct-tab');
+      Array.prototype.forEach.call(tabs, function (t) {
+        t.addEventListener('click', function () {
+          Array.prototype.forEach.call(tabs, function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+          img.src = t.getAttribute('data-shot');
+          img.alt = t.getAttribute('data-alt');
+          document.getElementById('ct-tour-cap').innerHTML = t.getAttribute('data-cap');
+        });
+      });
+      // Two columns for pricing on wide screens
+      var g = document.getElementById('ct-price-grid');
+      function cols() { g.style.gridTemplateColumns = window.innerWidth >= 900 ? '1.2fr 1fr' : '1fr'; }
+      cols(); window.addEventListener('resize', cols);
+    })();
+  </script>
+  <script src="checkout-gate.js?v=20261202a"></script>
+  <script src="nav-loader.js?v=20261202a"></script>
+</body>
+</html>

@@ -41,6 +41,8 @@
     {t:'Knightfall for NinjaTrader 8 (Live)', u:'ninjatrader.html', g:'Products', kw:'ninjatrader nt8 ninja native automated hands free manual release october 23 launch'},
     {t:'Releases',              u:'releases.html',             g:'Products', kw:'releases updates changelog new what changed roadmap coming next in the works version'},
     {t:'Raven',                 u:'raven.html',                g:'Products', kw:'orb raven levels indicator breakout no grading stop target position size'},
+    {t:'FSD-X Copy Trader (NinjaTrader 8)', u:'copier.html', g:'Products', kw:'copy trader copier trade copier copy trades master follower accounts groups nt8 ninjatrader add-on one-time toolbar'},
+    {t:'FSD-X Toolbar (free with the Copy Trader)', u:'copier.html#toolbar', g:'Products', kw:'toolbar drawing tools fib measure 50% box channel risk labels buy sell market nt8'},
     {t:'Knightfall on NinjaTrader 8', u:'ninjatrader.html',        g:'Products', kw:'knightfall ninjatrader nt8 automation native one-time pay once'},
     {t:'Compare Plans',         u:'compare.html',              g:'Products', kw:'compare comparison plans tiers pricing difference which one nightwing raven membership free'},
 

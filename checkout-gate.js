@@ -255,13 +255,36 @@
     proceed: "Proceed to Checkout"
   };
 
+  /* ---- FSD-X Copy Trader (NT8) — Dec 2 2026 ----
+     One-time add-on (prod_go1Sgldgb8wjs). Not a membership. The copier places
+     orders on follower accounts, so the prop-firm and responsibility points
+     carry the weight here. */
+  var COPIER = {
+    eyebrow: "Before You Continue",
+    title: "FSD-X Copy Trader — Terms of Service",
+    points: [
+      "FSD-X Copy Trader is a <strong>NinjaTrader 8 add-on</strong> that copies orders from a master account to follower accounts <strong>you control</strong>, inside NinjaTrader on your own PC. The FSD-X Toolbar is included. It is <strong>software, not financial advice</strong>, and it does not provide trading signals.",
+      "It is a <strong>one-time purchase</strong>, sold separately from the FSD-X membership. It does not include the membership, Knightfall, the platform, Nexus or the VIP Discord.",
+      "It needs <strong>NinjaTrader 8 Desktop 8.1.5.0 or later</strong>. It does not run on NinjaTrader web, mobile or Tradovate.",
+      "When armed, <strong>it places orders on your follower accounts</strong>. <strong>You</strong> choose the accounts, sizing and limits, and you are responsible for monitoring them. Test with dry run and sim accounts first.",
+      "<strong>You</strong> are responsible for following your broker's and prop firm's rules on copy trading. Some firms restrict or prohibit copying between accounts or between traders.",
+      "Trading involves <strong>substantial risk</strong>; you can lose some or all of your capital. The software does not guarantee fills, timing or results. Software, data feeds, connections and platforms can fail.",
+      "Your license is tied to the <strong>email you log into NinjaTrader with</strong>, entered at checkout, and is added by hand. Access is limited to <strong>one person</strong>; sharing, reselling, or redistributing it ends access without refund.",
+      "<strong>All sales are final.</strong> The payment is non-refundable once purchased.",
+      "I have read and agree to the full <a href='disclosures.html' target='_blank' rel='noopener' class='text-green-400 underline hover:text-green-300'>Disclosures &amp; Terms of Service</a>."
+    ],
+    agree: "I accept the FSD-X Copy Trader Terms and take full responsibility for all activity, losses, and outcomes on my accounts, including every order the copier places. FSD-X is not liable for any result.",
+    proceed: "Continue to Checkout"
+  };
+
   // Every VIP data-gate value resolves to the same unified terms (one plan →
   // one gate). Nightwing and Raven are the two products that are genuinely
   // different, and each needs its own terms for the same reason.
   var TERMS = {
     membership: UNIFIED, tools: UNIFIED, autotrader: UNIFIED,
     nightwing: NIGHTWING, raven: RAVEN, lifetime: LIFETIME, ntsolo: NTSOLO,
-    ntpro: NTPRO, ntonetime: NTONETIME, tvonetime: TVONETIME, ravennt: RAVENNT
+    ntpro: NTPRO, ntonetime: NTONETIME, tvonetime: TVONETIME, ravennt: RAVENNT,
+    copier: COPIER
   };
 
   var pendingUrl = null;
