@@ -12,7 +12,7 @@ Backtest data (V2)
   knightfall-standard.csv, knightfall-baseline.csv, equity-curve-r.png, results.html (SEO / no-JS blocks).
   Rebuild matches the NinjaTrader run trade for trade ($85,296.50).
 - V1 data unchanged (still through Oct 13, 2026).
-- nt-checks/v2-400-flagson-dll700-v1415.csv: check file for the rebuild. results-nt.json now lists only this check
+- nt-checks/v2-400-flagson-dll700-v1415.csv and v2-250-flagsauto-dll500-v1415.csv: NinjaTrader check runs ($400 and $250), both match the rebuild trade for trade. results-nt.json lists only these two checks
   (the old v1.4.7 / V1 check files were not in the repo).
 - build_results.py: reads the new entry names (v1.4.15 adds -ORB<pts>-AVG<pts> after the stop tag).
 - results-nt.json, results-config.json: dates, version, V2 description, data end Nov 30.
