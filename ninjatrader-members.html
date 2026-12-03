@@ -530,10 +530,10 @@
                 <div class="nt-scroll">
                   <table class="nt-table">
                     <tr><th>Variant</th><th>What it does</th></tr>
-                    <tr><td>V2 Runner</td><td><b class="text-white">What we run.</b> Full size to TP2 with a trailing stop that starts at TP1 (60 pt distance, TP2 min R:R 2, TP1 offset 20, TP2 offset 25). Retuned in v1.4.4: slower 4H trend read (EMA 32 / 200), max 2 trades a session, entries until 1:00 PM CT. Flag Sizing Auto (on at $400+). Selected by default when you first add the strategy.</td></tr>
+                    <tr><td>V2 Runner</td><td><b class="text-white">What we run.</b> Full size to TP2 with a trailing stop that starts at TP1 (60 pt distance, TP2 min R:R 2, TP1 offset 20, TP2 offset 25). Retuned in v1.4.4 and updated in v1.4.15: slower 4H trend read (EMA 48 / 200), ORB tolerance 9%, max stop 165 pts, max 2 trades a session, entries until 1:00 PM CT. Flag Sizing Auto (on at $400+). Selected by default when you first add the strategy.</td></tr>
                     <tr><td>V1 Stock</td><td>The original Knightfall. Takes profit at TP1.</td></tr>
                     <tr><td>V3 Fixed Stop</td><td><b class="text-white">Experimental.</b> Every stop is the Fixed SL (default 30 pts) and the exit settings stay editable. It tested worse than V2 on the New York session; it's here for other sessions and markets.</td></tr>
-                    <tr><td>Custom</td><td>Every setting is editable. Starts at the V1 values. For your own testing. To run the pre-v1.4.4 V2, use Custom with the old values from the <a href="variant-settings.html#nt" class="text-green-400 font-bold">variant settings page</a>.</td></tr>
+                    <tr><td>Custom</td><td>Every setting is editable. Starts at the V1 values. For your own testing. To run an earlier V2 (before v1.4.15 or before v1.4.4), use Custom with the old values from the <a href="variant-settings.html#nt" class="text-green-400 font-bold">variant settings page</a>.</td></tr>
                   </table>
                 </div>
                 <p class="nt-p mt-3">The <b>No-Hedge ORB Cap</b> is locked on in V1, V2 and V3: a stop never sits past the far edge of the opening range. That means accounts running different variants can never be long and short at the same time. Only Custom can turn it off.</p>

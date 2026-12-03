@@ -1,19 +1,28 @@
-# Copy Trader page + top menu (Dec 2 2026)
+# Knightfall NT8 v1.4.15: V2 settings update + backtest refresh (Dec 2 2026)
 
-Upload all files in this folder to the site root. Site only, no worker change.
+Upload all files in this folder to the site root (keep the nt-checks folder). Site only, no worker change.
 
-New
-- copier.html: the Copy Trader page (hero, screen tour, features, Toolbar, how you get it, pricing, FAQ, risk notes)
-- copier-1-overview.webp … copier-6-safety.webp, copier-toolbar-row.webp, copier-og.jpg: page images and link preview
+V2 Runner on NinjaTrader changed three values: Fast EMA 32 -> 48, ORB Tolerance 10% -> 9%, Maximum SL 175 -> 165.
+V1, V3 and Custom unchanged. TradingView not updated.
 
-Changed
-- nav-loader.js:
-  - New "Copy Trader" menu between TradingView and Results.
-  - Menu spacing tightened so the bar fits at 1100–1440px. Under 1200px the top-bar "Start Here" link hides; it's still in the phone menu.
-  - A copier-only account sees "Included · NinjaTrader Hub" instead of a buy button.
-  - Already includes the earlier copier access changes. This replaces the nav-loader.js from copier-release.zip.
-- checkout-gate.js: "FSD-X Copy Trader — Terms of Service" box before checkout (data-gate="copier")
-- fsdx-search.js: Copy Trader and Toolbar search entries
-- ninjatrader-members.html: "See the Copy Trader" now opens copier.html (so the terms box shows) instead of going straight to checkout
-- releases.json: the Copy Trader release links to copier.html
-- sitemap.xml: copier.html added
+Backtest data (V2)
+- knightfall-nt-v2-base.csv: new v1.4.15 NinjaTrader export ($400, Flag Sizing on, DLL $700, commission + 1-tick slippage),
+  trades through Nov 30, 2026 (1,175 trades). The Dec 2 trade is left out until the month closes.
+- Rebuilt with build_kf.py and build_results.py: kf-data.js, results-data.js, knightfall-steady.csv,
+  knightfall-standard.csv, knightfall-baseline.csv, equity-curve-r.png, results.html (SEO / no-JS blocks).
+  Rebuild matches the NinjaTrader run trade for trade ($85,296.50).
+- V1 data unchanged (still through Oct 13, 2026).
+- nt-checks/v2-400-flagson-dll700-v1415.csv: check file for the rebuild. results-nt.json now lists only this check
+  (the old v1.4.7 / V1 check files were not in the repo).
+- build_results.py: reads the new entry names (v1.4.15 adds -ORB<pts>-AVG<pts> after the stop tag).
+- results-nt.json, results-config.json: dates, version, V2 description, data end Nov 30.
+
+Pages
+- releases.json: "Knightfall NT8 v1.4.15: V2 Runner settings update".
+- variant-settings.html: NinjaTrader V2 column (Fast EMA 48, ORB Tolerance 9, Max SL 165), header v1.4.15,
+  how to rebuild the old V2 in Custom; TradingView tab says TradingView V2 still uses the old three values.
+- results.html: backtest date range now from the data (V2 Nov 30, V1 Oct 13), Dec 2 update on the live card,
+  note on the walk-forward section that it was run for the Oct 19 retune, entry-name note for the new -ORB/-AVG tags.
+- ninjatrader-members.html: V2 description (EMA 48 / 200, ORB tolerance 9%, max stop 165).
+- playbook.html: "Data updated Dec 2, 2026".
+- index.html: equity-curve-r.png cache tag bumped.

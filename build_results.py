@@ -16,7 +16,7 @@ import re
 
 _re_num = re.compile(r'[^0-9.]')
 _re_flags = re.compile(r'-F([0-3])\b')
-_re_kftag = re.compile(r'^[LS][12]-(A\+|A|B\+|B|C\+|C)-F([0-3])-S([0-9.]+)$')
+_re_kftag = re.compile(r'^[LS][12]-(A\+|A|B\+|B|C\+|C)-F([0-3])-S([0-9.]+)(?:-ORB[0-9.]+-AVG[0-9.]+)?$')  # v1.4.15+ adds -ORB<pts>-AVG<pts>
 
 MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
