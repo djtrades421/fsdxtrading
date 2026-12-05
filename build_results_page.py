@@ -88,6 +88,7 @@ def stats(T, s):
                 win=round(100 * sum(p > 0 for p in P) / len(P), 1), pf=round(gp / gl, 2), net=round(sum(P)), dd=round(maxdd(P)),
                 perweek=round(len(T) / weeks, 1), permonth=round(len(T) / span, 1),
                 first=T[0]['et'].strftime('%b %-d, %Y'), last=T[-1]['xt'].strftime('%b %-d, %Y'),
+                start=T[0]['et'].strftime('%Y-%m-%d'), end=T[-1]['xt'].strftime('%Y-%m-%d'),
                 green=sum(m['net'] > 0 for m in full), red=sum(m['net'] < 0 for m in full), fullmonths=len(full),
                 months=months, years=years, lossstreak=streak, redstreak=rstreak,
                 monthwin_min=min(m['win'] for m in full), monthwin_max=max(m['win'] for m in full),
