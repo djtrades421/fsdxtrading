@@ -253,7 +253,7 @@ var FSDX_MENU = [
   /* Nov 22 2026 — platform first. Each platform is its own store: the full
      membership for that platform, then every product built for it. Nothing
      is listed as "both". Platform-agnostic products sit in the "either" row. */
-  { id: 'nt', label: 'NinjaTrader', w: 880, eyebrow: 'Built for NinjaTrader 8',
+  { id: 'nt', label: 'NinjaTrader 8', w: 880, eyebrow: 'Built for NinjaTrader 8',
     feature: { kind: 'plan', kicker: 'One-time payment', title: 'Full membership on NinjaTrader 8', href: 'memberships.html#ninjatrader', price: '$499.99', per: 'one time',
       checks: ['Knightfall, automation built in', 'Volume, Raven, Nexus and the platform', 'Live room + VIP Discord', 'No subscription, no renewals'],
       cta: 'See NinjaTrader 8 pricing', ctaMember: 'See NinjaTrader 8 pricing →' },
@@ -278,7 +278,7 @@ var FSDX_MENU = [
     either: [['nightwing.html', 'Nightwing $9.99/mo'], ['free-indicators.html', 'Free indicators'], ['nightwing.html#nexus', 'Nexus 3.0'], ['releases.html', 'Releases'], ['compare.html', 'Compare plans']] },
   /* Dec 2 2026 — FSD-X Copy Trader: its own store. One-time add-on for NT8,
      sold outside the membership. The Toolbar comes with it. */
-  { id: 'copier', label: 'Copy Trader', w: 820, eyebrow: 'NinjaTrader 8 add-on',
+  { id: 'copier', label: 'NT8 Copy Trader', w: 820, eyebrow: 'NinjaTrader 8 add-on',
     feature: { kind: 'plan', kicker: 'One-time purchase', title: 'FSD-X Copy Trader', href: 'copier.html', price: '$99.99', per: 'one time',
       checks: ['Copy a master to your follower accounts', 'Groups, sizing and per-account rules', 'Exit Everything in one click', 'FSD-X Toolbar included'],
       cta: 'See the Copy Trader', ctaMember: 'See the Copy Trader →' },
