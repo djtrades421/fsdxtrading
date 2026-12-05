@@ -114,9 +114,39 @@
             <span class="ct-pill">Updates in the NinjaTrader Hub</span>
           </div>
         </div>
-        <div class="ct-wrap" style="margin-top:3rem">
-          <div class="ct-shot"><img src="copier-1-overview.webp" alt="FSD-X Copy Trader strip docked in the FSD-X Toolbar on a NinjaTrader 8 chart, with the group list open" width="1600" height="675"></div>
+        <!-- DEMO (Dec 5 2026) — unlisted YouTube, autoplays muted and loops. The overview screenshot moved into the tour below.
+             Sound: the button sends unMute by postMessage (no YouTube script, CSP unchanged). -->
+        <div class="ct-wrap" id="demo" style="margin-top:3rem">
+          <div class="kf-demo-frame">
+            <iframe id="kf-demo-player"
+              src="https://www.youtube-nocookie.com/embed/tN03Qp___zs?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=tN03Qp___zs&amp;playsinline=1&amp;controls=1&amp;rel=0&amp;modestbranding=1&amp;enablejsapi=1"
+              title="FSD-X Copy Trader for NinjaTrader 8: demo"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <button type="button" class="kf-demo-sound" id="kf-demo-sound" aria-label="Turn sound on">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+              <span>Tap for sound</span>
+            </button>
+          </div>
+          <p class="kf-demo-cap">FSD-X Copy Trader on NinjaTrader&nbsp;8, recorded on simulation accounts. It shows the software, not a performance record. <a href="https://youtu.be/tN03Qp___zs" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></p>
         </div>
+        <style>
+          .kf-demo-frame{position:relative;aspect-ratio:16/9;border-radius:1.25rem;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#000;box-shadow:0 30px 80px -30px rgba(34,197,94,.35)}
+          .kf-demo-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+          .kf-demo-sound{position:absolute;right:14px;top:14px;display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.25);color:#fff;font:700 12.5px/1 Inter,system-ui,sans-serif;cursor:pointer}
+          .kf-demo-sound:hover{border-color:#22c55e;color:#4ade80}
+          .kf-demo-sound[hidden]{display:none}
+          .kf-demo-cap{margin:12px 0 0;text-align:center;font-size:12px;color:#71717a}
+          .kf-demo-cap a{color:#4ade80}
+        </style>
+        <script>
+          (function () {
+            var f = document.getElementById('kf-demo-player'), b = document.getElementById('kf-demo-sound');
+            if (!f || !b) return;
+            function cmd(fn, args) { try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: args || [] }), '*'); } catch (e) {} }
+            b.addEventListener('click', function () { cmd('unMute'); cmd('setVolume', [80]); cmd('playVideo'); b.hidden = true; });
+          })();
+        </script>
       </section>
 
       <!-- ══════════════ TOUR ══════════════ -->
@@ -125,14 +155,15 @@
           <div class="ct-ey">// Look inside</div>
           <h2 class="ct-h2" style="margin-top:.8rem">One dashboard for every account.</h2>
           <div class="ct-tabs" role="tablist" aria-label="Copy Trader screens">
-            <button type="button" class="ct-tab" role="tab" aria-selected="true" data-shot="copier-2-groups.webp" data-cap="One master, its own followers. Each group gets its own hours, sizing and order cap." data-alt="Groups tab: master account, followers, sizing, trading hours and order cap">Groups</button>
+            <button type="button" class="ct-tab" role="tab" aria-selected="true" data-shot="copier-1-overview.webp" data-cap="The strip docks in the FSD-X Toolbar on your chart, with every group one click away." data-alt="FSD-X Copy Trader strip docked in the FSD-X Toolbar on a NinjaTrader 8 chart, with the group list open">On your chart</button>
+            <button type="button" class="ct-tab" role="tab" aria-selected="false" data-shot="copier-2-groups.webp" data-cap="One master, its own followers. Each group gets its own hours, sizing and order cap." data-alt="Groups tab: master account, followers, sizing, trading hours and order cap">Groups</button>
             <button type="button" class="ct-tab" role="tab" aria-selected="false" data-shot="copier-3-strip.webp" data-cap="Every group and account at a glance: position, open P&amp;L, day P&amp;L and status." data-alt="Compact strip: every group and account with position, open P&amp;L, day P&amp;L and status">Compact strip</button>
             <button type="button" class="ct-tab" role="tab" aria-selected="false" data-shot="copier-4-templates.webp" data-cap="Set rules once and apply them to many accounts: daily limits, per-trade limits and pass protection." data-alt="Templates tab: daily limits, per-trade limits and pass protection">Rule templates</button>
             <button type="button" class="ct-tab" role="tab" aria-selected="false" data-shot="copier-5-trades.webp" data-cap="Closed trades with P&amp;L per account, speed and slippage. Plus a full log." data-alt="Trades tab: closed trades with P&amp;L per account, speed and slippage">Trade history</button>
             <button type="button" class="ct-tab" role="tab" aria-selected="false" data-shot="copier-6-safety.webp" data-cap="Exit everything in one click, backed by pass protection, trading hours and per-account limits." data-alt="Exit all button on the strip, with pass protection, trading hours and per-account limits">Safety</button>
           </div>
-          <div class="ct-shot"><img id="ct-tour-img" src="copier-2-groups.webp" alt="Groups tab: master account, followers, sizing, trading hours and order cap" width="1600" height="675" loading="lazy"></div>
-          <p id="ct-tour-cap" class="ct-lead" style="margin:1.2rem auto 0;font-size:1rem">One master, its own followers. Each group gets its own hours, sizing and order cap.</p>
+          <div class="ct-shot"><img id="ct-tour-img" src="copier-1-overview.webp" alt="FSD-X Copy Trader strip docked in the FSD-X Toolbar on a NinjaTrader 8 chart, with the group list open" width="1600" height="675" loading="lazy"></div>
+          <p id="ct-tour-cap" class="ct-lead" style="margin:1.2rem auto 0;font-size:1rem">The strip docks in the FSD-X Toolbar on your chart, with every group one click away.</p>
           <p class="ct-sub" style="margin-top:.6rem;font-size:.8rem">Screens from simulated accounts. They show the software, not a performance record.</p>
         </div>
       </section>
