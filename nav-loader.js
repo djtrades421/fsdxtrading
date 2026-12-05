@@ -1527,7 +1527,7 @@ function fsdxPlanCtas() {
     var href = a.getAttribute('href') || '';
     if (g === 'ntsolo') return 'ntsolo';
     if (g === 'copier') return 'copier';
-    if (g === 'raven' || g === 'ravennt') return 'raven';
+    if (g === 'raven' || g === 'ravennt' || g === 'ravenntonetime') return 'raven';
     if (g === 'nightwing') return 'nightwing';
     // ntpro / ntonetime = FSD-X Trading Pro — NinjaTrader 8; tvonetime = the TradingView one-time.
     if (g === 'autotrader' || g === 'membership' || g === 'lifetime' || g === 'ntpro' || g === 'ntonetime' || g === 'tvonetime') return 'membership';

@@ -150,6 +150,22 @@
     proceed: RAVEN.proceed
   };
 
+  /* ---- One-Time Payment — FSD-X Raven — NinjaTrader 8 (Dec 4 2026) ----
+     Money terms first (no trial, final sale), then the Raven NT8 terms. */
+  var RAVENNTONETIME = {
+    eyebrow: RAVEN.eyebrow,
+    title: "One-Time Payment — FSD-X Raven — NinjaTrader 8",
+    points: [
+      "This is a <strong>one-time payment</strong> for FSD-X Raven on NinjaTrader 8. There is <strong>no free trial</strong> on this option, no subscription and no renewal. <strong>All sales are final and the payment is non-refundable.</strong> Want to try it first? Use the monthly plan with the 7-day free trial instead.",
+      "It covers the NinjaTrader 8 license for Raven, Nexus and the member platform. Updates and new versions are released at FSD-X's discretion. It does <strong>not</strong> include Knightfall, the live trade room, the VIP Discord, future paid products or the TradingView version.",
+      "Access continues for as long as FSD-X offers Raven for NinjaTrader 8 and <strong>NinjaTrader 8 and NinjaTrader's vendor licensing support it</strong>. Access may be revoked if these terms are broken."
+    ].concat(RAVENNT.points.filter(function (p) { return p.indexOf("billing cycle") === -1 && p.indexOf("I have read") === -1; }), [
+      "I have read and agree to the full <a href='disclosures.html#one-time' target='_blank' rel='noopener' class='text-green-400 underline hover:text-green-300'>Disclosures &amp; Terms of Service</a>, including the One-Time Payment terms."
+    ]),
+    agree: "I understand this is a one-time, non-refundable payment with no trial, I accept the FSD-X Raven — NinjaTrader 8 Terms, and I take full responsibility for all activity, losses, and outcomes on my own account. FSD-X is not liable for any result.",
+    proceed: "Continue to Checkout"
+  };
+
   /* ---- Knightfall NT8 standalone ----
      Knightfall on NinjaTrader 8 plus the platform and Nexus. Unlike Nightwing
      and Raven this product CAN place orders (Auto Trade), so it carries the
@@ -284,7 +300,7 @@
   var TERMS = {
     membership: UNIFIED, tools: UNIFIED, autotrader: UNIFIED,
     nightwing: NIGHTWING, raven: RAVEN, lifetime: LIFETIME, ntsolo: NTSOLO,
-    ntpro: NTPRO, ntonetime: NTONETIME, tvonetime: TVONETIME, ravennt: RAVENNT,
+    ntpro: NTPRO, ntonetime: NTONETIME, tvonetime: TVONETIME, ravennt: RAVENNT, ravenntonetime: RAVENNTONETIME,
     copier: COPIER
   };
 

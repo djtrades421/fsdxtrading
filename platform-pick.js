@@ -2,7 +2,9 @@
  *
  * Every membership is now sold per platform, and the two never overlap:
  *   · FSD-X Trading Pro — TradingView    One-Time Payment / Monthly / Quarterly / Annual
- *   · FSD-X Trading Pro — NinjaTrader 8  One-Time Payment / Monthly / Quarterly / Annual
+ *   · FSD-X Trading Pro — NinjaTrader 8  One-Time Payment / Monthly (Dec 4 2026: NT8 is
+ *     one-time first. Quarterly and Annual archived in Whop; existing subscribers keep them.
+ *     Monthly stays only as the way to try it first — Whop trials need a recurring plan.)
  *   (Nov 26 2026: the Knightfall NT8 Standalone is no longer sold. Existing
  *    standalone members keep their access; data-standalone is ignored.)
  *
@@ -27,22 +29,15 @@
 (function () {
   var NT8 = {
     onetime:   { plan: 'plan_a9fI5Tt1ovrTM',   price: '$499.99',   per: 'one time' },
-    monthly:   { plan: 'plan_Kfbxc8XnIyR8F',   price: '$129.99',   per: '/ month' },
-    quarterly: { plan: 'plan_qUR3sFurgMydb', price: '$349.99',   per: '/ 3 months' },
-    annual:    { plan: 'plan_l7dou09quUFPB',    price: '$1,299.99', per: '/ year' }
+    monthly:   { plan: 'plan_Kfbxc8XnIyR8F',   price: '$129.99',   per: '/ month' }
+    // Archived Dec 4 2026 (kept in admin.html for labels): Quarterly plan_qUR3sFurgMydb, Annual plan_l7dou09quUFPB
   };
   /* Optional sale on the one-time plans (both platforms).
      codes: the Whop promo code per platform. A platform with no code ('')
      shows no sale. Off (null) by default: sales run
      through Admin → Promotions and the ticker. If set, the card shows the
      crossed-out price until `ends`, then goes back to the list price. */
-  var ONETIME_SALE = {
-    label: 'Black Friday',
-    price: '$399.99',
-    codes: { nt8: 'BFNT8', tv: 'BFTV' },
-    endsText: '',     // '' = no end date shown
-    ends: null        // null = runs until you set ONETIME_SALE back to null
-  };
+  var ONETIME_SALE = null;   // Black Friday ended Dec 4 2026
   /* Example, for a future sale:
   var ONETIME_SALE = {
     label: 'Black Friday',
@@ -204,7 +199,7 @@
           code +
           btn(o, 'Pay once &mdash; ' + (s ? ONETIME_SALE.price : o.price), 'ntonetime') +
           '<div class="pp-small">Instant access &middot; NinjaTrader email asked at checkout</div>' +
-          '<div class="pp-small"><b>No free trial &middot; All sales final, no refunds</b> &middot; <a href="disclosures.html#one-time" style="color:#4ade80">Terms</a></div>' +
+          '<div class="pp-small"><b>No free trial on this option &middot; All sales final, no refunds</b> &middot; <a href="disclosures.html#one-time" style="color:#4ade80">Terms</a></div>' +
         '</div>' +
         '<div class="pp-feat-r">' +
           '<div class="pp-inc">What&rsquo;s included</div>' +
@@ -213,19 +208,18 @@
         '</div>' +
       '</div>';
 
-    var cards = [
-      { tag: 'Try it first', n: 'Monthly', p: NT8.monthly, d: 'Full membership. 30-day free trial for new members, then billed monthly.', b: 'Start free trial' },
-      { tag: 'Season pass', n: 'Quarterly', p: NT8.quarterly, d: 'Full membership. Billed at checkout, no trial.', b: 'Get quarterly' },
-      { tag: 'Committed', n: 'Annual', p: NT8.annual, d: 'Full membership. Billed at checkout, no trial.', b: 'Get annual' }
-    ];
-    var row = cards.map(function (c) {
-      return '<div class="pp-card"><div><div class="pp-tag">' + c.tag + '</div><div class="pp-n">' + c.n + '</div>' +
-        '<div class="pp-amt">' + c.p.price + '<span>' + c.p.per + '</span></div><div class="pp-d">' + c.d + '</div></div>' +
-        btn(c.p, c.b, 'ntpro', 'ghost') + '</div>';
-    });
+    var m = NT8.monthly;
+    var tryRow =
+      '<div class="pp-card alt" style="flex-direction:row;flex-wrap:wrap;align-items:center">' +
+        '<div style="flex:1 1 320px"><div class="pp-tag">Try it first</div><div class="pp-n">Monthly</div>' +
+          '<div class="pp-amt">' + m.price + '<span>' + m.per + '</span></div>' +
+          '<div class="pp-d">Full membership. 30-day free trial for new members, then billed monthly until you cancel. ' +
+          'Decide to keep it? Buy the one-time payment above and cancel the monthly in Whop.</div></div>' +
+        '<div style="flex:0 1 240px;width:100%">' + btn(m, 'Start free trial', 'ntpro', 'ghost') + '</div>' +
+      '</div>';
     return '<div class="pp-wrap">' + feat +
-      '<div class="pp-row-h"><b>Rather pay as you go?</b><span>Subscriptions renew until you cancel.</span></div>' +
-      '<div class="pp-row" style="--n:' + row.length + '">' + row.join('') + '</div></div>';
+      '<div class="pp-row-h"><b>Not sure yet?</b><span>Start on monthly with a free trial.</span></div>' +
+      tryRow + '</div>';
   }
 
   /* ── TradingView membership cards — same layout as NT8 ─────────────────── */
