@@ -337,10 +337,10 @@
 {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  "name": "Knightfall on NinjaTrader 8: Automation Demo",
-  "description": "Knightfall MK2 running hands-free on NinjaTrader 8: the opening range, the breakout grade, and the entry, stop and targets placed and managed as working orders.",
-  "thumbnailUrl": "https://img.youtube.com/vi/ushn9_Zw4Fg/hqdefault.jpg",
-  "embedUrl": "https://www.youtube.com/embed/ushn9_Zw4Fg",
+  "name": "Knightfall on NinjaTrader 8: Demo",
+  "description": "Knightfall MK2 on NinjaTrader 8, recorded in Playback: the opening range, the breakout grade, and the entry, stop and targets placed and managed as working orders.",
+  "thumbnailUrl": "https://img.youtube.com/vi/dHx9CBl_EjE/hqdefault.jpg",
+  "embedUrl": "https://www.youtube.com/embed/dHx9CBl_EjE",
   "publisher": {
     "@id": "https://www.fsdxtrading.com/#organization"
   }
@@ -412,6 +412,41 @@
               FSD-X grades every Nasdaq (<span class="text-white font-semibold">NQ / MNQ</span>) <span class="text-white font-semibold">opening range breakout</span> A+ to C before you enter, and gives you the exact stop and target. Built for the prop-firm trader. The point isn't more trades. It's knowing which mornings to skip.
             </p>
             </div>
+
+          <!-- ═══ DEMO (Dec 5 2026) — unlisted YouTube, autoplays muted and loops. Swap DEMO_ID to change it.
+               Sound: the button sends unMute to the player by postMessage (no YouTube script, so the CSP is unchanged). -->
+          <div id="demo" class="kf-demo" data-demo-id="dHx9CBl_EjE">
+            <div class="kf-demo-frame">
+              <iframe id="kf-demo-player"
+                src="https://www.youtube-nocookie.com/embed/dHx9CBl_EjE?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=dHx9CBl_EjE&amp;playsinline=1&amp;controls=1&amp;rel=0&amp;modestbranding=1&amp;enablejsapi=1"
+                title="Knightfall on NinjaTrader 8: demo"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              <button type="button" class="kf-demo-sound" id="kf-demo-sound" aria-label="Turn sound on">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+                <span>Tap for sound</span>
+              </button>
+            </div>
+            <p class="kf-demo-cap">Knightfall running on NinjaTrader&nbsp;8. Recorded in NinjaTrader Playback &middot; for illustration, not a performance result. <a href="https://youtu.be/dHx9CBl_EjE" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></p>
+          </div>
+          <style>
+            .kf-demo{max-width:1040px;margin:44px auto 56px}
+            .kf-demo-frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#000;box-shadow:0 30px 80px -30px rgba(34,197,94,.35)}
+            .kf-demo-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+            .kf-demo-sound{position:absolute;right:14px;top:14px;display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.25);color:#fff;font:700 12.5px/1 Inter,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
+            .kf-demo-sound:hover{border-color:#22c55e;color:#4ade80}
+            .kf-demo-sound[hidden]{display:none}
+            .kf-demo-cap{margin:12px 0 0;text-align:center;font-size:12px;color:#71717a}
+            .kf-demo-cap a{color:#4ade80}
+          </style>
+          <script>
+            (function () {
+              var f = document.getElementById('kf-demo-player'), b = document.getElementById('kf-demo-sound');
+              if (!f || !b) return;
+              function cmd(fn, args) { try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: args || [] }), '*'); } catch (e) {} }
+              b.addEventListener('click', function () { cmd('unMute'); cmd('setVolume', [80]); cmd('playVideo'); b.hidden = true; });
+            })();
+          </script>
 
           <div class="oc-tabs" role="tablist" aria-label="How Knightfall reads the open">
             <button class="oc-tab" role="tab" aria-selected="true" data-oc="0"><span class="n">01</span>Which trade</button>
@@ -555,7 +590,7 @@
                 <a href="#pricing" class="bg-green-500 hover:bg-green-400 transition text-black font-extrabold px-8 py-4 rounded-2xl text-center flex-1 shadow-lg shadow-green-500/10 whitespace-nowrap">
                   See Plans &amp; Pricing
                 </a>
-                <a href="https://youtu.be/ushn9_Zw4Fg" target="_blank" rel="noopener noreferrer" class="border border-white/15 hover:bg-white/[0.06] transition px-6 py-4 rounded-2xl text-center font-bold text-white whitespace-nowrap flex items-center justify-center gap-2">
+                <a href="#demo" class="border border-white/15 hover:bg-white/[0.06] transition px-6 py-4 rounded-2xl text-center font-bold text-white whitespace-nowrap flex items-center justify-center gap-2">
                   <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                   Watch the Demo
                 </a>
