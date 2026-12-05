@@ -129,7 +129,7 @@ def main():
 
     s, st = D['steady'], D['standard']
     rng = f"{s['first']} to {s['last']}"
-    desc = (f"Knightfall V2 Runner backtest on MNQ, NinjaTrader 8, {rng}, after commission and slippage: "
+    desc = (f"Knightfall V2 Runner backtest on MNQ, NinjaTrader 8, {rng}, net of commission and 1-tick slippage: "
             f"{s['n']:,} trades, {round(s['win'])}% win rate, about {round(s['perweek'])} trades a week, "
             f"{s['green']} of {s['fullmonths']} complete months green at $250 risk. Hypothetical results.")
     e = html.escape(desc, quote=True)
