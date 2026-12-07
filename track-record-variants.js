@@ -25,7 +25,7 @@ window.TR_VARIANTS = {
       id: 'v2',
       label: 'Variant 2',
       tag: 'Runner · Current',
-      desc: 'Holds past TP1 for TP2, trailing the stop once the trade gets near TP1 (97% of the way from v1.4.17). What we run, and the variant the results page backtests.',
+      desc: 'Holds past TP1 for TP2, trailing the stop near TP1. What we run, and the variant the results page backtests.',
       since: '2026-10-09',
       files: { '400': 'track-record-v2.json', '250': 'track-record-v2-250.json' },
       versions: [

@@ -433,10 +433,9 @@
 
       // Now running
       document.getElementById('v-running').innerHTML =
-        `<span class="now">Now running ${_e(v.label)}${ver ? ' &middot; ' + _e(ver.label) : ''}${ver && ver.build ? ' ' + _e(ver.build) : ''}</span>
+        `<span class="now">Now running ${_e(v.label)}${ver ? ' &middot; ' + _e(ver.label) : ''}${ver && ver.build ? ' ' + _e(ver.build) : ''}${ver && ver.updated ? ' &middot; Updated ' + fmtDate(ver.updated) : ''}</span>
          <span class="desc">${_e(v.desc || '')}</span>
          <span class="meta"><span>Tracking since<b>${fmtDate(v.since)}</b></span>
-           ${ver ? `<span>Build updated<b>${fmtDate(ver.updated || ver.start)}</b></span>` : ''}
            <span>Data through<b>${m.last_trade_date ? fmtDate(m.last_trade_date) : '—'}</b></span>
            <span>Instrument<b>${_e(m.instrument || 'MNQ')}</b></span></span>
          ${v.history ? `<span class="hist">${_e(v.history)}</span>` : ''}`;
