@@ -26,6 +26,11 @@ Shared
 Not changed: results, track record, member pages, admin. Old suite.html / memberships.html / compare.html /
 ninjatrader.html / raven.html can stay on the server; the redirects win.
 
+Top-of-page fill (Dec 10, later)
+- Knightfall NT8 / TradingView: the "Three ways to run it" cards now sit under the demo, beside the buy box.
+  Raven, Copy Trader and Nightwing get four highlight cards there. Backtest card reads 1,177 trades.
+- equity-curve-r.png regenerated from the v1.4.17 export (title now says 1,177 trades).
+
 Admin (added after the worker files came in)
 - admin-traffic.js + admin.html (version bump only): the Traffic tab's "Memberships" step is now "Product pages" —
   a visit counts when it reaches any product page (Knightfall NT8/TV, Raven NT8/TV, Copy Trader, Nightwing).
