@@ -3438,7 +3438,10 @@
       if (auto) {
         try {
           const last = localStorage.getItem('fsdx_whop_last_sync');
-          if (last) paymentsSince = new Date(new Date(last).getTime() - 3 * 24 * 60 * 60 * 1000).toISOString();
+          // 21 days, not 3: Whop keeps retrying a failed renewal for 1-2 weeks
+          // on the SAME payment id, whose created_at is the first attempt.
+          // A short window never re-pulls it when a late retry succeeds.
+          if (last) paymentsSince = new Date(new Date(last).getTime() - 21 * 24 * 60 * 60 * 1000).toISOString();
         } catch(e) {}
       }
 
@@ -3624,10 +3627,24 @@
         checkCancelingMembers();
 
         // 4. Merge payments
-        const newPayments = (payData.data || []).filter(p =>
-          !paymentsData.some(existing => existing.id === p.id)
-        );
-        paymentsData = [...paymentsData, ...newPayments].sort((a,b) => (b.paidAt||'') > (a.paidAt||'') ? 1 : -1);
+        // Whop reuses one payment id across retries: open/failed on day 1,
+        // paid days later. Update rows we already have instead of skipping
+        // them, or a late-success renewal stays stuck as unpaid forever.
+        // Blank API fields don't wipe values we only know from CSV imports.
+        const byId = new Map(paymentsData.map((p, i) => [p.id, i]));
+        const newPayments = [];
+        (payData.data || []).forEach(p => {
+          const i = p.id ? byId.get(p.id) : undefined;
+          if (i === undefined) { newPayments.push(p); return; }
+          const old = paymentsData[i];
+          const merged = { ...old };
+          Object.keys(p).forEach(k => { if (p[k] !== '' && p[k] !== null && p[k] !== undefined) merged[k] = p[k]; });
+          if (old.status !== merged.status || old.paidAt !== merged.paidAt || old.refundedAmount !== merged.refundedAmount) {
+            paymentsData[i] = merged;
+            newPayments.push(merged);   // actDetect dedupes by id, safe to re-pass
+          }
+        });
+        paymentsData = [...paymentsData, ...newPayments.filter(p => !byId.has(p.id))].sort((a,b) => (b.paidAt||'') > (a.paidAt||'') ? 1 : -1);
         rawPaymentRows = paymentsData;
 
         // Activity: log what changed (new, converted, canceling, ended, payments…)
