@@ -262,7 +262,7 @@ var FSDX_MENU = [
     items: [
       'NinjaTrader 8',
       ['raven-nt8.html', 'Raven', 'ORB levels and sizing. No grading', '$149.99', 'trend', 'blue'],
-      ['copier.html', 'Copy Trader', 'Add-on. FSD-X Toolbar included', '$99.99', 'layers', 'orange'],
+      ['copier.html', 'Copy Trader', 'Copy to 20+ accounts. Toolbar included', '$99.99', 'layers', 'orange'],
       'TradingView',
       ['knightfall-tradingview.html', 'Knightfall Pro', 'The full membership on TradingView', '$129.99/mo', 'star', 'green'],
       ['raven-tradingview.html', 'Raven', 'ORB levels and sizing. No grading', '$29.99/mo', 'trend', 'blue'],
