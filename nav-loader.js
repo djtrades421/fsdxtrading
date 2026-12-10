@@ -876,26 +876,34 @@ function fsdxSaleNotice() {
     });
   }
 
-  // Roll-up lanes (desktop): Sale | Update | Partner | Giveaway | Announcement.
-  // Every type stays on screen; each lane rolls up to its next item on its own,
-  // one lane at a time. A lane with one item stays put. Phones, or a feed with a
-  // single type, fall back to the one-line rotator below.
+  // Roll-up lanes (desktop), two wide: sales on the left, everything else
+  // (updates, partners, giveaways, news) rolling up on the right. Each row
+  // carries its own tag. No sale running → one full-width lane. A lane with one
+  // item stays put. Phones fall back to the one-line rotator below.
   var LANE_OF = { sale: 'sale', lifetime: 'sale', update: 'update', release: 'update', partner: 'partner', giveaway: 'giveaway', announcement: 'announcement' };
   var LANE_ORDER = ['sale', 'update', 'partner', 'giveaway', 'announcement'];
   function laneGroups(items) {
     var g = {};
     items.forEach(function (x) { var k = LANE_OF[x.kind] || 'announcement'; (g[k] = g[k] || []).push(x); });
-    return LANE_ORDER.filter(function (k) { return g[k]; }).map(function (k) { return { kind: k, items: g[k] }; });
+    var sale = g.sale || [], rest = [];
+    LANE_ORDER.forEach(function (k) { if (k !== 'sale' && g[k]) rest = rest.concat(g[k]); });
+    var out = [];
+    if (sale.length) out.push({ kind: 'sale', items: sale });
+    if (rest.length) out.push({ kind: 'rest', items: rest });
+    return out;
   }
   function mount(items, secs) {
     var lanes = laneGroups(items);
     var w = window.innerWidth || 0;
-    if (lanes.length >= 2 && w >= 900 && !(lanes.length > 3 && w < 1200)) return mountLanes(items, lanes, secs);
+    if (lanes.length && w >= 900) return mountLanes(items, lanes, secs);
     return mountSingle(items, secs);
   }
+  var TAGS = { sale: 'SALE', update: 'UPDATE', partner: 'PARTNER', giveaway: 'GIVEAWAY', announcement: 'NEWS' };
   function rowHtml(x, li, ii) {
     var go = x.link ? '<a class="fxt-go" href="' + esc(x.link) + '"' + (/^https:/.test(x.link) ? ' target="_blank" rel="noopener' + (x.affiliate ? ' sponsored' : '') + '"' : '') + '>' + esc(x.linkText || 'See more') + ' &rarr;</a>' : '';
-    return '<div class="fxt-row"><span class="fxt-text" title="' + esc(x.text) + '">' + esc(x.text) + '</span>'
+    var tg = x.kind === 'lifetime' ? 'lifetime' : (x.kind === 'release' ? 'update' : x.kind);
+    return '<div class="fxt-row"><span class="fxt-tag t-' + esc(tg) + '">' + (x.kind === 'sale' ? '⚡ ' : '') + esc(x.tag || TAGS[LANE_OF[x.kind]] || 'NEWS') + '</span>'
+      + '<span class="fxt-text" title="' + esc(x.text) + '">' + esc(x.text) + '</span>'
       + (x.affiliate ? '<span class="fxt-aff">Affiliate</span>' : '')
       + (x.code ? '<button type="button" class="fxt-code" data-fxt-lc="' + li + ':' + ii + '" title="Copy code">' + esc(x.code) + '</button>' : '')
       + go + '</div>';
@@ -915,17 +923,11 @@ function fsdxSaleNotice() {
     el.className = 'fxt-lanes';
     el.setAttribute('role', 'region');
     el.setAttribute('aria-label', 'News and offers');
-    // lanes that carry a code button (sales, partner deals) get a little more room
-    el.style.gridTemplateColumns = lanes.map(function (L) {
-      return L.items.some(function (x) { return x.code; }) ? 'minmax(0,1.4fr)' : 'minmax(0,1fr)';
-    }).join(' ') + ' 36px';
-    var TAG = { sale: 'SALE', update: 'UPDATE', partner: 'PARTNER', giveaway: 'GIVEAWAY', announcement: 'NEWS' };
+    el.style.gridTemplateColumns = lanes.map(function () { return 'minmax(0,1fr)'; }).join(' ') + ' 36px';
     el.innerHTML = lanes.map(function (L, li) {
       var rows = L.items.map(function (x, ii) { return rowHtml(x, li, ii); }).join('');
       if (L.items.length > 1) rows += rowHtml(L.items[0], li, 0);   // clone of the first, for a seamless roll
-      var first = L.items[0];
-      return '<div class="fxt-lane"><span class="fxt-tag t-' + esc(L.kind === 'sale' && first.kind === 'lifetime' ? 'lifetime' : L.kind) + '">' + (L.kind === 'sale' ? '⚡ ' : '') + esc(TAG[L.kind] || first.tag) + '</span>'
-        + '<div class="fxt-vp"><div class="fxt-roll" data-fxt-lane="' + li + '">' + rows + '</div></div></div>';
+      return '<div class="fxt-lane"><div class="fxt-vp"><div class="fxt-roll" data-fxt-lane="' + li + '">' + rows + '</div></div></div>';
     }).join('') + '<button type="button" class="fxt-x" data-fxt-x aria-label="Hide for this visit">×</button>';
     host.insertBefore(el, host.firstChild);
 

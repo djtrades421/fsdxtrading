@@ -16,8 +16,9 @@ Rebuilt
 
 Shared
 - nav-loader.js — top bar is now Start Here · Products · Results · Learn · Deals, plus Member Login and Join Discord.
-  "See Pricing" is gone. Products lists every product by platform with prices. Ticker on desktop is now roll-up lanes
-  (one lane per type: Sale, Update, Partner, Giveaway, Announcement); phones keep the one-line rotator.
+  "See Pricing" is gone. Products lists every product by platform with prices. Ticker on desktop is now two roll-up lanes:
+  sales on the left, everything else (updates, partners, giveaways, news) rolling up on the right, each row with its
+  own tag. No sale running → one full-width lane. Phones keep the one-line rotator.
   Sale tags and the visitor-traffic allowlist point at the new pages.
 - fsdx-search.js — search entries point at the new pages. fsdx-account.js — "upgrade" links go to the store.
 - _redirects — suite, memberships, compare → / ; ninjatrader → knightfall-nt8 ; raven → raven-nt8 ; autotrader → knightfall-nt8#modes.
