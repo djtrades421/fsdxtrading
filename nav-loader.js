@@ -19,10 +19,10 @@ window.FSDX_SCOUT_ENABLED = false;
   } catch (e) {}
 })();
 
-// ── Copy Trader plan: NinjaTrader Hub only ──
-// A Copy Trader-only buyer (plan "copier") gets the NinjaTrader Hub, Support,
+// ── Trade Copier plan: NinjaTrader Hub only ──
+// A Trade Copier-only buyer (plan "copier") gets the NinjaTrader Hub, Support,
 // Profile and Book a Call. The member tools aren't part of that purchase, so
-// those pages send them to the hub. Members who also bought the Copy Trader
+// those pages send them to the hub. Members who also bought the Trade Copier
 // keep their own plan and never hit this.
 window.FSDX_COPIER_BLOCKED = ['dashboard.html', 'journal.html', 'accounts.html', 'playbook.html',
   'backtest.html', 'converter.html', 'alerts.html', 'variant-settings.html', 'course.html',
@@ -262,7 +262,7 @@ var FSDX_MENU = [
     items: [
       'NinjaTrader 8',
       ['raven-nt8.html', 'Raven', 'ORB levels and sizing. No grading', '$149.99', 'trend', 'blue'],
-      ['copier.html', 'Copy Trader', 'Copy to 20+ accounts. Toolbar included', '$99.99', 'layers', 'orange'],
+      ['copier.html', 'Trade Copier', 'Copy to 20+ accounts. Toolbar included', '$99.99', 'layers', 'orange'],
       'TradingView',
       ['knightfall-tradingview.html', 'Knightfall Pro', 'The full membership on TradingView', '$129.99/mo', 'star', 'green'],
       ['raven-tradingview.html', 'Raven', 'ORB levels and sizing. No grading', '$29.99/mo', 'trend', 'blue'],
@@ -400,7 +400,7 @@ var FSDX_DISCORD = 'https://discord.gg/RePdHESvSx';
     '.fxn-cta:hover{filter:brightness(1.08)}',
     '@media (max-width:1279px){html:not(.fx-guest) .fxn-dc{display:none}}',
     '@media (max-width:1100px){.fxn-in{padding:0 14px}.fxn-b{padding:9px 9px;font-size:13.5px}.fxn-login,.fxn-dc{display:none}.fxn-logo{margin-right:10px}}',
-    /* Dec 2026: the Copy Trader menu made the bar one item longer. Tighten
+    /* Dec 2026: the Trade Copier menu made the bar one item longer. Tighten
        the items before anything has to wrap or clip. */
     '@media (max-width:1439px){.fxn-b,.fxn-home{padding:9px 10px;font-size:14px}html.fx-guest .fxn-in{padding:0 24px}}',
 
@@ -774,7 +774,7 @@ function fsdxSaleNotice() {
   var API = 'https://nexus-validator.dfuentes4211.workers.dev/api/ticker';
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var PRODUCT_PAGE = { membership: 'knightfall-tradingview.html', ntpro: 'knightfall-nt8.html', ntsolo: 'knightfall-nt8.html', raven: 'raven-tradingview.html', ravennt: 'raven-nt8.html', nightwing: 'nightwing.html', copier: 'copier.html' };
-  var PRODUCT_NAME = { membership: 'the TradingView membership', ntpro: 'the NinjaTrader 8 membership', ntsolo: 'Knightfall NT8', raven: 'Raven', ravennt: 'Raven for NinjaTrader 8', nightwing: 'Nightwing', copier: 'the Copy Trader' };
+  var PRODUCT_NAME = { membership: 'the TradingView membership', ntpro: 'the NinjaTrader 8 membership', ntsolo: 'Knightfall NT8', raven: 'Raven', ravennt: 'Raven for NinjaTrader 8', nightwing: 'Nightwing', copier: 'the Trade Copier' };
   function prods(s) { return (s.products && s.products.length) ? s.products : ['membership']; }
   function live(s) { var e = s && (s.expiresAt || s.endsAt); return !(e && new Date(e).getTime() < Date.now()); }
 
@@ -1453,10 +1453,10 @@ function prepareNavLabels(root) {
                        : plan === 'site'  ? 'Nightwing'
                        : plan === 'raven' ? 'Raven'
                        : plan === 'ntsolo' ? 'Knightfall NT8'
-                       : plan === 'copier' ? 'Copy Trader'
+                       : plan === 'copier' ? 'Trade Copier'
                        : 'VIP';
         let tierText;
-        if (plan === 'copier') tierText = 'Copy Trader';
+        if (plan === 'copier') tierText = 'Trade Copier';
         else if (tier === 'trial') tierText = planName + ' · Trial';
         else if (whopStatus === 'completed') tierText = planName + ' · Lifetime';
         else if (tier === 'pending' || whopStatus === 'pending') tierText = 'Setup incomplete';
@@ -1478,7 +1478,7 @@ function prepareNavLabels(root) {
           document.querySelectorAll('#nav-content a[href="alerts.html"], #nav-content a[href="variant-settings.html"]' + (ntHub ? '' : ', #nav-content a[href="ninjatrader-members.html"]'))
             .forEach(el => el.classList.add('hidden'));
         }
-        /* Copy Trader only: the hub, Support, Profile, Book a Call. */
+        /* Trade Copier only: the hub, Support, Profile, Book a Call. */
         if (plan === 'copier') {
           window.FSDX_COPIER_BLOCKED.forEach(function (h) {
             document.querySelectorAll('#nav-content a[href="' + h + '"]').forEach(el => el.classList.add('hidden'));
@@ -1551,7 +1551,7 @@ function prepareNavLabels(root) {
           ['index.html', 'All products'], ['start-here.html', 'Start Here'],
           ['knightfall-nt8.html', 'Knightfall Pro · NinjaTrader 8'], ['knightfall-tradingview.html', 'Knightfall Pro · TradingView'],
           ['raven-nt8.html', 'Raven · NinjaTrader 8'], ['raven-tradingview.html', 'Raven · TradingView'],
-          ['copier.html', 'Copy Trader'], ['nightwing.html', 'Nightwing'],
+          ['copier.html', 'Trade Copier'], ['nightwing.html', 'Nightwing'],
           ['platform.html', 'The Platform'],
           ['releases.html', 'Releases'],
           ['results.html', 'Backtest Results'],

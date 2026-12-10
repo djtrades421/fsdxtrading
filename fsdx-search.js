@@ -42,8 +42,8 @@
     {t:'Automation (Auto Trade in Knightfall)', u:'knightfall-nt8.html#modes', g:'Products', kw:'automation auto trade auto trader autotrader pickmytrade traderspost tradovate hands off hands-free ninjatrader built in at'},
     {t:'Automation guide (TradingView)', u:'auto-trader-guide.html', g:'Workspace', kw:'auto trade setup guide pickmytrade webhook alert bracket move from auto trader migrate'},
     {t:'Releases',              u:'releases.html',             g:'Products', kw:'releases updates changelog new what changed roadmap coming next in the works version'},
-    {t:'FSD-X Copy Trader (NinjaTrader 8)', u:'copier.html', g:'Products', kw:'copy trader copier trade copier copy trades master follower accounts groups nt8 ninjatrader add-on one-time toolbar'},
-    {t:'FSD-X Toolbar (free with the Copy Trader)', u:'copier.html#toolbar', g:'Products', kw:'toolbar drawing tools fib measure 50% box channel risk labels buy sell market nt8'},
+    {t:'FSD-X Trade Copier (NinjaTrader 8)', u:'copier.html', g:'Products', kw:'copy trader copier trade copier copy trades master follower accounts groups nt8 ninjatrader add-on one-time toolbar'},
+    {t:'FSD-X Toolbar (free with the Trade Copier)', u:'copier.html#toolbar', g:'Products', kw:'toolbar drawing tools fib measure 50% box channel risk labels buy sell market nt8'},
 
     // proof
     {t:'Backtest Results',  u:'results.html',      g:'Results', kw:'results backtest data stats grades knightfall'},

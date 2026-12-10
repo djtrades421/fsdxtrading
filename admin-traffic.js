@@ -84,7 +84,7 @@
     '/releases': 'Releases', '/ninjatrader': 'NinjaTrader', '/tradingview-update': 'TradingView Update',
     '/welcome': 'Welcome', '/404': '404', '/checkout-started': 'Checkout',
     '/knightfall-nt8': 'Knightfall NT8', '/knightfall-tradingview': 'Knightfall TV', '/raven-nt8': 'Raven NT8',
-    '/raven-tradingview': 'Raven TV', '/copier': 'Copy Trader', '/start-here': 'Start Here'
+    '/raven-tradingview': 'Raven TV', '/copier': 'Trade Copier', '/start-here': 'Start Here'
   };
   function pageName(p) {
     var k = normPage(p);

@@ -90,7 +90,7 @@
        sends the browser back to login.html with a one-time code in the fragment;
        login.html swaps it for a session and forwards to `next`. So this page
        needs no return handling of its own — it is a launch pad, nothing more. */
-    /* ?p=copier — Whop's redirect for the FSD-X Copy Trader. Same sign-in,
+    /* ?p=copier — Whop's redirect for the FSD-X Trade Copier. Same sign-in,
        but it lands on the NinjaTrader Hub, where the downloads are. */
     var COPIER = /(?:^|[?&])p=copier(?:&|$)/.test(location.search);
     var NEXT = COPIER ? 'ninjatrader-members.html' : 'dashboard.html';
@@ -100,13 +100,13 @@
     }
 
     if (COPIER) {
-      document.title = 'FSD-X — Your Copy Trader';
-      document.getElementById('w-sub').textContent = 'One step left: sign in to download your Copy Trader.';
+      document.title = 'FSD-X — Your Trade Copier';
+      document.getElementById('w-sub').textContent = 'One step left: sign in to download your Trade Copier.';
       document.getElementById('w-login').setAttribute('href', 'login.html?next=ninjatrader-members.html');
       document.getElementById('w-steps').innerHTML =
           '<li class="flex gap-2.5"><span class="text-green-400 font-black shrink-0">1.</span><span>Whop confirms it\'s you and your account is created.</span></li>'
         + '<li class="flex gap-2.5"><span class="text-green-400 font-black shrink-0">2.</span><span>You land on the NinjaTrader Hub. Confirm the email on your NinjaTrader account there if you didn\'t give it at checkout.</span></li>'
-        + '<li class="flex gap-2.5"><span class="text-green-400 font-black shrink-0">3.</span><span>We add your Copy Trader and Toolbar licenses by hand, usually within 24 hours. You get an email when they\'re active.</span></li>'
+        + '<li class="flex gap-2.5"><span class="text-green-400 font-black shrink-0">3.</span><span>We add your Trade Copier and Toolbar licenses by hand, usually within 24 hours. You get an email when they\'re active.</span></li>'
         + '<li class="flex gap-2.5"><span class="text-green-400 font-black shrink-0">4.</span><span>Download both zips from the hub and follow the setup steps there. Set a password from your profile for your everyday sign-in.</span></li>';
     }
 
