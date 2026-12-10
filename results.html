@@ -151,7 +151,7 @@
           <div class="kfr-net-badge">Every figure is net of commission ($1.90 per contract, round trip) and 1 tick of slippage on every fill.</div>
           <div class="kfr-togsub" id="kfr-setup"></div>
           <!-- FSD-X standard. One setup is published. Retired / removed setups are noted here. -->
-          <div class="kfr-callout" style="margin:14px 0 18px"><b>The FSD-X standard.</b> Every Knightfall version and risk profile has to keep meeting our criteria, including how deep its drawdowns get and how quickly it recovers from them. When one stops meeting them, we retire it or remove it. We update setups as testing turns up something better. Right now, V2 at $400 risk is the setup that meets them. Variant 1 is retired and no longer updated.</div>
+          <div class="kfr-callout" style="margin:14px 0 18px"><b>The FSD-X standard.</b> Every Knightfall version and risk profile has to keep meeting our criteria, including how deep its drawdowns get and how quickly it recovers from them. When one stops meeting them, we retire it or remove it. We update setups as testing turns up something better. Right now, V2 on the $400 risk profile is the setup that meets them. Variant 1 is retired and no longer updated.</div>
           <div class="kfr-facts">
             <div class="kfr-card kfr-fact"><div class="k">Win rate</div><div class="v" style="color:var(--kp)" id="kfr-win"></div><div class="s" id="kfr-win-s"></div></div>
             <div class="kfr-card kfr-fact"><div class="k">Trades</div><div class="v" id="kfr-pw"></div><div class="s" id="kfr-pw-s"></div></div>
@@ -280,7 +280,7 @@
       var d = D[k]; CUR = k;
       document.querySelectorAll('.kfr-tog button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.k === k ? 'true' : 'false'); });
       $('kfr-n').textContent = d.n.toLocaleString();
-      $('kfr-setup').textContent = 'V2 Runner · $' + d.risk + ' risk per full-size trade · Flag Sizing on · daily loss limit $' + d.dll + ' · after commission and slippage. Sized with a 50K account in mind; size to your own account\'s drawdown limit. Every number on this page is this one setup.';
+      $('kfr-setup').textContent = 'V2 Runner · $' + d.risk + ' risk profile: the most an A+, A or B+ trade risks. Lower grades and wider stops size down from it · Flag Sizing on · daily loss limit $' + d.dll + ' · after commission and slippage. Sized with a 50K account in mind; size to your own account\'s drawdown limit. Every number on this page is this one setup.';
       $('kfr-win').textContent = Math.round(d.win) + '%';
       $('kfr-win-s').textContent = 'across all ' + d.n.toLocaleString() + ' trades, after costs';
       $('kfr-pw').textContent = '~' + Math.round(d.perweek) + ' / week';
