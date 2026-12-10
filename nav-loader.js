@@ -82,7 +82,8 @@ window.toggleMobileMenu = function () {
       'nightwing', 'raven', 'compare', 'free-indicators', 'platform', 'partners', 'giveaways',
       'knowledge', 'faq', 'contact', 'schedule', 'disclosures', 'affiliates',
       'setup', 'welcome', '404', 'tradingview-update', 'releases', 'ninjatrader',
-      'start-here'
+      'start-here', 'knightfall-nt8', 'knightfall-tradingview', 'raven-nt8', 'raven-tradingview',
+      'copier'
     ];
 
     var rawPath = location.pathname || '/';
@@ -250,45 +251,26 @@ window.toggleMobileMenu = function () {
 // ONE list drives the desktop dropdowns AND the phone menu. Add a page here.
 // [href, title, one-line description, price or tag]
 var FSDX_MENU = [
-  /* Nov 22 2026 — platform first. Each platform is its own store: the full
-     membership for that platform, then every product built for it. Nothing
-     is listed as "both". Platform-agnostic products sit in the "either" row. */
-  { id: 'nt', label: 'NinjaTrader 8', w: 880, eyebrow: 'Built for NinjaTrader 8',
-    feature: { kind: 'plan', kicker: 'One-time payment', title: 'Full membership on NinjaTrader 8', href: 'memberships.html#ninjatrader', price: '$499.99', per: 'one time',
-      checks: ['Knightfall, automation built in', 'Volume, Raven, Nexus and the platform', 'Live room + VIP Discord', 'No subscription, no renewals'],
-      cta: 'See NinjaTrader 8 pricing', ctaMember: 'See NinjaTrader 8 pricing →' },
+  /* Dec 10 2026 — store layout. ONE Products menu lists every product, grouped
+     by platform; each one has its own page with price and checkout. A string
+     in items[] is a group heading. Results / Learn / Deals are unchanged in
+     content. Home is the logo; Start Here stays a plain link. */
+  { id: 'products', label: 'Products', w: 920, cols: 2,
+    feature: { kind: 'plan', kicker: 'Flagship · NinjaTrader 8', title: 'Knightfall Pro', href: 'knightfall-nt8.html', price: '$499.99', per: 'one time',
+      checks: ['Fully automated or fully manual', 'KF Panel trade management', 'Live room + VIP Discord', 'Or try it monthly first'],
+      cta: 'See Knightfall Pro', ctaMember: 'See Knightfall Pro →' },
     items: [
-      ['raven.html#ninjatrader', 'Raven for NinjaTrader 8', 'ORB levels, entry, stop and targets drawn. No grading', '$29.99/mo', 'trend', 'blue'],
-      ['suite.html#ninjatrader', 'Everything on NinjaTrader 8', 'Every tool you get on NT8', '', 'layers', 'green'],
-      ['suite.html#tool-autotrader', 'Automation', 'Built into Knightfall. Turn Auto Trade on', '', 'bolt', 'orange'],
-      ['ninjatrader-members.html', 'NinjaTrader setup hub', 'Install, settings and downloads', '', 'monitor', 'gray']
+      'NinjaTrader 8',
+      ['raven-nt8.html', 'Raven', 'ORB levels and sizing. No grading', '$149.99', 'trend', 'blue'],
+      ['copier.html', 'Copy Trader', 'Add-on. FSD-X Toolbar included', '$99.99', 'layers', 'orange'],
+      'TradingView',
+      ['knightfall-tradingview.html', 'Knightfall Pro', 'The full membership on TradingView', '$129.99/mo', 'star', 'green'],
+      ['raven-tradingview.html', 'Raven', 'ORB levels and sizing. No grading', '$29.99/mo', 'trend', 'blue'],
+      'Tools · any platform',
+      ['nightwing.html', 'Nightwing', 'Nexus + the member platform', '$9.99/mo', 'monitor', 'purple'],
+      ['free-indicators.html', 'Free indicators', 'Arkham ORB on TradingView', 'Free', 'bars', 'gray']
     ],
-    either: [['nightwing.html', 'Nightwing $9.99/mo'], ['free-indicators.html', 'Free indicators'], ['nightwing.html#nexus', 'Nexus 3.0'], ['releases.html', 'Releases'], ['compare.html', 'Compare plans']] },
-  { id: 'tv', label: 'TradingView', w: 880, eyebrow: 'Built for TradingView',
-    feature: { kind: 'plan', kicker: 'One-time payment', title: 'Full membership on TradingView', href: 'memberships.html#tradingview', price: '$499.99', per: 'one time',
-      checks: ['Knightfall, Auto Trade built in', 'Stack, Volume, Raven and the optimizer', 'Live room + VIP Discord', 'No subscription, no renewals'],
-      cta: 'See TradingView pricing', ctaMember: 'See TradingView pricing →' },
-    items: [
-      ['raven.html#tradingview', 'Raven for TradingView', 'ORB levels on your TradingView username. No grading', '$29.99/mo', 'trend', 'blue'],
-      ['suite.html#tradingview', 'Everything on TradingView', 'Every tool you get on TradingView', '', 'layers', 'green'],
-      ['suite.html#tool-autotrader', 'Automation', 'Built into Knightfall. Turn Auto Trade on', '', 'bolt', 'orange'],
-      ['nightwing.html#nexus', 'Strategy optimizer', 'Inside Nexus, for TradingView strategies', '', 'list', 'purple'],
-      ['tradingview-update.html', 'TradingView update', 'Seat terms and what changed for members', '', 'info', 'gray']
-    ],
-    either: [['nightwing.html', 'Nightwing $9.99/mo'], ['free-indicators.html', 'Free indicators'], ['nightwing.html#nexus', 'Nexus 3.0'], ['releases.html', 'Releases'], ['compare.html', 'Compare plans']] },
-  /* Dec 2 2026 — FSD-X Copy Trader: its own store. One-time add-on for NT8,
-     sold outside the membership. The Toolbar comes with it. */
-  { id: 'copier', label: 'NT8 Copy Trader', w: 820, eyebrow: 'NinjaTrader 8 add-on',
-    feature: { kind: 'plan', kicker: 'One-time purchase', title: 'FSD-X Copy Trader', href: 'copier.html', price: '$99.99', per: 'one time',
-      checks: ['Copy a master to your follower accounts', 'Groups, sizing and per-account rules', 'Exit Everything in one click', 'FSD-X Toolbar included'],
-      cta: 'See the Copy Trader', ctaMember: 'See the Copy Trader →' },
-    items: [
-      ['copier.html#features', 'What it does', 'Groups, sizing, rules and safety', '', 'layers', 'green'],
-      ['copier.html#tour', 'See the screens', 'Groups, strip, templates and trade history', '', 'monitor', 'blue'],
-      ['copier.html#toolbar', 'FSD-X Toolbar', 'Free with the Copy Trader. Tools and order buttons', '', 'list', 'orange'],
-      ['ninjatrader-members.html#copier', 'Setup and downloads', 'For buyers: install steps and the zips', '', 'rocket', 'gray'],
-      ['copier.html#faq', 'Copy Trader FAQ', 'Prop firm rules, requirements, updates', '', 'help', 'purple']
-    ] },
+    foot: ['index.html', 'All products →'] },
   { id: 'results', label: 'Results', w: 680, eyebrow: 'The proof',
     note: 'Backtests are hypothetical. Past performance doesn’t guarantee future results.',
     feature: { kind: 'chart', kicker: 'See the data', title: "Don't take our word for it",
@@ -302,13 +284,13 @@ var FSDX_MENU = [
       text: 'Set up your charts and tools in a few steps.', cta: 'Start the setup →' },
     items: [
       ['setup.html', 'Getting Started', 'Set up in a few steps', '', 'rocket', 'orange'],
-      ['schedule.html', 'Live Sessions', 'Trade room schedule', '', 'radio', 'red'],
+      ['ninjatrader-members.html', 'NinjaTrader setup hub', 'Install, settings and downloads', '', 'monitor', 'gray'],
       ['knowledge.html', 'Knowledge Base', 'Guides and explainers', '', 'book', 'blue'],
+      ['schedule.html', 'Live Sessions', 'Trade room schedule', '', 'radio', 'red'],
       ['faq.html', 'FAQ', 'Common questions', '', 'help', 'purple'],
-      ['contact.html', 'Contact & Help', 'Get in touch', '', 'mail', 'gray'],
-      ['disclosures.html', 'Disclosures & Terms', 'Risk disclosure and terms of service', '', 'shield', 'gray']
+      ['contact.html', 'Contact & Help', 'Get in touch', '', 'mail', 'gray']
   ]},
-  { id: 'prop', label: 'Prop Firms', w: 680, eyebrow: 'Prop firms', tone: 'green',
+  { id: 'prop', label: 'Deals', w: 680, eyebrow: 'Deals', tone: 'green',
     feature: { kind: 'code', kicker: 'One code, most firms', code: 'DJFSDX',
       text: 'Use it at checkout with most of our partner firms.', disclose: 'Affiliate code. We earn a commission.' },
     items: [
@@ -410,6 +392,10 @@ var FSDX_DISCORD = 'https://discord.gg/RePdHESvSx';
     '.fxn-login:hover{color:#fff}',
     '.fxn-dc{padding:9px 15px;border-radius:10px;border:1px solid rgba(74,222,128,.4);color:#4ade80;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}',
     '.fxn-dc:hover{background:rgba(74,222,128,.08)}',
+    'html.fx-guest .fxn-dc{background:#4ade80;border-color:#4ade80;color:#04130A;font-weight:800}',
+    'html.fx-guest .fxn-dc:hover{background:#86efac}',
+    '.fxn-start{color:#4ade80}',
+    '.fxn-start:hover{color:#86efac}',
     '.fxn-cta{margin-left:8px;padding:10px 17px;border-radius:12px;background:linear-gradient(135deg,#FF9247 0%,#FF6B1F 52%,#EB550D 100%);color:#0A0A0A;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 10px 26px -12px rgba(255,107,31,.6)}',
     '.fxn-cta:hover{filter:brightness(1.08)}',
     '@media (max-width:1279px){html:not(.fx-guest) .fxn-dc{display:none}}',
@@ -417,10 +403,10 @@ var FSDX_DISCORD = 'https://discord.gg/RePdHESvSx';
     /* Dec 2026: the Copy Trader menu made the bar one item longer. Tighten
        the items before anything has to wrap or clip. */
     '@media (max-width:1439px){.fxn-b,.fxn-home{padding:9px 10px;font-size:14px}html.fx-guest .fxn-in{padding:0 24px}}',
-    '@media (max-width:1365px){html.fx-guest .fxn-dc{display:none}}',
+
     '@media (max-width:1300px){html:not(.fx-guest) .fxn-b,html:not(.fx-guest) .fxn-home{padding:9px 8px;font-size:13.5px}html:not(.fx-guest) .fxn-in{padding:0 14px}}',
     '@media (max-width:1250px){html.fx-guest .fxn-b{padding:9px 8px;font-size:13.5px}}',
-    '@media (max-width:1200px){.fxn-in > nav > .fxn-home{display:none}}',
+    '@media (max-width:1200px){.fxn-in > .fxn-home{display:none}}',
     /* ── style A panels: featured column + icon rows ── */
     '.fxn-p.fx2{display:none;padding:0;overflow:hidden;border-radius:20px;box-shadow:0 30px 80px -24px rgba(0,0,0,.95)}',
     '.fxn-m.open .fxn-p.fx2{display:grid;grid-template-columns:260px minmax(0,1fr)}',
@@ -449,6 +435,9 @@ var FSDX_DISCORD = 'https://discord.gg/RePdHESvSx';
     '.fxn-ey{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7D8B9E;padding:8px 12px 6px}',
     '.fxn-rl{display:grid;gap:2px}',
     '.fxn-rl.c2{grid-template-columns:repeat(2,minmax(0,1fr))}',
+    '.fxn-rl .fxn-gh{grid-column:1/-1;padding:12px 12px 4px}',
+    '.fxn-rl .fxn-gh:first-child{padding-top:4px}',
+    '.fxn-mgh{display:block;padding:10px 6px 2px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7D8B9E}',
     '.fxn-row{display:flex;align-items:center;gap:14px;padding:11px 12px;border-radius:14px;text-decoration:none;border:1px solid transparent}',
     '.fxn-rl.c2 .fxn-row{gap:12px;padding:10px}',
     '.fxn-row:hover,.fxn-row:focus-visible{background:rgba(255,255,255,.045);border-color:rgba(120,160,210,.14);outline:none}',
@@ -548,6 +537,7 @@ function fsdxMountTopNav() {
     return h + '</div>';
   }
   function rowHtml(it) {
+    if (typeof it === 'string') return '<span class="fxn-ey fxn-gh">' + fsdxNavEsc(it) + '</span>';
     var t = it[3];
     var chip = '';
     if (t === 'Free') chip = '<span class="fxn-chip free">Free</span>';
@@ -583,15 +573,15 @@ function fsdxMountTopNav() {
   bar.innerHTML = '<div class="fxn-in">'
     + (guest ? '<a href="index.html" class="fxn-logo" aria-label="FSD-X Trading home"><b>FSD-X</b><small>TRADING</small></a>'
              : '<a href="index.html" class="fxn-home' + (here === 'index.html' ? ' here' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">' + FSDX_ICONS.home + '</svg>Home</a>')
-    + '<nav aria-label="Site" style="display:flex;align-items:center;gap:2px">' + menus
-    +   '<a href="' + FSDX_START[0] + '" class="fxn-home' + (here === FSDX_START[0] ? ' here' : '') + '">' + FSDX_START[1] + '</a>'
+    + '<nav aria-label="Site" style="display:flex;align-items:center;gap:2px">'
+    +   '<a href="' + FSDX_START[0] + '" class="fxn-home fxn-start' + (here === FSDX_START[0] ? ' here' : '') + '">' + FSDX_START[1] + '</a>'
+    +   menus
     + '</nav>'
     + '<span class="fxn-sp"></span>'
     + '<button type="button" class="fxn-search" aria-label="Search" title="Search (⌘K)" onclick="window.fsdxOpenSearch && fsdxOpenSearch()">'
     +   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>'
     + (guest ? '<a href="login.html" class="fxn-login">Member Login</a>' : '')
     + '<a href="' + FSDX_DISCORD + '" target="_blank" rel="noopener noreferrer" class="fxn-dc">Join Discord</a>'
-    + (guest ? '<a href="memberships.html#pick" class="fxn-cta">See Pricing</a>' : '')
     + '</div>';
   main.insertBefore(bar, main.firstChild);
 
@@ -660,14 +650,15 @@ function fsdxMountMobileMenu(mount) {
   var here = fsdxNavPage();
   var html = FSDX_MENU.map(function (m) {
     var isHere = m.items.some(function (it) { return it[0] === here; }) || (m.foot && m.foot[0] === here);
-    var openIt = isHere || (guest && m.id === 'nt' && !FSDX_MENU.some(function (x) { return x.items.some(function (it) { return it[0] === here; }); }));
+    var openIt = isHere || (guest && m.id === 'products' && !FSDX_MENU.some(function (x) { return x.items.some(function (it) { return it[0] === here; }); }));
     var links = m.items.map(function (it) {
+      if (typeof it === 'string') return '<span class="fxn-mgh">' + fsdxNavEsc(it) + '</span>';
       var price = it[3] && (it[3] === 'Free' || it[3].charAt(0) === '$') ? '<span class="fxn-pr" style="margin-left:auto">' + fsdxNavEsc(it[3]) + '</span>' : '';
       return '<a href="' + it[0] + '" class="fxn-ml' + (it[0] === here ? ' cur' : '') + '">' + fsdxNavEsc(it[1])
         + '<span class="fxn-tags">' + fsdxNavTag(it[3]) + '</span>' + price + '</a>';
     }).join('');
     var foot = m.foot ? '<a href="' + m.foot[0] + '" class="fxn-mfoot">' + fsdxNavEsc(m.foot[1]) + '</a>' : '';
-    if (m.feature && m.feature.kind === 'plan') links = '<a href="' + m.feature.href + '" class="fxn-ml">' + fsdxNavEsc(m.feature.title) + '<span class="fxn-pr" style="margin-left:auto">' + fsdxNavEsc(m.feature.price) + '</span></a>' + links;
+    if (m.feature && m.feature.kind === 'plan') links = '<span class="fxn-mgh">' + fsdxNavEsc(m.feature.kicker) + '</span><a href="' + m.feature.href + '" class="fxn-ml' + (m.feature.href === here ? ' cur' : '') + '">' + fsdxNavEsc(m.feature.title) + '<span class="fxn-tags"></span><span class="fxn-pr" style="margin-left:auto">' + fsdxNavEsc(m.feature.price) + '</span></a>' + links;
     if (m.either) foot += '<div class="fxn-mfoot" style="color:#7D8B9E;font-weight:600">Works with either: ' + m.either.map(function (e) { return '<a href="' + e[0] + '" style="color:#e4e4e7">' + fsdxNavEsc(e[1]) + '</a>'; }).join(' · ') + '</div>';
     return '<div class="fxn-mg' + (openIt ? ' open' : '') + '">'
       + '<button type="button" class="fxn-mh" aria-expanded="' + (openIt ? 'true' : 'false') + '">' + fsdxNavEsc(m.label) + FSDX_CHEV + '</button>'
@@ -678,7 +669,6 @@ function fsdxMountMobileMenu(mount) {
   box.innerHTML = '<a href="index.html" class="fxn-mhome' + (here === 'index.html' ? ' cur' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">' + FSDX_ICONS.home + '</svg>Home</a>'
     + '<a href="' + FSDX_START[0] + '" class="fxn-mhome' + (here === FSDX_START[0] ? ' cur' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">' + FSDX_ICONS.chat + '</svg>' + FSDX_START[1] + '</a>'
     + html
-    + (guest ? '<a href="memberships.html#pick" class="fxn-mcta">See Pricing</a>' : '')
     + '<a href="' + FSDX_DISCORD + '" target="_blank" rel="noopener noreferrer" class="fxn-mdc">Join Discord</a>';
   var nav = mount.querySelector('nav');
   (nav || mount).appendChild(box);
@@ -783,7 +773,7 @@ function fsdxSaleNotice() {
   if (SKIP.indexOf(page) !== -1) return;
   var API = 'https://nexus-validator.dfuentes4211.workers.dev/api/ticker';
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var PRODUCT_PAGE = { membership: 'memberships.html#tradingview', ntpro: 'memberships.html#ninjatrader', ntsolo: 'ninjatrader.html', raven: 'raven.html#tradingview', ravennt: 'raven.html#ninjatrader', nightwing: 'nightwing.html', copier: 'copier.html' };
+  var PRODUCT_PAGE = { membership: 'knightfall-tradingview.html', ntpro: 'knightfall-nt8.html', ntsolo: 'knightfall-nt8.html', raven: 'raven-tradingview.html', ravennt: 'raven-nt8.html', nightwing: 'nightwing.html', copier: 'copier.html' };
   var PRODUCT_NAME = { membership: 'the TradingView membership', ntpro: 'the NinjaTrader 8 membership', ntsolo: 'Knightfall NT8', raven: 'Raven', ravennt: 'Raven for NinjaTrader 8', nightwing: 'Nightwing', copier: 'the Copy Trader' };
   function prods(s) { return (s.products && s.products.length) ? s.products : ['membership']; }
   function live(s) { var e = s && (s.expiresAt || s.endsAt); return !(e && new Date(e).getTime() < Date.now()); }
@@ -852,7 +842,17 @@ function fsdxSaleNotice() {
     + '@media (max-width:720px){#fx-ticker{flex-wrap:wrap;gap:6px 10px;padding:8px 6px 8px 12px}'
     + '#fx-ticker .fxt-body{flex-basis:100%;flex-wrap:wrap;row-gap:6px}#fx-ticker .fxt-text{white-space:normal}'
     + '#fx-ticker .fxt-dots{margin-left:auto}}'
-    + '@media (prefers-reduced-motion:reduce){#fx-ticker .fxt-body{animation:none}}';
+    + '@media (prefers-reduced-motion:reduce){#fx-ticker .fxt-body{animation:none}}'
+    /* Dec 2026: roll-up lanes — one lane per type, each rolls up through its own items */
+    + '#fx-ticker.fxt-lanes{display:grid;gap:0;padding:0 0 0 0;min-height:0}'
+    + '#fx-ticker .fxt-lane{display:flex;align-items:center;gap:10px;min-width:0;height:46px;padding:0 14px 0 18px;border-right:1px solid rgba(255,255,255,.07)}'
+    + '#fx-ticker .fxt-lane:last-of-type{border-right:0}'
+    + '#fx-ticker .fxt-vp{flex:1;min-width:0;height:46px;overflow:hidden}'
+    + '#fx-ticker .fxt-roll{transition:transform .55s cubic-bezier(.2,.7,.2,1)}'
+    + '#fx-ticker .fxt-row{display:flex;align-items:center;gap:9px;height:46px;min-width:0}'
+    + '#fx-ticker .fxt-row .fxt-text{flex:0 1 auto}'
+    + '#fx-ticker .fxt-lanes-x{position:absolute;right:4px;top:7px}'
+    + '@media (prefers-reduced-motion:reduce){#fx-ticker .fxt-roll{transition:none}}';
 
   function render(data) {
     var sales = ((data && data.sales) || []).filter(live);
@@ -876,7 +876,95 @@ function fsdxSaleNotice() {
     });
   }
 
+  // Roll-up lanes (desktop): Sale | Update | Partner | Giveaway | Announcement.
+  // Every type stays on screen; each lane rolls up to its next item on its own,
+  // one lane at a time. A lane with one item stays put. Phones, or a feed with a
+  // single type, fall back to the one-line rotator below.
+  var LANE_OF = { sale: 'sale', lifetime: 'sale', update: 'update', release: 'update', partner: 'partner', giveaway: 'giveaway', announcement: 'announcement' };
+  var LANE_ORDER = ['sale', 'update', 'partner', 'giveaway', 'announcement'];
+  function laneGroups(items) {
+    var g = {};
+    items.forEach(function (x) { var k = LANE_OF[x.kind] || 'announcement'; (g[k] = g[k] || []).push(x); });
+    return LANE_ORDER.filter(function (k) { return g[k]; }).map(function (k) { return { kind: k, items: g[k] }; });
+  }
   function mount(items, secs) {
+    var lanes = laneGroups(items);
+    var w = window.innerWidth || 0;
+    if (lanes.length >= 2 && w >= 900 && !(lanes.length > 3 && w < 1200)) return mountLanes(items, lanes, secs);
+    return mountSingle(items, secs);
+  }
+  function rowHtml(x, li, ii) {
+    var go = x.link ? '<a class="fxt-go" href="' + esc(x.link) + '"' + (/^https:/.test(x.link) ? ' target="_blank" rel="noopener' + (x.affiliate ? ' sponsored' : '') + '"' : '') + '>' + esc(x.linkText || 'See more') + ' &rarr;</a>' : '';
+    return '<div class="fxt-row"><span class="fxt-text" title="' + esc(x.text) + '">' + esc(x.text) + '</span>'
+      + (x.affiliate ? '<span class="fxt-aff">Affiliate</span>' : '')
+      + (x.code ? '<button type="button" class="fxt-code" data-fxt-lc="' + li + ':' + ii + '" title="Copy code">' + esc(x.code) + '</button>' : '')
+      + go + '</div>';
+  }
+  function mountLanes(items, lanes, secs) {
+    var sig = items.map(function (x) { return x.id + '|' + x.text; }).join('~');
+    var hash = 0; for (var i = 0; i < sig.length; i++) { hash = (hash * 31 + sig.charCodeAt(i)) | 0; }
+    var key = 'fsdx_ticker_x_' + hash;
+    try { if (sessionStorage.getItem(key)) return; } catch (e) {}
+    var host = document.querySelector('main') || document.body;
+    if (!host || document.getElementById('fx-ticker')) return;
+    if (!document.getElementById('fx-ticker-css')) {
+      var st = document.createElement('style'); st.id = 'fx-ticker-css'; st.textContent = CSS; document.head.appendChild(st);
+    }
+    var el = document.createElement('div');
+    el.id = 'fx-ticker';
+    el.className = 'fxt-lanes';
+    el.setAttribute('role', 'region');
+    el.setAttribute('aria-label', 'News and offers');
+    // lanes that carry a code button (sales, partner deals) get a little more room
+    el.style.gridTemplateColumns = lanes.map(function (L) {
+      return L.items.some(function (x) { return x.code; }) ? 'minmax(0,1.4fr)' : 'minmax(0,1fr)';
+    }).join(' ') + ' 36px';
+    var TAG = { sale: 'SALE', update: 'UPDATE', partner: 'PARTNER', giveaway: 'GIVEAWAY', announcement: 'NEWS' };
+    el.innerHTML = lanes.map(function (L, li) {
+      var rows = L.items.map(function (x, ii) { return rowHtml(x, li, ii); }).join('');
+      if (L.items.length > 1) rows += rowHtml(L.items[0], li, 0);   // clone of the first, for a seamless roll
+      var first = L.items[0];
+      return '<div class="fxt-lane"><span class="fxt-tag t-' + esc(L.kind === 'sale' && first.kind === 'lifetime' ? 'lifetime' : L.kind) + '">' + (L.kind === 'sale' ? '⚡ ' : '') + esc(TAG[L.kind] || first.tag) + '</span>'
+        + '<div class="fxt-vp"><div class="fxt-roll" data-fxt-lane="' + li + '">' + rows + '</div></div></div>';
+    }).join('') + '<button type="button" class="fxt-x" data-fxt-x aria-label="Hide for this visit">×</button>';
+    host.insertBefore(el, host.firstChild);
+
+    var paused = false;
+    el.addEventListener('mouseenter', function () { paused = true; });
+    el.addEventListener('mouseleave', function () { paused = false; });
+    el.addEventListener('focusin', function () { paused = true; });
+    el.addEventListener('focusout', function () { paused = false; });
+    el.addEventListener('click', function (e) {
+      if (e.target.closest('[data-fxt-x]')) { try { sessionStorage.setItem(key, '1'); } catch (x) {} clearInterval(timer); el.remove(); return; }
+      var cp = e.target.closest('[data-fxt-lc]');
+      if (cp) {
+        var p = cp.getAttribute('data-fxt-lc').split(':');
+        try { navigator.clipboard.writeText(lanes[+p[0]].items[+p[1]].code); var o = cp.textContent; cp.textContent = 'Copied ✓'; setTimeout(function () { if (cp.isConnected) cp.textContent = o; }, 1400); } catch (x) {}
+      }
+    });
+    var rolling = lanes.map(function (L, li) { return { li: li, n: L.items.length, at: 0 }; }).filter(function (r) { return r.n > 1; });
+    if (!rolling.length) return;
+    var H = 46, turn = 0, t = 0;
+    // One lane rolls per beat. Each lane still moves about every `secs` seconds.
+    var beat = Math.max(1.5, secs / rolling.length);
+    var timer = setInterval(function () {
+      if (paused || document.hidden) return;
+      t += 0.1;
+      if (t < beat) return;
+      t = 0;
+      var r = rolling[turn % rolling.length]; turn++;
+      var roll = el.querySelector('[data-fxt-lane="' + r.li + '"]');
+      if (!roll) return;
+      r.at++;
+      roll.style.transition = '';
+      roll.style.transform = 'translateY(-' + (r.at * H) + 'px)';
+      if (r.at === r.n) {   // landed on the clone: snap back to the real first row
+        setTimeout(function () { roll.style.transition = 'none'; roll.style.transform = 'translateY(0)'; r.at = 0; }, 600);
+      }
+    }, 100);
+  }
+
+  function mountSingle(items, secs) {
     var sig = items.map(function (x) { return x.id + '|' + x.text; }).join('~');
     var hash = 0; for (var i = 0; i < sig.length; i++) { hash = (hash * 31 + sig.charCodeAt(i)) | 0; }
     var key = 'fsdx_ticker_x_' + hash;
@@ -1458,14 +1546,14 @@ function prepareNavLabels(root) {
            the fallback fires exactly when someone is already having a bad time,
            and that page answers the question they are most likely stuck on. */
         var site = [
-          ['index.html', 'Home'], ['compare.html', 'Compare Plans'],
-          ['suite.html', 'Every product'],
+          ['index.html', 'All products'], ['start-here.html', 'Start Here'],
+          ['knightfall-nt8.html', 'Knightfall Pro · NinjaTrader 8'], ['knightfall-tradingview.html', 'Knightfall Pro · TradingView'],
+          ['raven-nt8.html', 'Raven · NinjaTrader 8'], ['raven-tradingview.html', 'Raven · TradingView'],
+          ['copier.html', 'Copy Trader'], ['nightwing.html', 'Nightwing'],
           ['platform.html', 'The Platform'],
-          ['suite.html#tool-autotrader', 'Automation'], ['ninjatrader.html', 'Knightfall on NinjaTrader 8'],
           ['releases.html', 'Releases'],
           ['results.html', 'Backtest Results'],
-          ['nightwing.html', 'Nightwing'], ['raven.html', 'Raven'],
-          ['memberships.html', 'Membership'], ['knowledge.html', 'Knowledge Base'],
+          ['knowledge.html', 'Knowledge Base'],
           ['partners.html', 'Partner Program'], ['contact.html', 'Contact & Help']
         ];
         var link = function (l) {

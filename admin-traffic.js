@@ -70,6 +70,11 @@
     if (s.length > 1 && s.charAt(s.length - 1) === '/') s = s.slice(0, -1);
     return s || '/';
   }
+  // Dec 2026 store layout: "reached pricing" = reached any product page.
+  // /memberships stays in the list so days before the switch still count.
+  var PROD_PAGES = ['/memberships', '/knightfall-nt8', '/knightfall-tradingview', '/raven-nt8', '/raven-tradingview', '/copier', '/nightwing'];
+  function isProd(x) { return PROD_PAGES.indexOf(x) !== -1; }
+  function prodSum(pages) { var t = 0; PROD_PAGES.forEach(function (k) { t += (pages && pages[k]) || 0; }); return t; }
   var PAGE_NAMES = {
     '/': 'Home', '/memberships': 'Memberships', '/results': 'Results', '/backtest': 'Backtest', '/faq': 'FAQ',
     '/contact': 'Contact', '/disclosures': 'Disclosures', '/autotrader': 'Auto Trader', '/suite': 'Suite',
@@ -77,7 +82,9 @@
     '/raven': 'Raven', '/nightwing': 'Nightwing', '/compare': 'Compare', '/free-indicators': 'Free Indicators',
     '/track-record': 'Track Record', '/platform': 'Platform', '/partners': 'Partners', '/giveaways': 'Giveaways',
     '/releases': 'Releases', '/ninjatrader': 'NinjaTrader', '/tradingview-update': 'TradingView Update',
-    '/welcome': 'Welcome', '/404': '404', '/checkout-started': 'Checkout'
+    '/welcome': 'Welcome', '/404': '404', '/checkout-started': 'Checkout',
+    '/knightfall-nt8': 'Knightfall NT8', '/knightfall-tradingview': 'Knightfall TV', '/raven-nt8': 'Raven NT8',
+    '/raven-tradingview': 'Raven TV', '/copier': 'Copy Trader', '/start-here': 'Start Here'
   };
   function pageName(p) {
     var k = normPage(p);
@@ -129,7 +136,7 @@
         var sv = 0; for (var q in (d.dims.src || {})) sv += d.dims.src[q].v || 0; a.dimV += sv;
       }
     });
-    a.memb = a.pages['/memberships'] || 0;
+    a.memb = prodSum(a.pages);
     a.chk = a.pages['/checkout-started'] || 0;
     a.signups = a.joins + a.trials;
     return a;
@@ -270,7 +277,7 @@
   }
   function renderRecentChips() {
     var el = $('tf-rf'); if (!el) return;
-    el.innerHTML = [['all', 'All'], ['eng', '2+ pages'], ['memb', 'Memberships'], ['chk', 'Checkout']]
+    el.innerHTML = [['all', 'All'], ['eng', '2+ pages'], ['memb', 'Product pages'], ['chk', 'Checkout']]
       .map(function (r) { return chip(r[1], RECENT_F === r[0], "tfRecent('" + r[0] + "')"); }).join('');
   }
 
@@ -317,7 +324,7 @@
     $('tf-kpis').innerHTML = ''
       + k('Visits', n(A.visits), RANGE === 'today' ? cmpLbl : (cmpOk ? cmpLbl : (A.n + ' days')), RANGE === 'today' ? todayCmp : delta(A.visits, P.visits, cmpOk))
       + k('Engaged', engRate == null ? '—' : Math.round(engRate) + '<small>%</small>', engRate == null ? 'opened a 2nd page' : n(A.eng) + ' opened a 2nd page', deltaPts(engRate, pEngRate, cmpOk && P.dimDays === P.n))
-      + k('Memberships', n(A.memb) + '<small>' + pctTxt(A.memb, A.visits) + '</small>', 'reached the pricing page', delta(A.memb, P.memb, cmpOk))
+      + k('Product pages', n(A.memb) + '<small>' + pctTxt(A.memb, A.visits) + '</small>', 'reached a product page', delta(A.memb, P.memb, cmpOk))
       + k('Checkout', n(A.chk) + '<small>' + pctTxt(A.chk, A.visits) + '</small>', 'clicked Proceed to Checkout', delta(A.chk, P.chk, cmpOk))
       + k('Signups', n(A.signups), n(A.trials) + ' trials · ' + n(A.joins) + ' joins · Whop', delta(A.signups, P.signups, cmpOk))
       + k('Visit → signup', A.visits ? pctTxt(A.signups, A.visits) : '—', 'all Whop signups ÷ site visits');
@@ -405,7 +412,7 @@
   function renderFunnel(A) {
     var steps = [
       ['Visits', A.visits, '#2FBF7E'],
-      ['Reached Memberships', A.memb, '#7FB2FF'],
+      ['Reached a product page', A.memb, '#7FB2FF'],
       ['Clicked checkout', A.chk, '#F5A524'],
       ['Signed up (Whop)', A.signups, '#FF6B1F', 'any source — not only site visitors']
     ];
@@ -433,7 +440,7 @@
     var el = $('tf-ch');
     var rows = Object.keys(A.sources).map(function (s) {
       var sp = A.sp[s] || {}, dm = (A.dims.src || {})[s] || null;
-      return { s: s, visits: A.sources[s], memb: sp['/memberships'] || 0, chk: sp['/checkout-started'] || 0,
+      return { s: s, visits: A.sources[s], memb: prodSum(sp), chk: sp['/checkout-started'] || 0,
         eng: dm && dm.v ? dm.e / dm.v : null, ev: dm ? dm.v : 0, prev: P.sources[s] || 0 };
     }).filter(function (r) { return r.visits > 0; });
     if (!rows.length) { el.innerHTML = '<div class="tf-empty">No visits in this range.</div>'; return; }
@@ -444,7 +451,7 @@
     });
     var mx = Math.max.apply(null, rows.map(function (r) { return r.visits; }));
     el.innerHTML = '<table class="tf-t"><thead><tr>' + th('ch', 'visits', 'Channel') + th('ch', 'visits', 'Visits') + '<th>Share</th>'
-      + th('ch', 'eng', 'Engaged') + th('ch', 'memb', '→ Memberships') + th('ch', 'chk', '→ Checkout') + (cmpOk ? th('ch', 'delta', 'Δ Visits') : '') + '</tr></thead><tbody>'
+      + th('ch', 'eng', 'Engaged') + th('ch', 'memb', '→ Product page') + th('ch', 'chk', '→ Checkout') + (cmpOk ? th('ch', 'delta', 'Δ Visits') : '') + '</tr></thead><tbody>'
       + rows.map(function (r, i) {
         var d = cmpOk ? (r.prev ? delta(r.visits, r.prev, true) : '<span class="tf-d up">new</span>') : '';
         return '<tr><td style="min-width:170px"><div class="tf-nm"><i style="background:' + srcColor(r.s, i) + '"></i>' + esc(srcName(r.s)) + (isPaid(r.s) ? ' <span class="tf-paid">PAID</span>' : '') + '</div>'
@@ -466,7 +473,7 @@
       return f(b) - f(a) || b.r.v - a.r.v;
     });
     el.innerHTML = '<table class="tf-t"><thead><tr><th>' + (dim === 'camp' ? 'Campaign' : 'Page') + '</th>' + th(tbl, 'visits', 'Visits')
-      + th(tbl, 'eng', bounce ? 'Bounce' : 'Engaged') + th(tbl, 'memb', '→ Memb.') + th(tbl, 'chk', '→ Checkout') + '</tr></thead><tbody>'
+      + th(tbl, 'eng', bounce ? 'Bounce' : 'Engaged') + th(tbl, 'memb', '→ Product') + th(tbl, 'chk', '→ Checkout') + '</tr></thead><tbody>'
       + rows.slice(0, 12).map(function (x) {
         var r = x.r, engCell;
         if (bounce) { var b = r.v ? (1 - r.e / r.v) * 100 : 0; engCell = '<td class="' + (b <= 50 && r.v >= 5 ? 'tf-good' : '') + '">' + Math.round(b) + '%</td>'; }
@@ -506,7 +513,7 @@
     var f = rows.filter(function (r) {
       var p = (r.p || []).map(normPage);
       if (RECENT_F === 'eng') return p.filter(function (x) { return x.indexOf('/checkout') !== 0; }).length >= 2;
-      if (RECENT_F === 'memb') return p.indexOf('/memberships') !== -1;
+      if (RECENT_F === 'memb') return p.some(isProd);
       if (RECENT_F === 'chk') return p.indexOf('/checkout-started') !== -1 || p.some(function (x) { return x.indexOf('/checkout/') === 0; });
       return true;
     });
@@ -516,7 +523,7 @@
       var seen = {}, path = (r.p || []).map(normPage).filter(function (x) { if (x.indexOf('/checkout/') === 0) return false; if (seen[x]) return false; seen[x] = 1; return true; });
       var prods = (r.p || []).map(normPage).filter(function (x) { return x.indexOf('/checkout/') === 0; }).map(function (x) { return x.slice(10); });
       var steps = path.map(function (x) {
-        var c = x === '/memberships' ? 'mb' : x === '/checkout-started' ? 'ck' : '';
+        var c = isProd(x) ? 'mb' : x === '/checkout-started' ? 'ck' : '';
         return '<b class="' + c + '">' + esc(pageName(x)) + '</b>';
       }).join(' <span style="color:#3f3f46">→</span> ');
       if (prods.length) steps += ' <span class="ck">(' + esc(prods.join(', ')) + ')</span>';
@@ -549,7 +556,7 @@
       var d = base ? e[1] - (base[e[0]] || 0) : 0;
       return '<div class="tf-mini" style="display:block"><div style="display:flex;justify-content:space-between"><span class="a">' + esc(pageName(e[0])) + '</span><span class="b"><b>' + n(e[1]) + '</b> · ' + pctTxt(e[1], tot)
         + (d > 0 ? ' <span style="color:#2FBF7E;font-weight:800">+' + d + '</span>' : '') + '</span></div>'
-        + '<div class="tf-bar"><div style="width:' + Math.max(e[1] / mx * 100, 2) + '%;background:' + (e[0] === '/memberships' ? '#7FB2FF' : '#2FBF7E') + ';opacity:.65"></div></div></div>';
+        + '<div class="tf-bar"><div style="width:' + Math.max(e[1] / mx * 100, 2) + '%;background:' + (isProd(e[0]) ? '#7FB2FF' : '#2FBF7E') + ';opacity:.65"></div></div></div>';
     }).join('') + (ent.length > 12 ? '<div class="tf-note" style="margin-top:6px">+' + (ent.length - 12) + ' more</div>' : '');
   }
 

@@ -106,7 +106,7 @@
       +   '<div class="hint">Find it in your <a href="https://whop.com/hub" target="_blank" '
       +     'rel="noopener noreferrer">Whop dashboard</a> under the Software tab of your FSD-X membership. '
       +     'Full walkthrough on <a href="setup.html">Getting Started</a>.<br>'
-      +     'Not subscribed yet? <a href="memberships.html">See membership options</a>.</div>'
+      +     'Not subscribed yet? <a href="index.html">See all products</a>.</div>'
       + '</div>';
 
     var whopBtn = document.getElementById('fsdx-lock-whop');
@@ -188,7 +188,7 @@
      upgrade. Same CSS, same shape, different ending.
      ──────────────────────────────────────────────────────────────────────── */
 
-  var UPGRADE_URL = 'memberships.html';
+  var UPGRADE_URL = 'index.html';
 
   /** True only for a plan we positively know is one of the tools tiers
    *  (Nightwing or Raven). An unknown or missing plan is never locked out —

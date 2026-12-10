@@ -29,22 +29,21 @@
     {t:'My Profile',      u:'profile.html',   g:'Workspace', vip:1, kw:'account password email settings'},
 
     // products — these used to be the ↳ sub-links
-    {t:'Every product', u:'suite.html',             g:'Products', kw:'suite the system tools overview indicators included membership'},
+    {t:'All products',          u:'index.html',                g:'Products', kw:'store shop products pricing plans every product suite compare membership which one'},
     {t:'Giveaways', u:'giveaways.html', g:'Community', kw:'giveaway giveaways free eval evaluation prize contest enter win follow socials instagram youtube x discord'},
-    {t:'ORB PRO — Knightfall MK2', u:'suite.html#tool-orbpro', g:'Products', kw:'signal engine indicator grading breakout main'},
-    {t:'Stack V1',              u:'suite.html#tool-stack',     g:'Products', kw:'trend mtf timeframe confirmation'},
-    {t:'Volume Indicator',      u:'suite.html#tool-volume',    g:'Products', kw:'volume engine breakout companion'},
-    {t:'Nexus 3.0',             u:'suite.html#tool-nexus',     g:'Products', kw:'chrome extension journal optimizer sidepanel dashboard fleet nexus guide'},
+    {t:'Knightfall Pro — NinjaTrader 8', u:'knightfall-nt8.html', g:'Products', kw:'knightfall orb pro mk2 ninjatrader nt8 ninja native automated hands free manual kf panel trade management one-time pay once membership pricing 499'},
+    {t:'KF Panel (trade management)', u:'knightfall-nt8.html#kf-panel', g:'Products', kw:'kf panel take setup breakeven trail flatten manual orders'},
+    {t:'Knightfall Pro — TradingView', u:'knightfall-tradingview.html', g:'Products', kw:'knightfall orb pro mk2 tradingview invite only membership monthly quarterly annual pricing trial auto trade webhook'},
+    {t:'Raven — NinjaTrader 8',  u:'raven-nt8.html',            g:'Products', kw:'orb raven levels indicator breakout no grading stop target position size nt8 ninjatrader one-time'},
+    {t:'Raven — TradingView',    u:'raven-tradingview.html',    g:'Products', kw:'orb raven levels indicator breakout no grading stop target position size tradingview'},
+    {t:'ORB Volume Profile',     u:'knightfall-nt8.html',       g:'Products', kw:'volume profile volume indicator orb breakout companion'},
+    {t:'Nexus 3.0',             u:'nightwing.html#nexus',      g:'Products', kw:'chrome extension journal optimizer sidepanel dashboard fleet nexus guide'},
     {t:'The Platform',          u:'platform.html',             g:'Products', kw:'member platform dashboard journal importer csv import backtest workspace tracker accounts playbook workspace included'},
-    {t:'Automation (Auto Trade in Knightfall)', u:'suite.html#tool-autotrader',         g:'Products', kw:'automation auto trade auto trader autotrader pickmytrade traderspost tradovate hands off hands-free ninjatrader built in at'},
+    {t:'Automation (Auto Trade in Knightfall)', u:'knightfall-nt8.html#modes', g:'Products', kw:'automation auto trade auto trader autotrader pickmytrade traderspost tradovate hands off hands-free ninjatrader built in at'},
     {t:'Automation guide (TradingView)', u:'auto-trader-guide.html', g:'Workspace', kw:'auto trade setup guide pickmytrade webhook alert bracket move from auto trader migrate'},
-    {t:'Knightfall for NinjaTrader 8 (Live)', u:'ninjatrader.html', g:'Products', kw:'ninjatrader nt8 ninja native automated hands free manual release october 23 launch'},
     {t:'Releases',              u:'releases.html',             g:'Products', kw:'releases updates changelog new what changed roadmap coming next in the works version'},
-    {t:'Raven',                 u:'raven.html',                g:'Products', kw:'orb raven levels indicator breakout no grading stop target position size'},
     {t:'FSD-X Copy Trader (NinjaTrader 8)', u:'copier.html', g:'Products', kw:'copy trader copier trade copier copy trades master follower accounts groups nt8 ninjatrader add-on one-time toolbar'},
     {t:'FSD-X Toolbar (free with the Copy Trader)', u:'copier.html#toolbar', g:'Products', kw:'toolbar drawing tools fib measure 50% box channel risk labels buy sell market nt8'},
-    {t:'Knightfall on NinjaTrader 8', u:'ninjatrader.html',        g:'Products', kw:'knightfall ninjatrader nt8 automation native one-time pay once'},
-    {t:'Compare Plans',         u:'compare.html',              g:'Products', kw:'compare comparison plans tiers pricing difference which one nightwing raven membership free'},
 
     // proof
     {t:'Backtest Results',  u:'results.html',      g:'Results', kw:'results backtest data stats grades knightfall'},
@@ -54,7 +53,6 @@
 
     // site
     {t:'Home',            u:'index.html',       g:'Site', kw:'start landing'},
-    {t:'Membership',      u:'memberships.html', g:'Site', kw:'pricing plans monthly quarterly annual trial join'},
     {t:'Nightwing ($9.99)', u:'nightwing.html',   g:'Site', kw:'nightwing cheap entry tools tier site access nexus platform only budget 9.99 journal backtest without indicators'},
     {t:'Free Indicators',  u:'free-indicators.html', g:'Site', kw:'free arkham orb indicator tradingview no cost gratis freemium try demo script'},
     {t:'Getting Started', u:'setup.html',       g:'Site', kw:'setup install tradingview access onboarding'},

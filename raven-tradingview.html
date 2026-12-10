@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-fx="a">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Raven for TradingView — ORB levels and sizing | FSD-X</title>
+  <meta name="description" content="Raven for TradingView marks every NQ/MNQ opening range breakout with entry, stop, both targets and your position size. No grading. Includes Nexus and the member platform." />
+  <meta name="author" content="DJ Trades" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Raven for TradingView — ORB levels and sizing | FSD-X" />
+  <meta property="og:description" content="Raven for TradingView marks every NQ/MNQ opening range breakout with entry, stop, both targets and your position size. No grading. Includes Nexus and the member platform." />
+  <meta property="og:image" content="https://www.fsdxtrading.com/raven-v110.png" />
+  <meta property="og:url" content="https://www.fsdxtrading.com/raven-tradingview.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Raven for TradingView — ORB levels and sizing | FSD-X" />
+  <meta name="twitter:description" content="Raven for TradingView marks every NQ/MNQ opening range breakout with entry, stop, both targets and your position size. No grading. Includes Nexus and the member platform." />
+  <meta name="twitter:image" content="https://www.fsdxtrading.com/raven-v110.png" />
+  <link rel="canonical" href="https://www.fsdxtrading.com/raven-tradingview.html" />
+  <link rel="stylesheet" href="tailwind.css">
+  <script src="fsdx-theme.js?v=20260830"></script>
+  <link rel="stylesheet" href="store.css?v=20261210a">
+  <script src="analytics.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Raven for TradingView",
+  "description": "ORB levels and position sizing indicator for TradingView.",
+  "brand": {
+    "@type": "Brand",
+    "name": "FSD-X Trading"
+  },
+  "image": "https://www.fsdxtrading.com/raven-v110.png",
+  "url": "https://www.fsdxtrading.com/raven-tradingview.html",
+  "offers": [
+    {
+      "@type": "Offer",
+      "price": "29.99",
+      "priceCurrency": "USD",
+      "name": "Monthly",
+      "url": "https://www.fsdxtrading.com/raven-tradingview.html",
+      "availability": "https://schema.org/InStock"
+    }
+  ]
+}
+  </script>
+</head>
+
+<body class="text-white bg-black min-h-screen flex flex-col md:flex-row overflow-x-hidden antialiased">
+
+  <header class="md:hidden w-full bg-zinc-950 border-b border-white/10 p-4 sticky top-0 z-50 flex items-center justify-between">
+    <a href="index.html" class="text-2xl font-black tracking-wider text-green-400">FSD-X</a>
+    <button onclick="toggleMobileMenu()" class="border border-white/10 bg-zinc-900 px-3 py-1.5 rounded text-xs tracking-wider hover:bg-zinc-800 transition">MENU</button>
+  </header>
+
+  <aside id="sidebar-panel" class="w-64 fixed inset-y-0 left-0 bg-zinc-950 border-r border-white/10 flex flex-col justify-between p-6 z-50 overflow-y-auto transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+    <div id="nav-content" class="flex flex-col justify-between h-full"></div>
+  </aside>
+
+  <main class="flex-1 md:pl-64 w-full flex flex-col justify-between min-h-screen h-auto">
+    <div class="w-full flex-1">
+
+      <section class="fx-top">
+        <div class="fx-wrap">
+          <nav class="fx-crumb" aria-label="Breadcrumb"><a href="index.html">All products</a><span>/</span>TradingView<span>/</span><b>Raven</b></nav>
+          <div class="fx-top-grid">
+            <div class="fx-top-main">
+              <div class="fx-eyebrow">Levels and sizing &middot; TradingView</div>
+              <h1 class="fx-h1">Every breakout. All the levels.</h1>
+              <p class="fx-lead">Raven marks every opening range breakout, in both directions, and draws the entry, the stop, both targets and your position size. It doesn&rsquo;t decide which ones are worth taking. That part stays yours.</p>
+              <div class="fx-pills"><span class="fx-pill">Every breakout, both sides</span><span class="fx-pill">Entry, stop, 2 targets</span><span class="fx-pill">Size from your risk</span><span class="fx-pill">Nexus + platform</span></div>
+              <div class="fx-media"><img src="raven-v110.png" alt="FSD-X ORB Raven marking a breakout with entry, stop, both tagged targets and position size" width="864" height="552" style="object-position:center" decoding="async"></div>
+            <p class="fx-cap">Illustrative screenshot. Dollar figures are position sizing for one breakout, not a performance result. Raven doesn&rsquo;t track outcomes.</p>
+            </div>
+            <aside class="fx-buy" id="buy" aria-label="Buy Raven">
+            <div class="fx-buy-card">
+              <div class="fx-buy-name">Raven</div>
+              <div class="fx-buy-plat">TradingView &middot; invite-only script</div>
+              <p data-sale-for="raven" class="fx-saleline" hidden></p>
+              <div class="fx-opt main">
+                <div class="fx-opt-h"><span class="fx-opt-k">Monthly</span></div>
+                <div class="fx-price"><span class="fx-tagprice">$29.99</span><span class="fx-per">/ month</span></div>
+                <p class="fx-opt-d">7-day free trial, then monthly until you cancel.</p>
+                <a href="https://whop.com/checkout/plan_LOR4wWpK85QKz" data-gate="raven" target="_blank" rel="noopener noreferrer" class="fx-btn solid">Start 7-day free trial</a>
+              </div><div class="fx-opt">
+                <div class="fx-opt-h"><span class="fx-opt-k">3 months</span></div>
+                <div class="fx-price"><span class="fx-tagprice">$79.99</span><span class="fx-per">/ 3 months</span></div>
+                <p class="fx-opt-d">Billed at checkout.</p>
+                <a href="https://whop.com/checkout/plan_yEIga8NOmOvmF" data-gate="raven" target="_blank" rel="noopener noreferrer" class="fx-btn">Get 3 months</a>
+              </div><div class="fx-opt">
+                <div class="fx-opt-h"><span class="fx-opt-k">6 months</span></div>
+                <div class="fx-price"><span class="fx-tagprice">$149.99</span><span class="fx-per">/ 6 months</span></div>
+                <p class="fx-opt-d">Billed at checkout.</p>
+                <a href="https://whop.com/checkout/plan_p8AqrufxMg8N4" data-gate="raven" target="_blank" rel="noopener noreferrer" class="fx-btn">Get 6 months</a>
+              </div><div class="fx-opt">
+                <div class="fx-opt-h"><span class="fx-opt-k">Annual</span></div>
+                <div class="fx-price"><span class="fx-tagprice">$279.99</span><span class="fx-per">/ year</span></div>
+                <p class="fx-opt-d">Billed at checkout.</p>
+                <a href="https://whop.com/checkout/plan_0no5d2OV6gVGP" data-gate="raven" target="_blank" rel="noopener noreferrer" class="fx-btn">Get annual</a>
+              </div>
+              <div class="fx-fine">Your TradingView username is asked at checkout. Cancel anytime in Whop.</div>
+              <div class="fx-already">Already bought? <a href="setup.html">Follow Getting Started</a></div>
+            </div>
+            <div class="fx-buy-card fx-inc-card">
+              <div class="fx-inc-h">What&rsquo;s included</div>
+              <ul class="fx-inc"><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>ORB Raven levels and sizing</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Nexus 3.0 side panel</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Member platform and fleet tracker</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Playbook and knowledge base</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Knightfall course</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Free Discord</span></li><li class="n"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Grading and filtering</span></li><li class="n"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Auto Trade</span></li><li class="n"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>VIP Discord and live room</span></li></ul>
+              <div class="fx-inc-foot">TradingView only. Want the grade? <a href="knightfall-tradingview.html">Knightfall Pro</a> includes Raven.</div>
+            </div>
+            
+          </aside>
+          </div>
+        </div>
+      </section>
+            <style>
+        .rv-grid{display:grid;grid-template-columns:1fr;gap:32px;align-items:center;margin-top:40px}
+        @media(min-width:1024px){.rv-grid{grid-template-columns:5fr 7fr;gap:48px}}
+        .rv-list{display:grid;gap:12px}
+        .rv-list li{display:flex;gap:10px;font-size:14px;color:#d4d4d8;line-height:1.5}
+        .rv-list .d{flex:none;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.5);color:#4ade80;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace}
+        .rv-frame{border-radius:20px;border:1px solid rgba(74,222,128,.18);background:linear-gradient(160deg,rgba(74,222,128,.07),rgba(0,0,0,0) 45%),#050505;padding:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+        .rv-bar{display:flex;justify-content:space-between;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:#71717a;padding:2px 4px 10px}
+        .rv-bar b{color:#4ade80}
+        .rv-img{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#000}
+        .rv-img img{display:block;width:100%;height:auto}
+        .rv-pin{position:absolute;transform:translate(-11px,-50%);display:flex;align-items:center;gap:6px;pointer-events:none}
+        .rv-pin .d{width:22px;height:22px;border-radius:50%;background:#4ade80;color:#000;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;box-shadow:0 0 0 4px rgba(74,222,128,.22)}
+        .rv-pin .t{white-space:nowrap;background:rgba(5,5,5,.92);border:1px solid rgba(74,222,128,.6);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px}
+        .rv-pin.l{flex-direction:row-reverse;transform:translate(calc(-100% + 11px),-50%)}
+        @media(max-width:767px){.rv-pin .t{display:none}}
+      </style>
+      <section class="fx-sec" id="on-the-chart">
+        <div class="fx-wrap">
+          <div class="rv-grid">
+            <div>
+              <div class="text-green-400 text-[11px] font-extrabold uppercase tracking-[0.2em] mb-3">// See it on the chart</div>
+              <h2 class="text-2xl md:text-3xl font-black leading-tight">The levels, drawn the moment it breaks.</h2>
+              <ul class="rv-list mt-5">
+                <li><span class="d">1</span>The opening range, locked to the cash open</li>
+                <li><span class="d">2</span>Entry, marked where the break happens</li>
+                <li><span class="d">3</span>Stop, from structure and volatility</li>
+                <li><span class="d">4</span>Two targets, each tagged with where it came from</li>
+                <li><span class="d">5</span>Market context: range size vs. its 5-day average, trend state</li>
+                <li><span class="d">6</span>Contracts from your risk, and the real dollar risk of that size</li>
+              </ul>
+            </div>
+            <div>
+              <div class="rv-frame">
+                <div class="rv-bar"><span>FSD-X ORB Raven &middot; v1.1.1</span><b>NQ</b></div>
+                <div class="rv-img">
+                  <img src="raven-v110.png" alt="FSD-X ORB Raven v1.1.0 marking a bull breakout of the opening range, with entry, stop, TP1 and TP2 drawn and each target tagged, a watch level, and the panel showing market context, the level stack and position size" width="864" height="552" decoding="async">
+                  <div class="rv-pin" style="left:19%;top:76%"><span class="d">1</span><span class="t">Opening range</span></div>
+                  <div class="rv-pin" style="left:31%;top:60.5%"><span class="d">2</span><span class="t">Entry</span></div>
+                  <div class="rv-pin" style="left:29.5%;top:69.7%"><span class="d">3</span><span class="t">Stop</span></div>
+                  <div class="rv-pin" style="left:32.5%;top:5.6%"><span class="d">4</span><span class="t">Tagged targets</span></div>
+                  <div class="rv-pin l" style="left:67.8%;top:15.5%"><span class="d">5</span><span class="t">Market context</span></div>
+                  <div class="rv-pin l" style="left:67.8%;top:50.7%"><span class="d">6</span><span class="t">Size &amp; real risk</span></div>
+                </div>
+              </div>
+              <p class="mt-3 text-[11px] text-zinc-600 leading-relaxed">Illustrative screenshot. Dollar figures are position sizing for one breakout, not a performance result. Raven doesn&rsquo;t track outcomes.</p>
+            </div>
+          </div>
+
+
+        </div>
+      </section>
+      <section class="py-12 px-6 md:px-12 border-b border-white/10">
+        <div class="max-w-5xl mx-auto">
+          <div class="text-[11px] text-zinc-500 uppercase tracking-widest mb-4 font-bold">// Raven and Knightfall</div>
+          <p class="text-sm md:text-base text-zinc-400 leading-relaxed max-w-2xl">
+            Raven is the companion to <span class="text-white font-semibold">ORB PRO (Knightfall)</span>,
+            not a replacement for it. Same opening range detection. Same stop placement. Same target
+            selection. The difference is one thing.
+          </p>
+          <p class="text-[13px] text-zinc-500 leading-relaxed max-w-2xl mt-3">In FSD-X terms: Raven covers the levels side of the method (identify, stop, targets, size). Knightfall runs all six steps, including the grade. <a href="knightfall-tradingview.html#method" class="text-green-400 hover:underline font-semibold">See the six steps &rarr;</a></p>
+
+          <div class="grid md:grid-cols-2 gap-5 mt-7">
+            <div class="border border-white/10 bg-zinc-950/50 rounded-2xl p-6">
+              <div class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-1">Knightfall</div>
+              <div class="text-white font-black text-[15px] mb-3">Applies selection criteria</div>
+              <p class="text-[13px] text-zinc-400 leading-relaxed">Grades every breakout as it forms, filters out the ones that don't meet its conditions, and sizes the position according to that grade. It has an opinion about which mornings are worth trading, and it acts on it.</p>
+            </div>
+            <div class="border border-green-500/25 bg-green-500/[0.04] rounded-2xl p-6">
+              <div class="text-[10px] font-bold text-green-400 uppercase tracking-widest mb-1">Raven</div>
+              <div class="text-white font-black text-[15px] mb-3">Applies none</div>
+              <p class="text-[13px] text-zinc-400 leading-relaxed">Draws every breakout, both directions, with the same stop and target engine underneath. No grade, no filter, nothing held back. The read is yours.</p>
+            </div>
+          </div>
+
+          <div class="mt-6 border border-white/10 bg-zinc-950/40 rounded-2xl p-5">
+            <p class="text-[13px] text-zinc-400 leading-relaxed"><span class="text-white font-semibold">Who it's for.</span> Traders who already have their own read on the market and want the levels drawn properly — where the opening range sits, where the stop belongs, where a realistic target is, and what size their risk allows. If you want the system to tell you when to trade, Knightfall is the product, not this one.</p>
+          </div>
+        </div>
+      </section>
+      <section class="py-12 px-6 md:px-12 border-b border-white/10">
+        <div class="max-w-5xl mx-auto">
+          <div class="text-[11px] text-zinc-500 uppercase tracking-widest mb-4 font-bold">// What it draws</div>
+          <p class="text-sm md:text-base text-zinc-400 leading-relaxed max-w-2xl mb-7">
+            All of it is on the chart, and all of it updates the moment price breaks the range.
+          </p>
+
+          <div class="grid md:grid-cols-2 gap-5">
+
+            <div class="border border-white/10 bg-zinc-950/50 rounded-2xl overflow-hidden">
+              <div class="px-5 py-3.5 border-b border-white/5 bg-zinc-950/60">
+                <div class="text-[10px] font-bold text-green-400 uppercase tracking-widest">The range</div>
+                <div class="text-white font-black text-[15px] mt-0.5">Opening range &amp; breakouts</div>
+              </div>
+              <div class="p-5 grid gap-2.5 text-[13px]">
+                <div class="flex items-start gap-2 text-zinc-300"><span class="text-green-400 shrink-0 mt-0.5">&#10003;</span><div><span class="text-white font-semibold">High, low and midpoint</span> &mdash; start time and duration are yours to set; defaults to 08:30 CT for 15 minutes</div></div>
+                <div class="flex items-start gap-2 text-zinc-300"><span class="text-green-400 shrink-0 mt-0.5">&#10003;</span><div><span class="text-white font-semibold">Locked to the cash open</span> &mdash; evaluated in Chicago time, so daylight-saving changes don't shift it</div></div>
+                <div class="flex items-start gap-2 text-zinc-300"><span class="text-green-400 shrink-0 mt-0.5">&#10003;</span><div><span class="text-white font-semibold">Every breakout, both directions</span> &mdash; no filtering of any kind</div></div>
+                <div class="flex items-start gap-2 text-zinc-300"><span class="text-green-400 shrink-0 mt-0.5">&#10003;</span><div><span class="text-white font-semibold">Re-arms on a reclaim</span> &mdash; a level broken, taken back and broken again is marked each time</div></div>
+                <div class="flex items-start gap-2 text-zinc-300"><span class="text-green-400 shrink-0 mt-0.5">&#10003;</span><div><span class="text-white font-semibold">Prior sessions persist</span> &mdash; for as many days back as you want them</div></div>
+              </div>
+            </div>
+
+            <div class="border border-white/10 bg-zinc-950/50 rounded-2xl overflow-hidden">
+              <div class="px-5 py-3.5 border-b border-white/5 bg-zinc-950/60">
+                <div class="text-[10px] font-bold text-green-400 uppercase tracking-widest">Per breakout</div>
+                <div class="text-white font-black text-[15px] mt-0.5">The levels</div>
+              </div>
+              <div class="p-5 grid gap-2.5 text-[13px]">
+                <div class="flex items-start gap-2 text-zinc-300"><span class="text-green-400 shrink-0 mt-0.5">&#10003;</span><div><span class="text-white font-semibold">Entry</span></div></div>
+                <div class="flex items-start gap-2 text-zinc-300"><span class="text-green-400 shrink-0 mt-0.5">&#10003;</span><div><span class="text-white font-semibold">Stop</span> &mdash; derived from market structure and prevailing volatility, held inside bounds you set</div></div>
+                <div class="flex items-start gap-2 text-zinc-300"><span class="text-green-400 shrink-0 mt-0.5">&#10003;</span><div><span class="text-white font-semibold">TP1 and TP2</span> &mdash; chosen from levels the market has already drawn, rendered as zones rather than lines</div></div>
+                <div class="flex items-start gap-2 text-zinc-300"><span class="text-green-400 shrink-0 mt-0.5">&#10003;</span><div><span class="text-white font-semibold">The midpoint</span> between entry and TP1</div></div>
+                <div class="flex items-start gap-2 text-zinc-300"><span class="text-green-400 shrink-0 mt-0.5">&#10003;</span><div><span class="text-white font-semibold">A watch level</span> marking a significant nearby reference</div></div>
+                <div class="flex items-start gap-2 text-zinc-300"><span class="text-green-400 shrink-0 mt-0.5">&#10003;</span><div><span class="text-white font-semibold">Ghost lines</span> &mdash; a second breakout on the same side leaves the previous set faded on the chart, so an open position stays readable</div></div>
+              </div>
+            </div>
+
+            <div class="border border-white/10 bg-zinc-950/50 rounded-2xl overflow-hidden">
+              <div class="px-5 py-3.5 border-b border-white/5 bg-zinc-950/60">
+                <div class="text-[10px] font-bold text-green-400 uppercase tracking-widest">Never just a price</div>
+                <div class="text-white font-black text-[15px] mt-0.5">Labelled targets</div>
+              </div>
+              <div class="p-5 text-[13px] text-zinc-400 leading-relaxed">
+                <p class="mb-3">Every target is tagged with the kind of level it came from, so you know what you're aiming at:</p>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-zinc-900 border border-white/10 text-[11px] text-zinc-300">prior day high / low</span>
+                  <span class="px-2 py-0.5 rounded bg-zinc-900 border border-white/10 text-[11px] text-zinc-300">prior week high / low</span>
+                  <span class="px-2 py-0.5 rounded bg-zinc-900 border border-white/10 text-[11px] text-zinc-300">chart-timeframe S/R</span>
+                  <span class="px-2 py-0.5 rounded bg-zinc-900 border border-white/10 text-[11px] text-zinc-300">higher-timeframe S/R</span>
+                  <span class="px-2 py-0.5 rounded bg-zinc-900 border border-white/10 text-[11px] text-zinc-300">unfilled fair value gaps</span>
+                  <span class="px-2 py-0.5 rounded bg-zinc-900 border border-white/10 text-[11px] text-zinc-300">round numbers</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="border border-white/10 bg-zinc-950/50 rounded-2xl overflow-hidden">
+              <div class="px-5 py-3.5 border-b border-white/5 bg-zinc-950/60">
+                <div class="text-[10px] font-bold text-green-400 uppercase tracking-widest">On the panel</div>
+                <div class="text-white font-black text-[15px] mt-0.5">Dashboard &amp; sizing</div>
+              </div>
+              <div class="p-5 grid gap-2.5 text-[13px]">
+                <div class="flex items-start gap-2 text-zinc-300"><span class="text-green-400 shrink-0 mt-0.5">&#10003;</span><div><span class="text-white font-semibold">Range width</span>, against the average of recent sessions</div></div>
+                <div class="flex items-start gap-2 text-zinc-300"><span class="text-green-400 shrink-0 mt-0.5">&#10003;</span><div><span class="text-white font-semibold">Higher-timeframe trend state</span>, with how far price is from the next state change &mdash; shown as context, it doesn't block anything</div></div>
+                <div class="flex items-start gap-2 text-zinc-300"><span class="text-green-400 shrink-0 mt-0.5">&#10003;</span><div><span class="text-white font-semibold">The full level stack</span> ordered by price, each with its distance in points and where it came from</div></div>
+                <div class="flex items-start gap-2 text-zinc-300"><span class="text-green-400 shrink-0 mt-0.5">&#10003;</span><div><span class="text-white font-semibold">Contracts from your risk setting</span> &mdash; and the <em>real</em> dollar risk of that position, because rounding to a whole contract means the two rarely match exactly</div></div>
+                <div class="flex items-start gap-2 text-zinc-300"><span class="text-green-400 shrink-0 mt-0.5">&#10003;</span><div><span class="text-white font-semibold">Flags the wide-stop case</span> &mdash; when one contract already exceeds the risk you configured</div></div>
+                <div class="flex items-start gap-2 text-zinc-300"><span class="text-green-400 shrink-0 mt-0.5">&#10003;</span><div><span class="text-white font-semibold">R:R and dollar value</span> at each target</div></div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="mt-5 border border-white/10 bg-zinc-950/40 rounded-2xl p-5">
+            <div class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-2">Also on the chart</div>
+            <p class="text-[13px] text-zinc-400 leading-relaxed">VWAP as context · higher-timeframe trend state · prior day and prior week levels · fair value gap boxes · Full or Compact dashboard layout · adjustable background transparency · Light Mode for light-background charts.</p>
+          </div>
+
+        </div>
+      </section>
+      <section class="py-12 px-6 md:px-12 border-b border-white/10 bg-zinc-950/30">
+        <div class="max-w-5xl mx-auto">
+          <div class="text-[11px] text-zinc-500 uppercase tracking-widest mb-4 font-bold">// What it deliberately doesn't do</div>
+          <p class="text-sm md:text-base text-zinc-400 leading-relaxed max-w-2xl mb-7">
+            Read this part properly. For the right trader it's the reason to buy it, and if it isn't,
+            you want to know now rather than after.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="flex items-start gap-2.5 border border-white/10 bg-black/40 rounded-xl px-4 py-3.5 text-[13px] text-zinc-400"><span class="text-zinc-600 shrink-0 mt-0.5 font-black">&times;</span><div>It does not grade, score or rank setups</div></div>
+            <div class="flex items-start gap-2.5 border border-white/10 bg-black/40 rounded-xl px-4 py-3.5 text-[13px] text-zinc-400"><span class="text-zinc-600 shrink-0 mt-0.5 font-black">&times;</span><div>It does not filter &mdash; there is no "don't take this one"</div></div>
+            <div class="flex items-start gap-2.5 border border-white/10 bg-black/40 rounded-xl px-4 py-3.5 text-[13px] text-zinc-400"><span class="text-zinc-600 shrink-0 mt-0.5 font-black">&times;</span><div>It does not tell you whether a breakout is worth taking</div></div>
+            <div class="flex items-start gap-2.5 border border-white/10 bg-black/40 rounded-xl px-4 py-3.5 text-[13px] text-zinc-400"><span class="text-zinc-600 shrink-0 mt-0.5 font-black">&times;</span><div>It does not know whether a level was hit</div></div>
+            <div class="flex items-start gap-2.5 border border-white/10 bg-black/40 rounded-xl px-4 py-3.5 text-[13px] text-zinc-400"><span class="text-zinc-600 shrink-0 mt-0.5 font-black">&times;</span><div>It does not track trades, calculate a win rate, or report performance of any kind</div></div>
+            <div class="flex items-start gap-2.5 border border-white/10 bg-black/40 rounded-xl px-4 py-3.5 text-[13px] text-zinc-400"><span class="text-zinc-600 shrink-0 mt-0.5 font-black">&times;</span><div>It is an indicator, not a strategy &mdash; no backtest tab, no equity curve, no automated execution</div></div>
+            <div class="flex items-start gap-2.5 border border-white/10 bg-black/40 rounded-xl px-4 py-3.5 text-[13px] text-zinc-400 sm:col-span-2"><span class="text-zinc-600 shrink-0 mt-0.5 font-black">&times;</span><div>It does not connect to a broker and does not place orders</div></div>
+          </div>
+        </div>
+      </section>
+      <section class="py-12 px-6 md:px-12 border-b border-white/10">
+        <div class="max-w-5xl mx-auto">
+          <div class="text-[11px] text-zinc-500 uppercase tracking-widest mb-6 font-bold">// Questions people ask</div>
+          <div class="space-y-3">
+            <div class="border border-white/10 bg-zinc-950/40 rounded-xl px-5 py-4">
+              <div class="text-white font-bold text-sm mb-1.5">Is Raven on NinjaTrader 8?</div>
+              <p class="text-[13px] text-zinc-400 leading-relaxed">Yes. Both versions are v1.1.1 and draw the same levels from the same engine. Each platform is its own product: Raven &mdash; TradingView or Raven &mdash; NinjaTrader 8. The only differences are display options: NinjaTrader has toggles for the ORB lines, setup lines and font size, and TradingView has colour pickers. Breakout alerts are off by default on both.</p>
+            </div>
+            <div class="border border-white/10 bg-zinc-950/40 rounded-xl px-5 py-4">
+              <div class="text-white font-bold text-sm mb-1.5">Why doesn't it show a win rate?</div>
+              <p class="text-[13px] text-zinc-400 leading-relaxed">It doesn't track outcomes. Raven marks the breakout and draws the levels and stops there &mdash; it never finds out what happened next. Knightfall is the product with a tracked strategy behind it.</p>
+            </div>
+            <div class="border border-white/10 bg-zinc-950/40 rounded-xl px-5 py-4">
+              <div class="text-white font-bold text-sm mb-1.5">Why is it showing a breakout that looks bad?</div>
+              <p class="text-[13px] text-zinc-400 leading-relaxed">Because it shows every breakout. There's no filter. Deciding which ones to take is your job in this product &mdash; that's the whole design.</p>
+            </div>
+            <div class="border border-white/10 bg-zinc-950/40 rounded-xl px-5 py-4">
+              <div class="text-white font-bold text-sm mb-1.5">The stop or target price isn't a valid tick.</div>
+              <p class="text-[13px] text-zinc-400 leading-relaxed">Levels are calculated values and aren't rounded to the instrument's tick size. Round to the nearest valid tick when you place the order.</p>
+            </div>
+            <div class="border border-white/10 bg-zinc-950/40 rounded-xl px-5 py-4">
+              <div class="text-white font-bold text-sm mb-1.5">The R:R reads slightly below my minimum setting.</div>
+              <p class="text-[13px] text-zinc-400 leading-relaxed">The displayed figure accounts for a small buffer applied to target detection, so it's the realistic number rather than the raw one. Working as designed.</p>
+            </div>
+            <div class="border border-white/10 bg-zinc-950/40 rounded-xl px-5 py-4">
+              <div class="text-white font-bold text-sm mb-1.5">A target says one thing but the price doesn't look like that kind of level.</div>
+              <p class="text-[13px] text-zinc-400 leading-relaxed">Targets can shift slightly after the level is chosen, from the offset setting and the minimum R:R threshold. The tag names the reference it started from.</p>
+            </div>
+            <div class="border border-white/10 bg-zinc-950/40 rounded-xl px-5 py-4">
+              <div class="text-white font-bold text-sm mb-1.5">My levels disappeared.</div>
+              <p class="text-[13px] text-zinc-400 leading-relaxed">Ghost lines clear when price breaks the opposite side of the range. Live lines clear at the session reset.</p>
+            </div>
+            <div class="border border-white/10 bg-zinc-950/40 rounded-xl px-5 py-4">
+              <div class="text-white font-bold text-sm mb-1.5">Can I upgrade to the full membership later?</div>
+              <p class="text-[13px] text-zinc-400 leading-relaxed">Any time, through Whop. Your journal entries, tracked accounts and backtest history stay attached to your site account, so nothing is lost when you move up.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="fx-sec fx-final">
+        <div class="fx-wrap fx-final-in">
+          <div>
+            <div class="fx-k">TradingView</div>
+            <h2 class="fx-h2" style="margin-bottom:6px">Your read. Levels drawn properly.</h2>
+            <p class="fx-sub" style="margin:0">Raven on TradingView. Monthly with a 7-day trial, or a longer term.</p>
+          </div>
+          <div class="fx-final-buy">
+            <div class="fx-price"><span class="fx-tagprice">$29.99</span><span class="fx-per">/ month</span></div>
+            <a href="https://whop.com/checkout/plan_LOR4wWpK85QKz" data-gate="raven" target="_blank" rel="noopener noreferrer" class="fx-btn solid">Start 7-day free trial</a>
+            <a href="index.html" class="fx-link">&larr; All products</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="bg-zinc-950 border-t border-white/10 px-6 md:px-12 py-12 w-full mt-auto">
+      <div class="max-w-7xl mx-auto space-y-6">
+<div><span class="text-[10px] bg-zinc-900 border border-white/10 text-zinc-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">Futures &amp; Forex Risk Disclosure</span><p class="text-xs text-zinc-400 leading-relaxed mt-2">Futures and forex trading contains substantial risk and is not for every investor. An investor could potentially lose all or more than the initial investment. Risk capital is money that can be lost without jeopardizing ones' financial security or life style. Only risk capital should be used for trading and only those with sufficient risk capital should consider trading. Past performance is not necessarily indicative of future results.</p></div>
+<div><span class="text-[10px] bg-zinc-900 border border-white/10 text-zinc-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">Vendor Verification Disclosure</span><p class="text-xs text-zinc-400 leading-relaxed mt-2">FSD-X is an independent software provider. Our tools generate algorithmic chart signals for educational and analytical purposes, and the optional Auto Trade feature routes those signals to your own broker through a connection you configure and control. FSD-X is not a broker, futures commission merchant, commodity trading advisor, or investment adviser. We do not manage accounts, place trades on your behalf, hold customer funds, or provide personalized investment or financial advice. Performance metrics, system evaluations, and user results posted within community channels are illustrative and educational only. You are solely responsible for every order placed in your account.</p></div>
+<div><span class="text-[10px] bg-zinc-900 border border-white/10 text-zinc-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">Trademark Notice</span><p class="text-xs text-zinc-400 leading-relaxed mt-2">TradingView is a trademark of TradingView, Inc. FSD-X is not affiliated with, endorsed by or sponsored by TradingView.</p></div>
+        <nav class="mt-8 pt-6 border-t border-white/5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-zinc-400"><a href="index.html" class="hover:text-green-400 transition">All products</a><a href="knightfall-nt8.html" class="hover:text-green-400 transition">Knightfall Pro · NT8</a><a href="knightfall-tradingview.html" class="hover:text-green-400 transition">Knightfall Pro · TradingView</a><a href="raven-nt8.html" class="hover:text-green-400 transition">Raven · NT8</a><a href="raven-tradingview.html" class="hover:text-green-400 transition">Raven · TradingView</a><a href="copier.html" class="hover:text-green-400 transition">Copy Trader</a><a href="nightwing.html" class="hover:text-green-400 transition">Nightwing</a><a href="free-indicators.html" class="hover:text-green-400 transition">Free Indicators</a><a href="results.html" class="hover:text-green-400 transition">Backtest Data</a><a href="track-record.html" class="hover:text-green-400 transition">Live Track Record</a><a href="start-here.html" class="hover:text-green-400 transition">Start Here</a><a href="schedule.html" class="hover:text-green-400 transition">Live Sessions</a><a href="knowledge.html" class="hover:text-green-400 transition">Knowledge Base</a><a href="affiliates.html" class="hover:text-green-400 transition">Prop Firm Discounts</a><a href="releases.html" class="hover:text-green-400 transition">Releases</a><a href="faq.html" class="hover:text-green-400 transition">FAQ</a><a href="contact.html" class="hover:text-green-400 transition">Contact</a><a href="disclosures.html" class="hover:text-green-400 transition">Disclosures &amp; Terms</a></nav>
+        <div class="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-500 gap-4 text-center sm:text-left">
+          <div>FSD-X · Systematic Futures Trading • NinjaTrader® Ecosystem Vendor</div>
+          <div>&copy; 2026 FSD-X Trading by DJ Trades. All rights reserved.</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="checkout-gate.js?v=20261210a"></script>
+  <script src="nav-loader.js?v=20261210a"></script>
+</body>
+</html>

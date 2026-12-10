@@ -1,19 +1,37 @@
-# Knightfall v1.4.17 site update (Dec 6 2026)
+# Store layout + new nav + roll-up ticker (Dec 10 2026)
 
-Upload all files in this folder to the site root.
+Upload these files to the site root. Nothing else changed.
 
-- results.html: backtest swapped to v1.4.17 (Steady $250 / DLL $500 and Standard $400 / DLL $700, through Dec 2 2026).
-  Month-by-month, year-by-year, curve, meta and JSON-LD all rebuilt by build_results_page.py. New line under the
-  headline: "Now running Knightfall MK2 v1.4.17 · backtest updated Dec 6, 2026".
-- knightfall-steady.csv / knightfall-standard.csv: the page's downloads, now the v1.4.17 exports.
-- v2-250-flagson-dll500-v1417.csv / v2-400-flagson-dll700-v1417.csv: archived exports (same as the two above).
-- knightfall-nt-v2-base.csv, results-config.json, results-data.js: Playbook eval simulator rebuilt from the v1.4.17
-  $400 export (end 2026-12-02).
-- track-record-variants.js: V2 and V1 get a v1.4.17 version line (live trades from Dec 7). Banner reads
-  "Now running ... MK2 v1.4.17". V2 description and Trailed-stop exit text mention the 97% trigger.
-- track-record.html: banner shows "Build updated" (Dec 6, 2026) next to "Tracking since".
-- variant-settings.html: header v1.4.17, V2 Trail Trigger 97 (all three tables), exit strip "Stop: trail 97%/60",
-  rebuild notes say earlier V2s used Trail Trigger 100.
-- releases.json: NT8 and TradingView v1.4.17 entries.
-- ninjatrader-members.html, course.html, auto-trader-guide.html: version numbers and "trail starts at 97% of TP1".
-- index.html, suite.html, ninjatrader.html: version number removed from screenshot alt text (images still show v1.4.16).
+New pages
+- knightfall-nt8.html — Knightfall Pro for NinjaTrader 8: demo, buy box ($499.99 one-time / $129.99 monthly trial),
+  What's included, the 5-step walkthrough, KF Panel, "Everything in one place", the method, receipts, reviews, FAQ.
+- knightfall-tradingview.html — Knightfall Pro for TradingView: one-time, monthly, quarterly, annual.
+- raven-nt8.html / raven-tradingview.html — Raven per platform.
+- store.css — shared styles for the store and product pages.
+
+Rebuilt
+- index.html — now the store: filter pills (All / NinjaTrader 8 / TradingView / Tools), one card per product with its
+  own What's included list (✓ / –), price and link. SALE tag shows on a card when admin has a live sale for it.
+- copier.html, nightwing.html — same product-page layout; their tour, features, FAQ sections kept.
+
+Shared
+- nav-loader.js — top bar is now Start Here · Products · Results · Learn · Deals, plus Member Login and Join Discord.
+  "See Pricing" is gone. Products lists every product by platform with prices. Ticker on desktop is now roll-up lanes
+  (one lane per type: Sale, Update, Partner, Giveaway, Announcement); phones keep the one-line rotator.
+  Sale tags and the visitor-traffic allowlist point at the new pages.
+- fsdx-search.js — search entries point at the new pages. fsdx-account.js — "upgrade" links go to the store.
+- _redirects — suite, memberships, compare → / ; ninjatrader → knightfall-nt8 ; raven → raven-nt8 ; autotrader → knightfall-nt8#modes.
+- sitemap.xml — retired pages out, new product pages in.
+
+Not changed: results, track record, member pages, admin. Old suite.html / memberships.html / compare.html /
+ninjatrader.html / raven.html can stay on the server; the redirects win.
+
+Admin (added after the worker files came in)
+- admin-traffic.js + admin.html (version bump only): the Traffic tab's "Memberships" step is now "Product pages" —
+  a visit counts when it reaches any product page (Knightfall NT8/TV, Raven NT8/TV, Copy Trader, Nightwing).
+  Old /memberships visits still count for earlier days.
+
+Worker (fsdx-nexus-cloudflare) — separate zip, deploy the worker first
+- auth.js + index.js: ticker sale links go to each product's buy box (knightfall-nt8.html#buy etc.) instead of the
+  retired memberships / ninjatrader / raven pages.
+- nexus-traffic.js + index.js: the "reached pricing" count (m) is recorded for every product page, not just /memberships.

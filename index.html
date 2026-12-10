@@ -4,354 +4,30 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="logo.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>FSD-X | Systematic Futures Trading — Knightfall ORB for NQ/MNQ</title>
-  <meta name="description" content="A systematic futures trading method built on the NQ/MNQ opening range breakout: identify, evaluate, grade, size, execute and measure, the same way every session. Trade it yourself or automate it on TradingView and NinjaTrader 8. 30-day free trial." />
+  <title>FSD-X Trading — Systematic futures trading tools for NQ / MNQ</title>
+  <meta name="description" content="Graded strategies, trade management and copy tools for NQ/MNQ futures traders on NinjaTrader 8 and TradingView. Knightfall Pro, Raven, the NT8 Copy Trader and Nightwing, each with its price and what is included." />
   <meta name="author" content="DJ Trades" />
-  <meta name="keywords" content="FSD-X Trading, FSDX Trading, DJ Trades, ORB PRO, NQ futures, MNQ futures, opening range breakout, futures trading" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="FSD-X | Systematic Futures Trading — Knightfall ORB for NQ/MNQ" />
-  <meta property="og:description" content="A systematic futures trading method built on the NQ/MNQ opening range breakout: identify, evaluate, grade, size, execute and measure, the same way every session. Trade it yourself or automate it on TradingView and NinjaTrader 8. 30-day free trial." />
+  <meta property="og:title" content="FSD-X Trading — Systematic futures trading tools for NQ / MNQ" />
+  <meta property="og:description" content="Graded strategies, trade management and copy tools for NQ/MNQ futures traders on NinjaTrader 8 and TradingView. Knightfall Pro, Raven, the NT8 Copy Trader and Nightwing, each with its price and what is included." />
   <meta property="og:image" content="https://www.fsdxtrading.com/og-image-v3.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="FSD-X | Systematic Futures Trading — Knightfall ORB for NQ/MNQ" />
-  <meta name="twitter:description" content="A systematic futures trading method built on the NQ/MNQ opening range breakout: identify, evaluate, grade, size, execute and measure, the same way every session. Trade it yourself or automate it on TradingView and NinjaTrader 8. 30-day free trial." />
-  <link rel="stylesheet" href="tailwind.css">
-  <link rel="stylesheet" href="lifetime.css?v=20261003b">
-  <script src="lifetime.js?v=20261003" defer></script>
-  <script src="fsdx-theme.js?v=20260830"></script>
-  <style>
-    body { background-color: #000; }
-  
-    /* ── Homepage value stack (#what-you-get) — scoped; tailwind.css is a compiled build ── */
-    .vs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:20px; }
-    .vs-card { border:1px solid rgba(255,255,255,.1); background:rgba(0,0,0,.4); border-radius:18px; padding:22px; display:flex; flex-direction:column; }
-    .vs-card.hl { border-color:rgba(255,107,31,.35); background:rgba(255,107,31,.05); }
-    @media (min-width:1024px) { .vs-grid { grid-template-columns:repeat(6,1fr); } .vs-card { grid-column:span 2; } .vs-card:nth-child(n+4) { grid-column:span 3; } }
-    .vs-k { font-size:10.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#71717a; margin-bottom:6px; }
-    .vs-card h3 { font-size:18px; font-weight:900; color:#fff; margin:0 0 12px; }
-    .vs-li { display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-top:1px solid rgba(255,255,255,.06); }
-    .vs-li:first-of-type { border-top:0; padding-top:0; }
-    .vs-li .ck { flex:none; width:18px; height:18px; border-radius:50%; background:rgba(74,222,128,.12); color:#4ade80; font-size:11px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; margin-top:1px; }
-    .vs-li b { display:block; color:#f4f4f5; font-size:14px; font-weight:700; }
-    .vs-li span.d { display:block; color:#a1a1aa; font-size:12.5px; line-height:1.5; margin-top:2px; }
-    .vs-soon { display:inline-block; font-size:9.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#fbbf24; border:1px solid rgba(251,191,36,.4); background:rgba(251,191,36,.08); border-radius:5px; padding:2px 6px; margin-left:6px; vertical-align:2px; }
-    .vs-live { display:inline-block; font-size:9.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#4ade80; border:1px solid rgba(74,222,128,.4); background:rgba(74,222,128,.08); border-radius:5px; padding:2px 6px; margin-left:6px; vertical-align:2px; }
-    .vs-foot { margin-top:auto; padding-top:12px; font-size:12px; }
-    .vs-foot a { color:#4ade80; font-weight:700; text-decoration:none; }
-    .vs-foot a:hover { text-decoration:underline; }
-    .vs-note { color:#71717a; font-size:11.5px; line-height:1.5; margin-top:10px; }
-    .vs-note a { color:#fbbf24; }
-    .vs-soonband { margin-top:20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:16px; }
-    .vs-soonc { border:1px solid rgba(251,191,36,.35); background:linear-gradient(180deg,rgba(251,191,36,.07),rgba(251,191,36,.02)); border-radius:18px; padding:22px; }
-    .vs-soonc .vs-k { color:#fbbf24; }
-    .vs-soonc h3 { font-size:19px; font-weight:900; color:#fff; margin:0 0 8px; }
-    .vs-soonc p { color:#a1a1aa; font-size:13.5px; line-height:1.6; }
-    .vs-soonc .inc { margin-top:12px; font-size:12px; font-weight:700; color:#fde68a; }
-    .vs-soonc a { color:#fbbf24; font-weight:700; font-size:12.5px; text-decoration:none; }
-    .vs-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; max-width:36rem; }
-    .vs-chip { font-size:11.5px; font-weight:600; color:#d4d4d8; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.03); border-radius:999px; padding:5px 10px; white-space:nowrap; }
-    .vs-chip.s { color:#fde68a; border-color:rgba(251,191,36,.35); }
-  
-    a.vs-a { text-decoration:none; color:inherit; transition:border-color .15s, background .15s; }
-    a.vs-a:hover { border-color:rgba(74,222,128,.35); }
-    .vs-p { color:#a1a1aa; font-size:13.5px; line-height:1.55; margin:-4px 0 12px; }
-    .vs-tags { display:flex; flex-wrap:wrap; gap:6px; }
-    .vs-tag { font-size:11.5px; font-weight:600; color:#d4d4d8; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.03); border-radius:999px; padding:4px 9px; white-space:nowrap; }
-    .vs-tag.s { color:#fde68a; border-color:rgba(251,191,36,.35); }
-    .vs-foot span { color:#4ade80; font-weight:700; }
-  </style>
-  <link rel="canonical" href="https://www.fsdxtrading.com/" />
   <meta property="og:url" content="https://www.fsdxtrading.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FSD-X Trading — Systematic futures trading tools for NQ / MNQ" />
+  <meta name="twitter:description" content="Graded strategies, trade management and copy tools for NQ/MNQ futures traders on NinjaTrader 8 and TradingView. Knightfall Pro, Raven, the NT8 Copy Trader and Nightwing, each with its price and what is included." />
   <meta name="twitter:image" content="https://www.fsdxtrading.com/og-image-v3.png" />
+  <link rel="canonical" href="https://www.fsdxtrading.com/" />
+  <link rel="stylesheet" href="tailwind.css">
+  <script src="fsdx-theme.js?v=20260830"></script>
+  <link rel="stylesheet" href="store.css?v=20261210a">
   <script src="analytics.js"></script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://www.fsdxtrading.com/#organization",
-  "name": "FSD-X Trading",
-  "alternateName": [
-    "FSDX Trading",
-    "FSD-X"
-  ],
-  "url": "https://www.fsdxtrading.com/",
-  "logo": "https://www.fsdxtrading.com/logo.png",
-  "image": "https://www.fsdxtrading.com/og-image-v3.png",
-  "description": "Independent trading software provider. Rules-based opening range breakout (ORB) tools for NQ and MNQ futures traders.",
-  "founder": {
-    "@type": "Person",
-    "name": "DJ Trades"
-  },
-  "email": "fsdxteam@gmail.com",
-  "sameAs": [
-    "https://www.youtube.com/@FSD-XTrading",
-    "https://www.instagram.com/fsdx_trading/"
-  ]
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": "https://www.fsdxtrading.com/#website",
-  "url": "https://www.fsdxtrading.com/",
-  "name": "FSD-X Trading",
-  "publisher": {
-    "@id": "https://www.fsdxtrading.com/#organization"
-  }
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "@id": "https://www.fsdxtrading.com/#membership",
-  "name": "FSD-X Trading Membership",
-  "alternateName": [
-    "FSD-X Full Membership",
-    "FSD-X Membership: Systematic Futures Trading"
-  ],
-  "description": "One membership that covers the entire FSD-X system at a single price. It is not a single indicator. Included: the ORB PRO (Knightfall MK2) signal engine, Auto Trade built into Knightfall for hands-off execution, the Stack V1 multi-timeframe trend filter, the ORB Volume engine, the Nexus Chrome side-panel journal and TradingView strategy optimizer, the FSD-X member web platform (dashboard, trade journal, broker CSV importer, backtest workspace, prop-account tracker, written playbook), the daily live trade room at 8:30 AM CT with a weekly Monday gameplan session, a monthly 30-minute one-on-one call, the full setup and training video library, and the VIP Discord channels. There are no tiers and no upsells inside the membership — every component below is included in every plan.",
-  "brand": {
-    "@id": "https://www.fsdxtrading.com/#organization"
-  },
-  "image": "https://www.fsdxtrading.com/og-image-v3.png",
-  "category": "Trading software and education",
-  "url": "https://www.fsdxtrading.com/memberships.html",
-  "isAccessibleForFree": false,
-  "additionalProperty": [
-    {
-      "@type": "PropertyValue",
-      "name": "What the price covers",
-      "value": "The subscription price covers the complete membership — all five TradingView indicators with automation built into Knightfall, the member web platform, the live trade room, the monthly one-on-one call, the training library and the VIP Discord. No component listed is sold or priced separately, and none is an add-on."
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "Included components",
-      "value": "12"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "Primary market",
-      "value": "Nasdaq futures — NQ and MNQ — on the 8:30 AM CT opening range breakout"
-    }
-  ],
-  "hasPart": [
-    {
-      "@type": "SoftwareApplication",
-      "name": "FSD-X ORB PRO (Knightfall MK2)",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web (TradingView)",
-      "description": "The flagship signal engine and the core of the system. Grades every opening range breakout A+ through F as it forms, takes only A+ through C, and publishes the entry, stop and target for each graded setup. Live signals and the full backtester ship in one invite-only script. Included with the membership; not sold separately.",
-      "isPartOf": {
-        "@id": "https://www.fsdxtrading.com/#membership"
-      },
-      "url": "https://www.fsdxtrading.com/suite.html"
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Knightfall Auto Trade",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web (TradingView), NinjaTrader 8", "description": "Hands-off execution built into Knightfall MK2: one switch, same signals and trades as the chart. On TradingView it routes each trade to the member's own broker through a third-party automation bridge the member configures and controls. On NinjaTrader 8 the strategy places the orders itself.",
-      "isPartOf": {
-        "@id": "https://www.fsdxtrading.com/#membership"
-      },
-      "url": "https://www.fsdxtrading.com/suite.html#tool-autotrader"
-    },
-    {
-      "@type": "WebApplication",
-      "name": "FSD-X Member Platform",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web browser",
-      "browserRequirements": "Requires JavaScript",
-      "description": "A full trader workspace hosted on fsdxtrading.com and included with the membership. Dashboard with live P&L, win rate, equity curve, market-session clocks and an economic calendar; a trade journal with a calendar view and grade breakdowns; a broker trade importer that ingests Tradovate order exports and TradingView strategy exports, deduplicates across overlapping files and computes commissions; a backtest workspace that turns an imported CSV into stats, an equity curve and a calendar; a multi-account prop-firm tracker with trailing and end-of-day drawdown rules; and the written playbook. Included with the membership at no extra cost; also sold on its own as part of Nightwing ($9.99/month) for people who are not members.",
-      "isPartOf": {
-        "@id": "https://www.fsdxtrading.com/#membership"
-      },
-      "url": "https://www.fsdxtrading.com/platform.html",
-      "featureList": [
-        "Member dashboard — P&L, win rate, equity curve, economic calendar, market session clocks",
-        "Trade journal with calendar view, grade breakdowns and per-trade detail",
-        "Broker CSV importer — Tradovate order exports and TradingView strategy exports",
-        "Cross-file duplicate detection and commission-accurate P&L on import",
-        "Backtest workspace — logged backtest sessions with stats, equity curve and calendar",
-        "Multi-account prop-firm tracker with trailing and EOD drawdown rules",
-        "Written playbook — entries, stops, targets and grading rules"
-      ]
-    },
-    {
-      "@type": "Service",
-      "name": "FSD-X Live Trade Room",
-      "serviceType": "Live trading session",
-      "description": "A live session every weekday at 8:30 AM CT (schedule can vary) for the Nasdaq opening range breakout, plus a weekly Monday gameplan session. Members watch the setups grade in real time and trade the open alongside the community. Educational only — trades shown are hypothetical and should not be expected to be replicated in a live account. Included with the membership; not sold separately.",
-      "provider": {
-        "@id": "https://www.fsdxtrading.com/#organization"
-      },
-      "isRelatedTo": {
-        "@id": "https://www.fsdxtrading.com/#membership"
-      },
-      "url": "https://www.fsdxtrading.com/schedule.html",
-      "hoursAvailable": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "https://schema.org/Monday",
-          "https://schema.org/Tuesday",
-          "https://schema.org/Wednesday",
-          "https://schema.org/Thursday",
-          "https://schema.org/Friday"
-        ],
-        "opens": "08:30",
-        "closes": "10:00"
-      }
-    },
-    {
-      "@type": "Service",
-      "name": "FSD-X Monthly 1-on-1 Call",
-      "serviceType": "One-to-one coaching session",
-      "description": "A 30-minute one-on-one session each month covering the member's own journal, their grading and execution, and the mornings costing them money. Educational only — FSD-X is not a broker, commodity trading advisor or investment adviser and does not give personalised investment advice. Included with the membership; not sold separately.",
-      "provider": {
-        "@id": "https://www.fsdxtrading.com/#organization"
-      },
-      "isRelatedTo": {
-        "@id": "https://www.fsdxtrading.com/#membership"
-      }
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "FSD-X Nexus",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Chrome extension",
-      "description": "A Chrome side panel that sits next to the TradingView chart — trade journal, TradingView strategy optimizer and analyzer in one place, with no tab switching. Included with the membership at no extra cost; also sold on its own as part of Nightwing ($9.99/month) for people who are not members.",
-      "isPartOf": {
-        "@id": "https://www.fsdxtrading.com/#membership"
-      },
-      "url": "https://www.fsdxtrading.com/suite.html"
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "FSD-X Stack V1",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web (TradingView)",
-      "description": "Multi-timeframe trend confirmation. Checks whether the lower and higher timeframes agree on direction before a breakout is taken, filtering out low-quality mornings. Included with the membership; not sold separately.",
-      "isPartOf": {
-        "@id": "https://www.fsdxtrading.com/#membership"
-      },
-      "url": "https://www.fsdxtrading.com/suite.html"
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "FSD-X ORB Volume",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web (TradingView)",
-      "description": "Breakout volume companion — session volume clusters and expansion confirmation on the candles that decide whether a breakout has participation behind it. Included with the membership; not sold separately.",
-      "isPartOf": {
-        "@id": "https://www.fsdxtrading.com/#membership"
-      },
-      "url": "https://www.fsdxtrading.com/suite.html"
-    },
-    {
-      "@type": "CreativeWorkSeries",
-      "name": "FSD-X Setup & Training Library",
-      "description": "Video walkthroughs covering installation, calibration and live usage of the FSD-X suite, the automation setup guide, the default settings reference table, and the ORB playbook cheat sheet. Educational content only. Included with the membership.",
-      "isPartOf": {
-        "@id": "https://www.fsdxtrading.com/#membership"
-      },
-      "url": "https://www.fsdxtrading.com/knowledge.html"
-    },
-    {
-      "@type": "Service",
-      "name": "FSD-X VIP Discord Channels",
-      "serviceType": "Trading community",
-      "description": "Member-only Discord channels — the ORB PRO room, daily graded signals, setup walkthroughs, automation support and funded-trader channels. Included with the membership; not sold separately.",
-      "provider": {
-        "@id": "https://www.fsdxtrading.com/#organization"
-      },
-      "isRelatedTo": {
-        "@id": "https://www.fsdxtrading.com/#membership"
-      }
-    },
-    {
-      "@type": "Service",
-      "name": "FSD-X Published Performance Research",
-      "serviceType": "Strategy performance documentation",
-      "description": "Two separately published, never-blended records available to members and the public: a seven-year simulated backtest of the strategy on MNQ (2019–2026), and a live signal record published after each session close with wins and losses included. Both are documented on fsdxtrading.com rather than only summarised.",
-      "provider": {
-        "@id": "https://www.fsdxtrading.com/#organization"
-      },
-      "isRelatedTo": {
-        "@id": "https://www.fsdxtrading.com/#membership"
-      },
-      "url": "https://www.fsdxtrading.com/results.html"
-    }
-  ],
-  "offers": {
-    "@type": "AggregateOffer",
-    "priceCurrency": "USD",
-    "lowPrice": "108.33",
-    "highPrice": "129.99",
-    "offerCount": "3",
-    "url": "https://www.fsdxtrading.com/memberships.html",
-    "description": "Every plan below unlocks the complete membership — all twelve components listed in hasPart. The plans differ only in billing period, not in what is included.",
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "Monthly — full membership",
-        "price": "129.99",
-        "priceCurrency": "USD",
-        "url": "https://www.fsdxtrading.com/memberships.html",
-        "availability": "https://schema.org/InStock",
-        "itemOffered": {
-          "@id": "https://www.fsdxtrading.com/#membership"
-        },
-        "description": "$129 per month for the complete membership — every indicator with automation built in, the member platform, the live trade room, the monthly one-on-one call, the training library and the VIP Discord. It is not the price of a single indicator."
-      },
-      {
-        "@type": "Offer",
-        "name": "Quarterly — full membership",
-        "price": "349.99",
-        "priceCurrency": "USD",
-        "url": "https://www.fsdxtrading.com/memberships.html",
-        "availability": "https://schema.org/InStock",
-        "itemOffered": {
-          "@id": "https://www.fsdxtrading.com/#membership"
-        },
-        "description": "$349.99 per quarter for the complete membership — identical contents to the monthly plan."
-      },
-      {
-        "@type": "Offer",
-        "name": "Annual — full membership",
-        "price": "1299.99",
-        "priceCurrency": "USD",
-        "url": "https://www.fsdxtrading.com/memberships.html",
-        "availability": "https://schema.org/InStock",
-        "itemOffered": {
-          "@id": "https://www.fsdxtrading.com/#membership"
-        },
-        "description": "$1,299 per year for the complete membership — identical contents to the monthly plan, at the lowest recurring rate."
-      }
-    ]
-  }
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "name": "Knightfall on NinjaTrader 8: Demo",
-  "description": "Knightfall MK2 on NinjaTrader 8, recorded in Playback: the opening range, the breakout grade, and the entry, stop and targets placed and managed as working orders.",
-  "thumbnailUrl": "https://img.youtube.com/vi/dHx9CBl_EjE/hqdefault.jpg",
-  "embedUrl": "https://www.youtube.com/embed/dHx9CBl_EjE",
-  "publisher": {
-    "@id": "https://www.fsdxtrading.com/#organization"
-  }
-}
-  </script>
 </head>
+
 <body class="text-white bg-black min-h-screen flex flex-col md:flex-row overflow-x-hidden antialiased">
 
   <header class="md:hidden w-full bg-zinc-950 border-b border-white/10 p-4 sticky top-0 z-50 flex items-center justify-between">
-    <div class="text-2xl font-black tracking-wider text-green-400">FSD-X</div>
-    <button onclick="toggleMobileMenu()" class="border border-white/10 bg-zinc-900 px-3 py-1.5 rounded text-xs tracking-wider hover:bg-zinc-800 transition">// MENU</button>
+    <a href="index.html" class="text-2xl font-black tracking-wider text-green-400">FSD-X</a>
+    <button onclick="toggleMobileMenu()" class="border border-white/10 bg-zinc-900 px-3 py-1.5 rounded text-xs tracking-wider hover:bg-zinc-800 transition">MENU</button>
   </header>
 
   <aside id="sidebar-panel" class="w-64 fixed inset-y-0 left-0 bg-zinc-950 border-r border-white/10 flex flex-col justify-between p-6 z-50 overflow-y-auto transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
@@ -359,549 +35,118 @@
   </aside>
 
   <main class="flex-1 md:pl-64 w-full flex flex-col justify-between min-h-screen h-auto">
-
     <div class="w-full flex-1">
 
-      
-
-            <!-- ═══ SEE IT ON THE CHART — tabbed, annotated screenshots ═══
-           MK2 captures (mk2-*.png).
-           if the new shots frame differently, nudge each .oc-pin's left/top %. -->
-      <style>
-        .oc-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:36px}
-        .oc-tab{padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.02);color:#a1a1aa;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s}
-        .oc-tab:hover{color:#fff;border-color:rgba(255,255,255,.25)}
-        .oc-tab[aria-selected="true"]{color:#4ade80;border-color:rgba(74,222,128,.55);background:rgba(74,222,128,.08)}
-        .oc-tab .n{font-family:ui-monospace,monospace;opacity:.6;margin-right:6px}
-        .oc-panel{display:none;margin-top:32px;grid-template-columns:1fr;gap:32px;align-items:center}
-        .oc-panel.on{display:grid}
-        @media(min-width:1024px){.oc-panel{grid-template-columns:5fr 7fr;gap:48px}}
-        .oc-k{color:#4ade80;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.2em;margin-bottom:10px}
-        .oc-h{font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.15;color:#fff}
-        .oc-p{margin-top:14px;color:#a1a1aa;font-size:15px;line-height:1.7}
-        .oc-list{margin-top:18px;display:grid;gap:10px}
-        .oc-list li{display:flex;gap:10px;font-size:14px;color:#d4d4d8;line-height:1.5}
-        .oc-list .d{flex:none;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.5);color:#4ade80;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace}
-        .oc-frame{border-radius:20px;border:1px solid rgba(74,222,128,.18);background:linear-gradient(160deg,rgba(74,222,128,.07),rgba(0,0,0,0) 45%),#050505;padding:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
-        .oc-bar{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:#71717a;padding:2px 4px 10px}
-        .oc-bar b{color:#4ade80;font-weight:800}
-        .oc-img{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#000}
-        .oc-img img{display:block;width:100%;height:auto}
-        .oc-img.narrow{max-width:300px;margin:0 auto}
-        .oc-pin{position:absolute;transform:translate(-11px,-50%);display:flex;align-items:center;gap:6px;pointer-events:none}
-        .oc-pin .d{width:22px;height:22px;border-radius:50%;background:#4ade80;color:#000;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;box-shadow:0 0 0 4px rgba(74,222,128,.22)}
-        .oc-pin .t{white-space:nowrap;background:rgba(5,5,5,.92);border:1px solid rgba(74,222,128,.6);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px}
-        .oc-pin.l{flex-direction:row-reverse;transform:translate(calc(-100% + 11px),-50%)}
-        @media(max-width:767px){.oc-pin .t{display:none}}
-        .oc-cap{margin-top:10px;font-size:11px;color:#52525b;line-height:1.5}
-      </style>
-      <!-- ═══ HERO — hook, CTAs, then the chart tabs (replaces the old phone-demo hero) ═══ -->
-      <section id="hero" class="pt-14 pb-24 md:pt-20 px-6 md:px-12 border-b border-white/10">
-        <div class="max-w-6xl mx-auto">
-          <div class="max-w-4xl mx-auto text-center">
-            <a href="#ninjatrader" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 hover:border-green-500/40 hover:bg-green-500/20 transition text-green-400 text-xs font-semibold tracking-wide mb-6">
-              <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
-              <span>New on NinjaTrader® 8: the KF Panel, trade management beside your chart &rarr;</span>
-            </a>
-            <div class="text-green-400 uppercase tracking-[0.3em] text-xs font-bold mb-4">FSD-X &middot; Systematic futures trading</div>
-            <h1 class="text-4xl md:text-5xl font-black leading-[1.1]">
-              <span class="block">You don't need another strategy.</span>
-              <span class="block">You need to know <span class="text-green-400" style="white-space:nowrap">which trade to take.</span></span>
-            </h1>
-            <p class="mt-6 text-zinc-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-              FSD-X grades every Nasdaq (<span class="text-white font-semibold">NQ / MNQ</span>) <span class="text-white font-semibold">opening range breakout</span> A+ to C before you enter, and gives you the exact stop and target. Built for the prop-firm trader. The point isn't more trades. It's knowing which mornings to skip.
-            </p>
-            </div>
-
-          <!-- ═══ DEMO (Dec 5 2026) — unlisted YouTube, autoplays muted and loops. Swap DEMO_ID to change it.
-               Sound: the button sends unMute to the player by postMessage (no YouTube script, so the CSP is unchanged). -->
-          <div id="demo" class="kf-demo" data-demo-id="dHx9CBl_EjE">
-            <div class="kf-demo-frame">
-              <iframe id="kf-demo-player"
-                src="https://www.youtube-nocookie.com/embed/dHx9CBl_EjE?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=dHx9CBl_EjE&amp;playsinline=1&amp;controls=1&amp;rel=0&amp;modestbranding=1&amp;enablejsapi=1"
-                title="Knightfall on NinjaTrader 8: demo"
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-              <button type="button" class="kf-demo-sound" id="kf-demo-sound" aria-label="Turn sound on">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
-                <span>Tap for sound</span>
-              </button>
-            </div>
-            <p class="kf-demo-cap">Knightfall running on NinjaTrader&nbsp;8. Recorded in NinjaTrader Playback &middot; for illustration, not a performance result. <a href="https://youtu.be/dHx9CBl_EjE" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></p>
-          </div>
-          <style>
-            .kf-demo{max-width:1040px;margin:44px auto 56px}
-            .kf-demo-frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#000;box-shadow:0 30px 80px -30px rgba(34,197,94,.35)}
-            .kf-demo-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-            .kf-demo-sound{position:absolute;right:14px;top:14px;display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.25);color:#fff;font:700 12.5px/1 Inter,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
-            .kf-demo-sound:hover{border-color:#22c55e;color:#4ade80}
-            .kf-demo-sound[hidden]{display:none}
-            .kf-demo-cap{margin:12px 0 0;text-align:center;font-size:12px;color:#71717a}
-            .kf-demo-cap a{color:#4ade80}
-          </style>
-          <script>
-            (function () {
-              var f = document.getElementById('kf-demo-player'), b = document.getElementById('kf-demo-sound');
-              if (!f || !b) return;
-              function cmd(fn, args) { try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: args || [] }), '*'); } catch (e) {} }
-              b.addEventListener('click', function () { cmd('unMute'); cmd('setVolume', [80]); cmd('playVideo'); b.hidden = true; });
-            })();
-          </script>
-
-          <div class="oc-tabs" role="tablist" aria-label="How Knightfall reads the open">
-            <button class="oc-tab" role="tab" aria-selected="true" data-oc="0"><span class="n">01</span>Which trade</button>
-            <button class="oc-tab" role="tab" aria-selected="false" data-oc="1"><span class="n">02</span>When to get in</button>
-            <button class="oc-tab" role="tab" aria-selected="false" data-oc="2"><span class="n">03</span>Stop &amp; target</button>
-            <button class="oc-tab" role="tab" aria-selected="false" data-oc="3"><span class="n">04</span>When to sit out</button>
-            <button class="oc-tab" role="tab" aria-selected="false" data-oc="4"><span class="n">05</span>Step in</button>
-          </div>
-
-          <!-- 01 WHICH TRADE -->
-          <div class="oc-panel on" role="tabpanel" data-ocp="0">
-            <div>
-              <div class="oc-k">01 · The grade</div>
-              <h3 class="oc-h">Every breakout gets a grade before you click.</h3>
-              <p class="oc-p">Setups are graded A+ down to C as they form. You take the strong ones and skip the rest, instead of taking every breakout and hoping.</p>
-              <ul class="oc-list">
-                <li><span class="d">1</span>The opening range, drawn for you</li>
-                <li><span class="d">2</span>Grade and score, live as the setup builds</li>
-                <li><span class="d">3</span>One verdict in plain words: take it or don't</li>
-              </ul>
-            </div>
-            <div class="oc-frame">
-              <div class="oc-bar"><span>Knightfall MK2 · MNQ · NinjaTrader 8</span><b>01 / 05</b></div>
-              <div class="oc-img">
-                <img src="oc-1-grade.webp" alt="Knightfall on NinjaTrader 8: the opening range drawn, a bear breakout graded B+ in the KF Panel, and the Take Trade verdict" width="770" height="863" loading="lazy" decoding="async">
-                <div class="oc-pin" style="left:28.6%;top:37.3%"><span class="d">1</span><span class="t">Opening range</span></div>
-                <div class="oc-pin l" style="left:62.9%;top:42.2%"><span class="d">2</span><span class="t">Grade, as it forms</span></div>
-                <div class="oc-pin l" style="left:62.9%;top:59.6%"><span class="d">3</span><span class="t">The verdict</span></div>
-              </div>
-              <p class="oc-cap">Illustrative screenshot from a playback account. Dollar figures show one open position&rsquo;s risk, reward and running P&amp;L, not a performance result.</p>
-            </div>
-          </div>
-
-          <!-- 02 WHEN TO GET IN -->
-          <div class="oc-panel" role="tabpanel" data-ocp="1">
-            <div>
-              <div class="oc-k">02 · The entry</div>
-              <h3 class="oc-h">No entry until the break confirms.</h3>
-              <p class="oc-p">Price near the range isn't a signal. Knightfall waits for a confirmed close outside it, so you're not jumping in early on a fake move or chasing one you missed.</p>
-              <ul class="oc-list">
-                <li><span class="d">1</span>Range high and low, locked after the open</li>
-                <li><span class="d">2</span>Market context: range size, volume, trend, and which side it&rsquo;s looking for</li>
-                <li><span class="d">3</span>&ldquo;No setup on deck&rdquo; until it's real</li>
-              </ul>
-            </div>
-            <div class="oc-frame">
-              <div class="oc-bar"><span>Knightfall MK2 · MNQ · NinjaTrader 8</span><b>02 / 05</b></div>
-              <div class="oc-img">
-                <img src="oc-2-wait.webp" alt="Knightfall on NinjaTrader 8 before the breakout: the opening range drawn, market context in the KF Panel, LOOKING FOR SHORTS and no setup on deck" width="784" height="846" loading="lazy" decoding="async">
-                <div class="oc-pin" style="left:25.1%;top:32.2%"><span class="d">1</span><span class="t">Range high</span></div>
-                <div class="oc-pin l" style="left:61.7%;top:31.9%"><span class="d">2</span><span class="t">Market context</span></div>
-                <div class="oc-pin l" style="left:61.7%;top:46.1%"><span class="d">3</span><span class="t">Not yet</span></div>
-              </div>
-              <p class="oc-cap">Illustrative screenshot from a playback account. Dollar figures show one open position&rsquo;s risk, reward and running P&amp;L, not a performance result.</p>
-            </div>
-          </div>
-
-          <!-- 03 STOP & TARGET -->
-          <div class="oc-panel" role="tabpanel" data-ocp="2">
-            <div>
-              <div class="oc-k">03 · The plan</div>
-              <h3 class="oc-h">Stop and targets are set before you're in.</h3>
-              <p class="oc-p">The setup decides the stop and both targets, then shows the risk and reward at your size before you enter. The plan is fixed by the rules, not by nerves once the trade is on.</p>
-              <ul class="oc-list">
-                <li><span class="d">1</span>Two targets, built from the range</li>
-                <li><span class="d">2</span>Entry marked where the break confirms</li>
-                <li><span class="d">3</span>Stop placed by the rules, then trailed in the Runner variant</li>
-                <li><span class="d">4</span>With Auto Trade on, they go in as working orders</li>
-              </ul>
-            </div>
-            <div class="oc-frame">
-              <div class="oc-bar"><span>Knightfall MK2 · MNQ · NinjaTrader 8</span><b>03 / 05</b></div>
-              <div class="oc-img">
-                <img src="oc-3-plan.webp" alt="Knightfall on NinjaTrader 8: a short with entry, both targets, the trailing stop, and the stop and target working as orders on the chart" width="770" height="864" loading="lazy" decoding="async">
-                <div class="oc-pin l" style="left:20.8%;top:65.7%"><span class="d">1</span><span class="t">Targets</span></div>
-                <div class="oc-pin l" style="left:20.8%;top:45.5%"><span class="d">2</span><span class="t">Entry</span></div>
-                <div class="oc-pin l" style="left:20.8%;top:55.3%"><span class="d">3</span><span class="t">Stop, trailing</span></div>
-                <div class="oc-pin" style="left:52.3%;top:65.2%"><span class="d">4</span><span class="t">Working orders</span></div>
-              </div>
-              <p class="oc-cap">Illustrative screenshot from a playback account. Dollar figures show one open position&rsquo;s risk, reward and running P&amp;L, not a performance result.</p>
-            </div>
-          </div>
-
-          <!-- 04 WHEN TO SIT OUT -->
-          <div class="oc-panel" role="tabpanel" data-ocp="3">
-            <div>
-              <div class="oc-k">04 · The filter</div>
-              <h3 class="oc-h">Some mornings the answer is no trade.</h3>
-              <p class="oc-p">A good grade isn't enough on its own. When a breakout breaks a rule, like closing too far outside the range, Knightfall says no and tells you why. It's a filter first and a signal second, and skipping those mornings is the point.</p>
-              <ul class="oc-list">
-                <li><span class="d">1</span>Even an A+ can be skipped</li>
-                <li><span class="d">2</span>NO TRADE, with the reason</li>
-                <li><span class="d">3</span>Still your call: on NinjaTrader 8, TAKE enters it with the system's stop and targets</li>
-              </ul>
-              <a href="suite.html#philosophy" class="inline-block mt-6 text-green-400 hover:text-green-300 text-sm font-semibold transition">Why the method works this way &rarr;</a>
-            </div>
-            <div class="oc-frame">
-              <div class="oc-bar"><span>Knightfall MK2 · MNQ · NinjaTrader 8</span><b>04 / 05</b></div>
-              <div class="oc-img">
-                <img src="oc-4-skip.webp" alt="Knightfall on NinjaTrader 8: an A+ bear breakout marked NO TRADE because it closed over 60 points outside the range, with TAKE ready in the KF Panel" width="720" height="860" loading="lazy" decoding="async">
-                <div class="oc-pin l" style="left:60.3%;top:42.4%"><span class="d">1</span><span class="t">Grade A+</span></div>
-                <div class="oc-pin l" style="left:60.3%;top:60.8%"><span class="d">2</span><span class="t">No trade, with the reason</span></div>
-                <div class="oc-pin l" style="left:60.3%;top:77.7%"><span class="d">3</span><span class="t">Your call</span></div>
-              </div>
-              <p class="oc-cap">Illustrative screenshot from a playback account. Dollar figures are position sizing for one setup, not a performance result.</p>
-            </div>
-          </div>
-
-          <!-- 05 STEP IN (KF PANEL, NT8) -->
-          <div class="oc-panel" role="tabpanel" data-ocp="4">
-            <div>
-              <div class="oc-k">05 · The KF Panel · NinjaTrader 8</div>
-              <h3 class="oc-h">Want to step in? It's one click away.</h3>
-              <p class="oc-p">The KF Panel docks beside the chart. The system still runs the plan. When you see something it doesn't, take the setup, manage the stop or get flat, without leaving the chart.</p>
-              <ul class="oc-list">
-                <li><span class="d">1</span>TAKE a skipped setup with its stop and targets, or place your own market orders</li>
-                <li><span class="d">2</span>Breakeven, BE +2 / +5 / +10, trail on or off, Start trail, Auto BE</li>
-                <li><span class="d">3</span>Next breakout only: unlock the side and gate, or half size</li>
-                <li><span class="d">4</span>FLATTEN ALL</li>
-              </ul>
-              <a href="ninjatrader.html#kf-panel" class="inline-block mt-6 text-green-400 hover:text-green-300 text-sm font-semibold transition">See everything the KF Panel does &rarr;</a>
-            </div>
-            <div class="oc-frame">
-              <div class="oc-bar"><span>Knightfall MK2 · MNQ · NinjaTrader 8</span><b>05 / 05</b></div>
-              <div class="oc-img">
-                <img src="oc-5-panel.webp" alt="Knightfall on NinjaTrader 8: a short taken from the KF Panel, with the orders, stop tools, next breakout buttons and FLATTEN ALL in the panel" width="740" height="855" loading="lazy" decoding="async">
-                <div class="oc-pin l" style="left:61.4%;top:57.0%"><span class="d">1</span><span class="t">Orders & TAKE</span></div>
-                <div class="oc-pin l" style="left:61.4%;top:71.1%"><span class="d">2</span><span class="t">Stop tools</span></div>
-                <div class="oc-pin l" style="left:61.4%;top:88.9%"><span class="d">3</span><span class="t">Next breakout</span></div>
-                <div class="oc-pin l" style="left:61.4%;top:95.2%"><span class="d">4</span><span class="t">Flatten</span></div>
-              </div>
-              <p class="oc-cap">Illustrative screenshot from a playback account. Dollar figures show one open position&rsquo;s risk, reward and running P&amp;L, not a performance result.</p>
-            </div>
-          </div>
-
-          <!-- CTA after they've seen it on the chart -->
-          <div class="mt-14 text-center">
-            <p class="text-white font-black text-xl md:text-2xl">Seen enough? Trade it with us tomorrow morning.</p>
-            <div class="mt-6 max-w-xl w-full mx-auto space-y-4">
-              <div class="flex flex-col sm:flex-row items-stretch gap-4">
-                <a href="#pricing" class="bg-green-500 hover:bg-green-400 transition text-black font-extrabold px-8 py-4 rounded-2xl text-center flex-1 shadow-lg shadow-green-500/10 whitespace-nowrap">
-                  See Plans &amp; Pricing
-                </a>
-                <a href="#demo" class="border border-white/15 hover:bg-white/[0.06] transition px-6 py-4 rounded-2xl text-center font-bold text-white whitespace-nowrap flex items-center justify-center gap-2">
-                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                  Watch the Demo
-                </a>
-              </div>
-              
-
-              <div class="flex flex-wrap gap-4">
-                <!-- Lifetime and sales now live in the site ticker (admin → Sales). -->
-                <!-- PRO MEMBERSHIP CAP -->
-              <div id="cap-widget" class="hidden flex-1 min-w-[260px] rounded-2xl border border-white/[0.13] bg-white/[0.025] px-4 py-3.5">
-                <div class="flex items-baseline justify-between gap-4 mb-2.5">
-                  <span id="cap-label" class="text-[11px] font-bold uppercase tracking-[0.13em] text-zinc-400">Pro spots remaining</span>
-                  <span id="cap-num" class="font-mono text-lg font-bold text-green-400 tabular-nums whitespace-nowrap leading-none">&mdash;</span>
-                </div>
-                <div class="h-1 rounded-full bg-white/[0.08] overflow-hidden">
-                  <div id="cap-fill" class="h-full rounded-full bg-green-400 transition-all duration-300" style="width:0%"></div>
-                </div>
-                <p id="cap-sub" class="mt-2.5 text-[11.5px] text-zinc-500 leading-relaxed">Membership is capped so support and the live room stay workable. One person runs this.</p>
-              </div>
-
-              </div>
-              <script>
-                (async function() {
-                  try {
-                    const res = await fetch('https://nexus-validator.dfuentes4211.workers.dev/api/member-cap');
-                    const data = await res.json();
-                    const mc = data.memberCap;
-                    if (!mc || mc.active === false) return;
-
-                    const total = Number(mc.total) || 0;
-                    if (!total) return;
-                    const left = Math.max(0, Math.min(Number(mc.remaining) || 0, total));
-
-                    const box  = document.getElementById('cap-widget');
-                    const num  = document.getElementById('cap-num');
-                    const fill = document.getElementById('cap-fill');
-
-                    if (left === 0) {
-                      document.getElementById('cap-label').textContent = 'Membership is full';
-                      document.getElementById('cap-sub').textContent = 'Signups are closed until a spot opens. The free Discord stays open in the meantime.';
-                      box.className  = box.className.replace('border-white/[0.13] bg-white/[0.025]', 'border-red-500/45 bg-red-500/[0.06]');
-                      num.className  = num.className.replace('text-green-400', 'text-red-400');
-                      fill.className = fill.className.replace('bg-green-400', 'bg-red-500');
-                    } else if (left <= 30) {
-                      box.className  = box.className.replace('border-white/[0.13] bg-white/[0.025]', 'border-amber-500/45 bg-amber-500/[0.05]');
-                      num.className  = num.className.replace('text-green-400', 'text-amber-400');
-                      fill.className = fill.className.replace('bg-green-400', 'bg-amber-500');
-                    }
-
-                    num.innerHTML = left + ' <span class="text-xs text-zinc-500 font-normal">/ ' + total + '</span>';
-                    fill.style.width = Math.round(((total - left) / total) * 100) + '%';
-                    box.classList.remove('hidden');
-                  } catch(e) {}
-                })();
-              </script>
-
-              
-
-              <p class="text-[11px] text-zinc-500 flex items-center justify-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
-                Pay once on TradingView or NinjaTrader 8. No subscription.
-              </p>
-              <p class="text-[11px] text-zinc-500 leading-relaxed">
-                Or <a href="https://discord.gg/RePdHESvSx" target="_blank" rel="noopener noreferrer" class="text-green-400 hover:text-green-300 font-semibold transition">join the Discord free →</a>
-                <span class="block text-zinc-600">Look around first. Market talk and free tools are open to everyone.</span>
-              </p>
-            </div>
-          </div>
-        </div>
-        <script>
-          (function(){
-            var tabs=document.querySelectorAll('.oc-tab'),panels=document.querySelectorAll('.oc-panel');
-            tabs.forEach(function(t){t.addEventListener('click',function(){
-              var i=t.getAttribute('data-oc');
-              tabs.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false')});
-              panels.forEach(function(p){p.classList.toggle('on',p.getAttribute('data-ocp')===i)});
-            })});
-          })();
-        </script>
-      </section>
-
-<!-- ═══ THE METHOD — six steps, same order, every session ═══ -->
-      <style>
-        .ms-flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:40px;counter-reset:s}
-        @media(max-width:1100px){.ms-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
-        @media(max-width:640px){.ms-flow{grid-template-columns:1fr}}
-        .ms-step{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px 16px;border:1px solid rgba(255,255,255,.09);background:rgba(9,9,11,.75);border-radius:16px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
-        .ms-step:hover{border-color:rgba(74,222,128,.45);transform:translateY(-2px)}
-        @media(min-width:1101px){.ms-step:not(:last-child):after{content:"";position:absolute;top:30px;right:-12px;width:12px;height:2px;background:linear-gradient(90deg,rgba(74,222,128,.6),rgba(74,222,128,.15))}}
-        .ms-n{font-family:ui-monospace,monospace;font-size:11px;font-weight:800;color:#4ade80;width:28px;height:28px;border-radius:50%;border:1px solid rgba(74,222,128,.5);background:rgba(74,222,128,.08);display:flex;align-items:center;justify-content:center}
-        .ms-t{font-size:18px;font-weight:900;color:#fff}
-        .ms-d{font-size:13px;line-height:1.55;color:#a1a1aa;flex:1}
-        .ms-l{font-size:12px;font-weight:800;color:#4ade80}
-        .ms-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
-        @media(max-width:768px){.ms-split{grid-template-columns:1fr}}
-        .ms-split div{border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:16px 18px;background:rgba(9,9,11,.6)}
-        .ms-split b{display:block;color:#fff;font-size:14px;margin-bottom:4px}
-        .ms-split span{font-size:13px;color:#a1a1aa;line-height:1.55}
-      </style>
-      <section id="method" class="py-24 px-6 md:px-12 border-b border-white/10">
-        <div class="max-w-6xl mx-auto">
-          <div class="max-w-3xl mx-auto text-center">
-            <div class="text-green-400 uppercase tracking-[0.3em] text-xs font-bold mb-3">// The method</div>
-            <h2 class="text-3xl md:text-4xl font-black leading-tight">The same six steps, <span class="text-green-400">every morning.</span></h2>
-            <p class="mt-5 text-zinc-400 text-base leading-relaxed">Most traders don&rsquo;t struggle for setups. They struggle to run the same process twice. FSD-X takes a simple idea, the 15-minute opening range breakout, and turns it into a rules-based routine you can repeat, start to finish.</p>
-          </div>
-          <div class="ms-flow">
-            <a href="#on-the-chart" class="ms-step">
-              <span class="ms-n">01</span>
-              <span class="ms-t">Identify</span>
-              <span class="ms-d">The opening range, locked to the cash open. Same window, same rules, every session.</span>
-              <span class="ms-l">See it on the chart &rarr;</span>
-            </a>
-            <a href="#on-the-chart" class="ms-step">
-              <span class="ms-n">02</span>
-              <span class="ms-t">Evaluate</span>
-              <span class="ms-d">Range size against its 5-day average, volume, trend and warning flags. Read before anything fires.</span>
-              <span class="ms-l">The market context &rarr;</span>
-            </a>
-            <a href="suite.html#tool-orbpro" class="ms-step">
-              <span class="ms-n">03</span>
-              <span class="ms-t">Grade</span>
-              <span class="ms-d">Every breakout scored A+ to F. Only A+ through C are taken. The rest are skipped, on purpose.</span>
-              <span class="ms-l">How grading works &rarr;</span>
-            </a>
-            <a href="results.html#risk-profiles" class="ms-step">
-              <span class="ms-n">04</span>
-              <span class="ms-t">Allocate</span>
-              <span class="ms-d">The grade sets the size. Warning flags cut it. A daily loss limit caps the day.</span>
-              <span class="ms-l">Size it to your account &rarr;</span>
-            </a>
-            <a href="suite.html#tool-autotrader" class="ms-step">
-              <span class="ms-n">05</span>
-              <span class="ms-t">Execute</span>
-              <span class="ms-d">Entry, stop and both targets set before you&rsquo;re in. Trade it yourself or let it run.</span>
-              <span class="ms-l">Trade it or automate it &rarr;</span>
-            </a>
-            <a href="results.html" class="ms-step">
-              <span class="ms-n">06</span>
-              <span class="ms-t">Measure</span>
-              <span class="ms-d">A 7-year backtest after costs, a live record kept apart, and your own journal and accounts.</span>
-              <span class="ms-l">See the numbers &rarr;</span>
-            </a>
-          </div>
-          <div class="ms-split">
-            <div><b>Finding the trade and sizing it are two decisions.</b><span>Most tools stop at the entry. Knightfall also decides how much the setup deserves, from the grade and the flags, before you&rsquo;re in.</span></div>
-            <div><b>Rules first, so it&rsquo;s repeatable.</b><span>The same inputs give the same read. That&rsquo;s what lets the backtest, the live record and your own journal measure the same thing.</span></div>
+      <section class="st-hero">
+        <div class="fx-wrap">
+          <div class="fx-eyebrow">Systematic futures trading &middot; NQ / MNQ</div>
+          <h1 class="fx-h1" style="max-width:880px">Strategies, trade management and copy tools for futures traders.</h1>
+          <p class="fx-lead" style="max-width:720px">Pick your platform, then pick what you need. Every product shows exactly what comes with it, the price, and checkout.</p>
+          <div class="st-filter" role="tablist" aria-label="Filter products">
+            <button type="button" role="tab" aria-selected="true" data-f="all">All products</button>
+            <button type="button" role="tab" aria-selected="false" data-f="nt">NinjaTrader 8</button>
+            <button type="button" role="tab" aria-selected="false" data-f="tv">TradingView</button>
+            <button type="button" role="tab" aria-selected="false" data-f="tools">Tools</button>
           </div>
         </div>
       </section>
-
-      <!-- ═══ WHAT YOU GET — the full membership, not just Knightfall ═══
-           Five groups, then a coming-soon band. Detail pages: suite, autotrader,
-           platform, nightwing (Nexus), schedule. Styles: .vs-* in <head>. -->
-      <section id="what-you-get" class="py-24 px-6 md:px-12 border-b border-white/10 bg-zinc-950/40">
-        <div class="max-w-6xl mx-auto">
-          <div class="text-center mb-4">
-            <div class="text-green-400 uppercase tracking-[0.3em] text-xs font-bold mb-3">The full membership &middot; $129/mo</div>
-            <h2 class="text-3xl md:text-4xl font-black">More than Knightfall. <span class="text-green-400">A whole system.</span></h2>
-            <p class="text-zinc-400 text-sm mt-3 max-w-2xl mx-auto leading-relaxed">Knightfall runs the method. Everything around it covers the rest of the routine: indicators for context, automation to execute, a platform to track your accounts and backtests, a side panel for your chart, and people to trade the open with. Only want part of it? <a href="compare.html" class="text-green-400 hover:underline font-semibold">Compare plans</a>.</p>
+      <section class="st-grid-sec">
+        <div class="fx-wrap">
+          <div class="st-grid">
+            <a href="knightfall-nt8.html" class="st-card flag" data-plat="nt">
+              <div class="st-img"><img src="og-kf-panel.png" alt="" loading="lazy" decoding="async" style="object-position:78% 0"><span class="st-flag">Flagship</span></div>
+              <div class="st-body">
+                <div class="st-tag">NinjaTrader 8</div>
+                <div class="st-name">Knightfall Pro</div>
+                <p class="st-line">Fully automated or fully manual, with trade management built in. The full membership.</p>
+                <div class="st-inc-h">What&rsquo;s included</div>
+                <ul class="fx-inc sm"><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Knightfall MK2 graded strategy</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Auto Trade built in</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Manual trading</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>KF Panel trade management</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>ORB Raven</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>ORB Volume Profile</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Nexus 3.0 side panel</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Member platform and fleet tracker</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Playbook and Knightfall course</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>VIP Discord and live trade room</span></li></ul>
+              </div>
+              <div class="st-foot"><span class="fx-tagprice">$499.99</span><span class="st-note">One-time &middot; or 30-day trial</span></div>
+              <span class="st-sale" data-sale-tag="ntpro" hidden>SALE</span>
+            </a>
+            <a href="copier.html" class="st-card" data-plat="nt">
+              <div class="st-img"><img src="copier-1-overview.webp" alt="" loading="lazy" decoding="async" style="object-position:45% 50%"></div>
+              <div class="st-body">
+                <div class="st-tag">NinjaTrader 8 &middot; Add-on</div>
+                <div class="st-name">Copy Trader</div>
+                <p class="st-line">Copies a master account to your followers inside NinjaTrader 8. No outside API or bridge.</p>
+                <div class="st-inc-h">What&rsquo;s included</div>
+                <ul class="fx-inc sm"><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Copy Trader for NinjaTrader 8</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>FSD-X Toolbar and 7 drawing tools</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Copy groups and per-account limits</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Updates through the NinjaTrader Hub</span></li><li class="n"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Not part of the membership</span></li></ul>
+              </div>
+              <div class="st-foot"><span class="fx-tagprice">$99.99</span><span class="st-note">One-time</span></div>
+              <span class="st-sale" data-sale-tag="copier" hidden>SALE</span>
+            </a>
+            <a href="raven-nt8.html" class="st-card" data-plat="nt">
+              <div class="st-img"><img src="raven-v110.png" alt="" loading="lazy" decoding="async" style="object-position:100% 0"></div>
+              <div class="st-body">
+                <div class="st-tag">NinjaTrader 8</div>
+                <div class="st-name">Raven</div>
+                <p class="st-line">Every breakout marked with entry, stop, targets and size. No grading, so the read stays yours.</p>
+                <div class="st-inc-h">What&rsquo;s included</div>
+                <ul class="fx-inc sm"><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>ORB Raven levels and sizing</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Nexus 3.0 side panel</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Member platform and fleet tracker</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Playbook and Knightfall course</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Free Discord</span></li><li class="n"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Grading and filtering</span></li><li class="n"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Auto Trade</span></li><li class="n"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>VIP Discord and live room</span></li></ul>
+              </div>
+              <div class="st-foot"><span class="fx-tagprice">$149.99</span><span class="st-note">One-time &middot; or 7-day trial</span></div>
+              <span class="st-sale" data-sale-tag="ravennt" hidden>SALE</span>
+            </a>
+            <a href="knightfall-tradingview.html" class="st-card" data-plat="tv">
+              <div class="st-img"><img src="mk2-grade-a.png" alt="" loading="lazy" decoding="async" style="object-position:100% 0"></div>
+              <div class="st-body">
+                <div class="st-tag">TradingView</div>
+                <div class="st-name">Knightfall Pro</div>
+                <p class="st-line">The graded system as invite-only scripts on your TradingView chart. The full membership.</p>
+                <div class="st-inc-h">What&rsquo;s included</div>
+                <ul class="fx-inc sm"><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Knightfall MK2 graded strategy</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Auto Trade via your own bridge</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>ORB Raven</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>ORB Volume Profile</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Nexus 3.0 side panel</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Member platform and fleet tracker</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Playbook and Knightfall course</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>VIP Discord and live trade room</span></li><li class="n"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>KF Panel (NinjaTrader 8 only)</span></li></ul>
+              </div>
+              <div class="st-foot"><span class="fx-tagprice">$129.99/mo</span><span class="st-note">30-day trial &middot; or $499.99 once</span></div>
+              <span class="st-sale" data-sale-tag="membership" hidden>SALE</span>
+            </a>
+            <a href="raven-tradingview.html" class="st-card" data-plat="tv">
+              <div class="st-img"><img src="raven-v110.png" alt="" loading="lazy" decoding="async" style="object-position:0 100%"></div>
+              <div class="st-body">
+                <div class="st-tag">TradingView</div>
+                <div class="st-name">Raven</div>
+                <p class="st-line">Every breakout marked with entry, stop, targets and size. No grading, so the read stays yours.</p>
+                <div class="st-inc-h">What&rsquo;s included</div>
+                <ul class="fx-inc sm"><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>ORB Raven levels and sizing</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Nexus 3.0 side panel</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Member platform and fleet tracker</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Playbook and Knightfall course</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Free Discord</span></li><li class="n"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Grading and filtering</span></li><li class="n"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Auto Trade</span></li><li class="n"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>VIP Discord and live room</span></li></ul>
+              </div>
+              <div class="st-foot"><span class="fx-tagprice">$29.99/mo</span><span class="st-note">7-day trial</span></div>
+              <span class="st-sale" data-sale-tag="raven" hidden>SALE</span>
+            </a>
+            <a href="nightwing.html" class="st-card" data-plat="tools">
+              <div class="st-img"><img src="nexus3-dashboard.webp" alt="" loading="lazy" decoding="async" style="object-position:85% 20%"></div>
+              <div class="st-body">
+                <div class="st-tag">Tools &middot; any platform</div>
+                <div class="st-name">Nightwing</div>
+                <p class="st-line">Nexus plus the member platform. Journal, fleet tracker and backtests for your own strategy.</p>
+                <div class="st-inc-h">What&rsquo;s included</div>
+                <ul class="fx-inc sm"><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Nexus 3.0 side panel</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Member platform and fleet tracker</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Journal with Tradovate auto-sync</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Playbook and Knightfall course</span></li><li class="y"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Free Discord</span></li><li class="n"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Chart indicators or strategy</span></li><li class="n"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>VIP Discord and live room</span></li></ul>
+              </div>
+              <div class="st-foot"><span class="fx-tagprice">$9.99/mo</span><span class="st-note">7-day trial</span></div>
+              <span class="st-sale" data-sale-tag="nightwing" hidden>SALE</span>
+            </a>
           </div>
-
-          <a href="suite.html#tool-orbpro" class="mt-12 grid lg:grid-cols-2 gap-8 items-center border border-green-500/20 hover:border-green-500/45 bg-green-500/[0.04] hover:bg-green-500/[0.07] rounded-3xl p-8 transition group">
-            <div>
-              <div class="text-green-400 text-xs font-bold uppercase tracking-wider mb-2">The core &middot; ORB PRO Knightfall MK2</div>
-              <h3 class="text-2xl font-black mb-3 group-hover:text-green-400 transition">The graded system <span class="text-green-400 opacity-0 group-hover:opacity-100 transition">→</span></h3>
-              <p class="text-zinc-400 text-sm leading-relaxed">Grades every opening-range breakout A+ through C as it forms, filters the ones that don't qualify, and hands you the exact stop and target. Everything below is built around it.</p>
-            </div>
-            <div class="flex justify-center">
-              <img src="kf-panel-setup.webp" alt="The Knightfall KF Panel: day P&amp;L and limits, AUTO, market context, a bear breakout graded B+ with entry, stop and both targets, and the Take Trade verdict" class="w-full h-auto rounded-2xl border border-white/10" style="max-width:260px" width="286" height="578" loading="lazy" decoding="async">
-            </div>
-          </a>
-
-          <div class="vs-grid">
-            <a href="platform.html" class="vs-card hl vs-a">
-              <div class="vs-k">Your accounts &amp; data</div>
-              <h3>The member platform</h3>
-              <p class="vs-p">Every prop account, trade and backtest in one place, with warnings before the firm&rsquo;s limits.</p>
-              <div class="vs-tags"><span class="vs-tag">Fleet manager</span><span class="vs-tag">Tradovate auto-sync</span><span class="vs-tag">Trade journal</span><span class="vs-tag">Backtest workspace</span><span class="vs-tag">Playbook</span></div>
-              <div class="vs-foot"><span>See the platform &rarr;</span></div>
-            </a>
-            <a href="suite.html#tool-autotrader" class="vs-card vs-a">
-              <div class="vs-k">Automation</div>
-              <h3>Trade it, or let it run</h3>
-              <p class="vs-p">Knightfall placed for you through the broker you connect.</p>
-              <div class="vs-tags"><span class="vs-tag">Built into Knightfall</span><span class="vs-tag s">TradingView &middot; NinjaTrader 8</span></div>
-              <div class="vs-foot"><span>How automation works &rarr;</span></div>
-            </a>
-            <a href="suite.html" class="vs-card vs-a">
-              <div class="vs-k">On your chart</div>
-              <h3>Knightfall + 3 indicators</h3>
-              <p class="vs-p">The graded system plus the tools around it.</p>
-              <div class="vs-tags"><span class="vs-tag">Knightfall MK2</span><span class="vs-tag">Raven</span><span class="vs-tag">Stack V1</span><span class="vs-tag">Volume Engine</span></div>
-              <div class="vs-foot"><span>See the indicators &rarr;</span></div>
-            </a>
-            <a href="suite.html#tool-nexus" class="vs-card vs-a">
-              <div class="vs-k">Beside your chart</div>
-              <h3>Nexus side panel</h3>
-              <p class="vs-p">The tools you&rsquo;d open five tabs for, next to your TradingView chart.</p>
-              <div class="vs-tags"><span class="vs-tag">Strategy optimizer</span><span class="vs-tag">Eval simulator</span><span class="vs-tag">Sizing &amp; journal</span></div>
-              <div class="vs-foot"><span>See Nexus &rarr;</span></div>
-            </a>
-            <a href="schedule.html" class="vs-card vs-a">
-              <div class="vs-k">People &amp; support</div>
-              <h3>You don&rsquo;t trade the open alone</h3>
-              <p class="vs-p">Live with us every weekday at 8:30 AM CT.</p>
-              <div class="vs-tags"><span class="vs-tag">Live trade room</span><span class="vs-tag">VIP Discord</span><span class="vs-tag">Course &amp; 1-on-1</span></div>
-              <div class="vs-foot"><span>See the live sessions &rarr;</span></div>
-            </a>
-          </div>
-
-                    <div class="text-center mt-10 flex flex-col sm:flex-row gap-3 justify-center">
-            <a href="#pricing" class="inline-block bg-green-500 hover:bg-green-400 transition text-black font-extrabold px-8 py-4 rounded-2xl shadow-lg shadow-green-500/10">See Plans &amp; Pricing</a>
-            <a href="compare.html" class="inline-block border border-white/15 hover:bg-white/[0.06] transition px-8 py-4 rounded-2xl font-bold text-white">Compare all plans</a>
-          </div>
+          <a href="free-indicators.html" class="st-free"><span class="fx-pill" style="margin:0">Free</span><b>Arkham ORB</b><span>Our free opening range indicator on TradingView. No account needed.</span><em>Get it free &rarr;</em></a>
         </div>
       </section>
 
-      <!-- ═══ KNIGHTFALL FOR NINJATRADER — LIVE ═══ -->
-      <section id="ninjatrader" class="px-6 md:px-12 py-24 border-b border-white/10">
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <section class="fx-sec">
+        <div class="fx-wrap st-proof">
           <div>
-            <div class="inline-flex items-center gap-2 mb-5 px-3 py-1 rounded-full border border-green-500/30 bg-green-500/[0.06]">
-              <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-green-400">Approved by NinjaTrader · New: KF Panel</span>
-            </div>
-            <h2 class="text-3xl md:text-4xl font-black leading-tight">Knightfall is live on <span class="text-green-400">NinjaTrader&nbsp;8.</span></h2>
-            <p class="mt-5 text-zinc-400 text-base leading-relaxed max-w-xl">
-              The same graded ORB engine, native on NinjaTrader. Let it trade hands-free or take the trades yourself &mdash; and step in from the new KF Panel whenever you want. One strategy, one chart.
-            </p>
-            <ul class="mt-6 space-y-2.5 text-sm text-zinc-300 max-w-xl">
-              <li class="flex gap-2.5"><span class="text-green-400 shrink-0">·</span>Hands-free or manual, all in one</li>
-              <li class="flex gap-2.5"><span class="text-green-400 shrink-0">·</span><span><span class="text-white font-semibold">New: KF Panel.</span> Take a setup the system passed on with its stop and targets, move to breakeven, control the trail, half-size or unlock the next breakout, flatten</span></li>
-              <li class="flex gap-2.5"><span class="text-green-400 shrink-0">·</span>No webhooks, alert setup or bridge service</li>
-              <li class="flex gap-2.5"><span class="text-green-400 shrink-0">·</span>Stop and target live on your chart as working orders</li>
-              <li class="flex gap-2.5"><span class="text-green-400 shrink-0">·</span>The full Market Context read and your day&rsquo;s P&amp;L in one side panel</li>
-            </ul>
-            <p class="mt-5 text-zinc-500 text-sm leading-relaxed max-w-xl">Approved by NinjaTrader. Get the full membership on NinjaTrader 8 with <span class="text-white font-semibold">one payment, no subscription</span>.</p>
-            <div class="mt-7 flex flex-col sm:flex-row gap-3 max-w-lg">
-              <a href="#pricing" data-plat-link="nt8" class="bg-green-500 hover:bg-green-400 transition text-black font-extrabold px-6 py-3.5 rounded-2xl text-center flex-1 whitespace-nowrap">See NinjaTrader 8 pricing</a>
-              <a href="ninjatrader.html" class="border border-white/20 hover:bg-white/10 transition px-6 py-3.5 rounded-2xl text-center font-medium whitespace-nowrap">How it works on NT8</a>
-            </div>
+            <div class="fx-k">The receipts</div>
+            <h2 class="fx-h2" style="margin-bottom:8px">Backtested for years. Traded in the open.</h2>
+            <p class="fx-sub" style="margin:0">A 7-year Knightfall backtest after costs, and a live track record kept apart from it. They&rsquo;re never combined.</p>
           </div>
-          <figure class="min-w-0 w-full max-w-md mx-auto">
-            <a href="ninjatrader.html" class="block rounded-2xl overflow-hidden border border-white/10 hover:border-green-500/30 transition bg-black shadow-2xl shadow-black/60">
-              <div class="px-3 py-1.5 bg-zinc-900/80 border-b border-white/5 text-[10px] text-zinc-500 uppercase tracking-wider font-bold flex items-center justify-between gap-3">
-                <span>// NinjaTrader 8 · Knightfall MK2 v1.4.13</span>
-                <span class="text-green-400 whitespace-nowrap">● Live</span>
-              </div>
-              <img src="kf-trail-tight.webp" alt="Knightfall MK2 in NinjaTrader 8: a short with the trailing stop and target working on the chart and the KF Panel docked beside it" class="w-full h-auto block" width="770" height="864" loading="lazy" decoding="async">
-            </a>
-            <figcaption class="mt-3 text-[11px] text-zinc-600 leading-relaxed">Illustrative screenshot from a playback account. Dollar figures shown are one open position &mdash; not a performance result.</figcaption>
-          </figure>
+          <div class="st-stats">
+            <div><b>1,100+</b><span>Trades &middot; 7-yr backtest</span></div>
+            <div><b>Live</b><span>Track record since Dec 16, 2025</span></div>
+            <div><b>&#9733; 4.2</b><span>Verified on Whop</span></div>
+            <div><b>8:30 CT</b><span>Live room &middot; Mon&ndash;Fri</span></div>
+          </div>
+          <div class="st-proof-links"><a href="results.html" class="fx-btn">Backtest results</a><a href="track-record.html" class="fx-btn">Live track record</a></div>
+          <p class="fx-cap" style="text-align:left;margin-top:14px">Backtest results are hypothetical and include commission and slippage. Past performance, backtested or live, is not indicative of future results. Individual results vary and most traders lose money.</p>
         </div>
       </section>
-
-
-      <!-- ═══ PROOF ═══ -->
-      <section id="proof" class="py-24 px-6 md:px-12 border-b border-white/10">
-        <div class="max-w-7xl mx-auto">
-          <div class="text-center mb-12">
-            <div class="text-green-400 uppercase tracking-[0.3em] text-xs font-bold mb-3">The receipts</div>
-            <h2 class="text-3xl md:text-4xl font-black">Backtested for years. Traded in the open.</h2>
-          </div>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center border border-white/10 bg-zinc-950/60 rounded-2xl py-6 px-4 mb-8">
-          <div><div class="text-2xl font-black text-white">300+</div><div class="text-[11px] text-zinc-500 uppercase tracking-wider mt-1">Discord Members</div></div>
-          <div><div class="text-2xl font-black text-white">1,100+</div><div class="text-[11px] text-zinc-500 uppercase tracking-wider mt-1">Trades · 7-yr backtest</div></div>
-          <div><div class="text-2xl font-black text-white">★ 4.2</div><div class="text-[11px] text-zinc-500 uppercase tracking-wider mt-1">Verified on Whop</div></div>
-          <div><div class="text-2xl font-black text-white">8:30 CT</div><div class="text-[11px] text-zinc-500 uppercase tracking-wider mt-1">Live room · Mon–Fri</div></div>
-        </div>
-          <div class="grid lg:grid-cols-2 gap-8">
-            <!-- Backtest card -->
-            <div class="border border-white/10 bg-zinc-950/60 rounded-3xl p-8">
-              <div class="flex items-center gap-2 mb-4">
-                <span class="text-[10px] bg-zinc-900 border border-white/10 text-zinc-300 font-bold px-2 py-0.5 rounded uppercase tracking-wider">Backtest</span>
-                <span class="text-zinc-500 text-xs">2019–2026 · 1,150+ trades · NinjaTrader</span>
-              </div>
-              <h3 class="text-xl font-black mb-3">7-year backtest, after costs</h3>
-              <p class="text-zinc-400 text-sm leading-relaxed mb-6">Win rate, profit factor and drawdown for every trade since 2019, with commission and slippage included. See the setups we run, then size the system to your own account. This is a backtest, not live trading.</p>
-              <div class="rounded-2xl overflow-hidden border border-white/10 bg-black mb-6">
-                <img src="equity-curve-r.png?v=20261202" alt="Knightfall engine backtest, cumulative R per trade from 2019 to 2026, NinjaTrader with commission and slippage, hypothetical" class="w-full h-auto" width="1210" height="374" loading="lazy" decoding="async">
-              </div>
-              <a href="results.html#risk-profiles" class="inline-block border border-green-500/40 hover:bg-green-500/10 transition px-6 py-3 rounded-xl font-bold text-green-400 text-sm">Explore the backtest data →</a>
-              <p class="mt-4 text-[12px] text-zinc-500 leading-relaxed">Shown in R, each trade's result divided by its own stop, so it reads the same at any risk setting. Hypothetical results.</p>
-            </div>
-            <!-- Live track record card -->
-            <div class="border border-white/10 bg-zinc-950/60 rounded-3xl p-8">
-              <div class="flex items-center gap-2 mb-4">
-                <span class="text-[10px] bg-green-500/10 border border-green-500/20 text-green-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider">Live</span>
-                <span class="text-zinc-500 text-xs">Since Dec 16, 2025</span>
-              </div>
-              <h3 class="text-xl font-black mb-3">Live track record — wins and losses</h3>
-              <p class="text-zinc-400 text-sm leading-relaxed mb-6">Every setup the strategy has signaled since going live, posted openly — the red days too. Shown on the $400 risk profile. These are strategy signals, not personal account results.</p>
-              <div class="grid grid-cols-2 gap-4 mb-6">
-                <div class="border border-white/10 bg-black/40 rounded-2xl p-5 text-center">
-                  <div class="text-3xl font-black text-white"><span id="tr-teaser-n">—</span></div>
-                  <div class="text-[11px] text-zinc-500 uppercase tracking-wider mt-1">Signals logged</div>
-                </div>
-                <div class="border border-white/10 bg-black/40 rounded-2xl p-5 text-center">
-                  <div class="text-3xl font-black text-white"><span id="tr-teaser-d">—</span></div>
-                  <div class="text-[11px] text-zinc-500 uppercase tracking-wider mt-1">Trading days</div>
-                </div>
-              </div>
-              <a href="track-record.html" class="inline-block border border-green-500/40 hover:bg-green-500/10 transition px-6 py-3 rounded-xl font-bold text-green-400 text-sm">See every live trade →</a>
-            </div>
-          </div>
-          <p class="text-[11px] text-zinc-600 text-center mt-8 max-w-3xl mx-auto leading-relaxed">Backtested and live figures are shown separately and are never combined. Past performance — backtested or live — is not indicative of future results. Individual results vary and most traders lose money.</p>
-        </div>
-      </section>
-
-      <!-- ═══ TESTIMONIALS ═══ -->
       <section id="testimonials" class="py-24 px-6 md:px-12 border-b border-white/10 bg-black">
         <div class="max-w-6xl mx-auto text-center">
           <div class="inline-flex items-center gap-2 mb-3">
@@ -932,173 +177,61 @@
           </div>
         </div>
       </section>
-
-      <!-- ═══ HOW IT WORKS ═══ -->
-      <section class="py-24 px-6 md:px-12 border-b border-white/10 bg-zinc-950/40">
-        <div class="max-w-4xl mx-auto">
-          <div class="text-center mb-14">
-            <h2 class="text-3xl md:text-4xl font-black">Trading with us by tomorrow morning</h2>
-          </div>
-          <div class="space-y-5">
-            <div class="flex items-start gap-5 border border-white/10 bg-black/40 rounded-2xl p-6">
-              <div class="w-9 h-9 rounded-xl bg-green-500 text-black font-black flex items-center justify-center shrink-0">1</div>
-              <div><div class="font-bold text-white mb-1">Start your trial</div><p class="text-zinc-400 text-sm leading-relaxed">One membership, everything unlocked. No charge until day 31. Cancel anytime.</p></div>
-            </div>
-            <div class="flex items-start gap-5 border border-white/10 bg-black/40 rounded-2xl p-6">
-              <div class="w-9 h-9 rounded-xl bg-green-500 text-black font-black flex items-center justify-center shrink-0">2</div>
-              <div><div class="font-bold text-white mb-1">Load the tools · follow Getting Started</div><p class="text-zinc-400 text-sm leading-relaxed">Claim your indicators on TradingView or download Knightfall for NinjaTrader, claim your Discord access, set up Nexus. The guide walks you through it.</p></div>
-            </div>
-            <div class="flex items-start gap-5 border border-white/10 bg-black/40 rounded-2xl p-6">
-              <div class="w-9 h-9 rounded-xl bg-green-500 text-black font-black flex items-center justify-center shrink-0">3</div>
-              <div><div class="font-bold text-white mb-1">Trade the open with us · 8:30 AM CT</div><p class="text-zinc-400 text-sm leading-relaxed">Join the live room every market morning. Watch the setups grade, hear the reasoning, trade them alongside the community.</p></div>
-            </div>
-          </div>
-          <div class="text-center mt-12">
-            <a href="#pricing" class="inline-block bg-green-500 hover:bg-green-400 transition text-black font-extrabold px-8 py-4 rounded-2xl shadow-lg shadow-green-500/10">See Plans &amp; Pricing</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ═══ PRICING ═══ -->
-      <section id="pricing" class="py-24 px-6 md:px-12 border-b border-white/10 bg-black">
-        <div class="max-w-7xl mx-auto">
-          <div class="text-center mb-10">
-            <div class="text-green-400 uppercase tracking-[0.3em] text-xs font-bold mb-3">The membership · everything in it</div>
-            <h2 class="text-4xl font-black">Plans &amp; pricing</h2>
-            <p class="text-zinc-400 text-sm mt-3 max-w-lg mx-auto">The method, automation, the live room and the community, on the platform you trade. Pay once on either platform, or go month to month.</p>
-                        <div data-tv-notice class="mt-6 text-left"></div>
-          </div>
-
-          <!-- PICK YOUR PLATFORM (Nov 22 2026) — tiles, panels and the NT8 cards live in platform-pick.js -->
-          <div data-platform-pick class="max-w-5xl mx-auto mb-8 text-left scroll-mt-24"></div>
-
-          <!-- NINJATRADER 8: one-time payment featured, then monthly / quarterly / annual -->
-          <div data-plat="nt8" class="max-w-6xl mx-auto text-left">
-            <div data-nt8-pricing></div>
-          </div>
-
-          <!-- TRADINGVIEW -->
-          <div data-plat="tv" class="max-w-6xl mx-auto text-left">
-            <div data-tv-pricing></div>
-          </div><!-- /TRADINGVIEW -->
-
-          <p class="text-zinc-500 text-[13px] mt-8 max-w-2xl mx-auto text-center">Want just one piece? <a href="free-indicators.html" class="text-green-400 hover:underline font-semibold">Arkham is free</a>, <a href="nightwing.html" class="text-green-400 hover:underline font-semibold">Nightwing is $9.99</a> for the platform and Nexus on their own, and <a href="raven.html" class="text-green-400 hover:underline font-semibold">Raven is $29.99</a> for stop, targets and sizing on every ORB break. <a href="compare.html" class="text-green-400 hover:underline font-semibold">Compare all four &rarr;</a></p>
-          <div class="mt-8 text-center text-[12px] text-zinc-600 tracking-wide max-w-3xl mx-auto leading-relaxed">
-            The membership includes the full FSD-X Suite plus hands-off automation, on one platform: <span class="text-zinc-400 font-semibold">TradingView</span> or <span class="text-zinc-400 font-semibold">NinjaTrader® 8</span>. Monthly includes a 30-day free trial (new members only). The One-Time Payment has no trial and all sales are final. Nightwing ($9.99/month) is a separate, lower-priced product covering the member platform and Nexus only — it is not a tier of this membership.
-          </div>
-          <div class="mt-3 text-center text-[12px] text-zinc-600">By signing up, you agree to the Whop Terms of Service and FSD-X internal guide provisions.</div>
-        </div>
-      </section>
-
-      <!-- ═══ TALK TO THE CREATOR → start-here.html (Cal.com quick call + Discord) ═══ -->
-      <section id="talk" class="px-6 md:px-12 py-16 border-b border-white/10">
-        <div class="max-w-5xl mx-auto border border-green-500/25 bg-zinc-950/60 rounded-3xl p-7 md:p-10 grid md:grid-cols-2 gap-8 items-center">
+      <section class="fx-sec">
+        <div class="fx-wrap fx-final-in">
           <div>
-            <div class="text-green-400 uppercase tracking-[0.3em] text-[10px] font-bold mb-3">// Not ready yet?</div>
-            <h2 class="text-3xl md:text-4xl font-black leading-tight">Have questions? Talk to the person who built it.</h2>
-            <p class="text-zinc-400 text-sm leading-relaxed mt-4">Not sure which product fits you, or want help setting it up? Book a quick 1-on-1 call with me, or message me on Discord. No membership needed to ask.</p>
-            <p class="text-zinc-500 text-sm leading-relaxed mt-3">Or just look around first. The Discord is free: market talk, our <a href="free-indicators.html" class="text-green-400 hover:underline">free Arkham indicator</a>, and traders working on the same thing. <a href="schedule.html#discord" class="text-green-400 hover:underline">What's free vs. members &rarr;</a></p>
+            <h2 class="fx-h2" style="margin-bottom:6px">Not sure which one fits?</h2>
+            <p class="fx-sub" style="margin:0">Talk to the person who built it, or look around the Discord first. Market talk and free tools are open to everyone.</p>
           </div>
-          <div class="flex flex-col gap-3">
-            <a href="https://cal.com/fsdxtrading/questions" target="_blank" rel="noopener noreferrer" class="block w-full py-4 bg-green-500 hover:bg-green-400 text-black font-extrabold text-center rounded-2xl transition">Book a quick call &rarr;</a>
-            <a href="https://discord.gg/RePdHESvSx" target="_blank" rel="noopener noreferrer" class="block w-full py-4 border border-white/15 hover:bg-white/[0.06] text-white font-bold text-center rounded-2xl transition">Join the free Discord</a>
-            <a href="start-here.html" class="text-center text-xs text-zinc-500 hover:text-green-400 transition mt-1">Members get 30-min setup calls and strategy walkthroughs &rarr;</a>
+          <div class="fx-final-buy" style="flex-direction:row;flex-wrap:wrap">
+            <a href="start-here.html" class="fx-btn solid">Start here</a>
+            <a href="https://discord.gg/RePdHESvSx" target="_blank" rel="noopener noreferrer" class="fx-btn">Join the Discord free</a>
           </div>
         </div>
       </section>
-
-      
-      
-      <!-- ═══ NINJATRADER VENDOR ═══ -->
-      <section class="px-6 md:px-12 pt-8 pb-16">
-        <div class="max-w-7xl mx-auto border border-white/10 bg-zinc-950 rounded-3xl p-8 flex flex-col xl:flex-row items-center justify-between gap-12">
-          <div class="max-w-xl w-full">
-            <div class="text-green-400 text-xs font-bold uppercase tracking-wider mb-2">Official Recommended Platform Partner</div>
-            <h3 class="text-2xl font-black mb-3">NinjaTrader® Ecosystem Vendor</h3>
-            <p class="text-zinc-400 text-sm leading-relaxed">FSD-X is proud to be an official ecosystem vendor for the <span class="text-white font-bold">NinjaTrader®</span> trading platform. Our indicators are purpose-built to operate within NinjaTrader's professional infrastructure. For optimal execution speed and chart syncing, we recommend a workspace powered by <span class="text-white font-bold">Kinetick®</span> streaming market data.</p>
-            <p class="text-zinc-600 text-[10px] leading-relaxed mt-4">NinjaTrader® is a registered trademark of NinjaTrader Group, LLC. No NinjaTrader company has any affiliation with the owner, developer, or provider of the products or services described herein, or any interest, ownership or otherwise, in any such product or service, or endorses, recommends or approves any such product or service.</p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-5 w-full xl:w-80 shrink-0">
-            <a href="https://ninjatraderus.pxf.io/c/7305371/3067403/37538" target="_blank" rel="noopener noreferrer" class="bg-black/40 border border-white/5 hover:border-green-500/30 transition rounded-2xl p-6 flex flex-col items-center justify-center min-h-[150px] w-full group text-center">
-              <img src="NinjaTrader.png" alt="NinjaTrader Ecosystem Vendor" class="max-w-[190px] w-full h-auto object-contain mb-2 transition transform group-hover:scale-105 duration-300" width="2376" height="300" loading="lazy" decoding="async">
-              <span class="text-[11px] text-zinc-400 group-hover:text-green-400 tracking-widest uppercase transition">Official Platform Vendor ↗</span>
-            </a>
-            <a href="http://kinetick.com/NinjaTrader" target="_blank" rel="noopener noreferrer" class="bg-black/40 border border-white/5 hover:border-green-500/30 transition rounded-2xl p-6 flex flex-col items-center justify-center min-h-[150px] w-full group text-center">
-              <img src="Kinetick_Logo.png" alt="Kinetick Market Data Feed" class="max-w-[190px] w-full h-auto object-contain mb-2 transition transform group-hover:scale-105 duration-300" width="400" height="100" loading="lazy" decoding="async">
-              <span class="text-[11px] text-zinc-400 group-hover:text-green-400 tracking-widest uppercase transition">Recommended Data Feed ↗</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
     </div>
 
     <footer class="bg-zinc-950 border-t border-white/10 px-6 md:px-12 py-12 w-full mt-auto">
       <div class="max-w-7xl mx-auto space-y-6">
-        <div>
-          <span class="text-[10px] bg-zinc-900 border border-white/10 text-zinc-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">CFTC Rule 4.41 — Hypothetical Performance Disclosure</span>
-          <p class="text-xs text-zinc-400 leading-relaxed mt-2">Hypothetical or simulated performance results have certain limitations. Unlike an actual performance record, simulated results do not represent actual trading. Also, since the trades have not been executed, the results may have under-or-over compensated for the impact, if any, of certain market factors, such as lack of liquidity. Simulated trading programs in general are also subject to the fact that they are designed with the benefit of hindsight. No representation is being made that any account will or is likely to achieve profit or losses similar to those shown.</p>
-        </div>
-        <div>
-          <span class="text-[10px] bg-zinc-900 border border-white/10 text-zinc-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">Futures & Forex Risk Disclosure</span>
-          <p class="text-xs text-zinc-400 leading-relaxed mt-2">Futures and forex trading contains substantial risk and is not for every investor. An investor could potentially lose all or more than the initial investment. Risk capital is money that can be lost without jeopardizing ones' financial security or life style. Only risk capital should be used for trading and only those with sufficient risk capital should consider trading. Past performance is not necessarily indicative of future results.</p>
-        </div>
-        <div>
-          <span class="text-[10px] bg-zinc-900 border border-white/10 text-zinc-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">Vendor Verification Disclosure</span>
-          <p class="text-xs text-zinc-400 leading-relaxed mt-2">FSD-X is an independent software provider. Our tools generate algorithmic chart signals for educational and analytical purposes, and the optional Auto Trade feature routes those signals to your own broker through a third-party automation service that you configure and control. FSD-X is not a broker, futures commission merchant, commodity trading advisor, or investment adviser. We do not manage accounts, place trades on your behalf, hold customer funds, or provide personalized investment or financial advice. Performance metrics, system evaluations, and user results posted within community channels are illustrative and educational only. You are solely responsible for every order placed in your account.</p>
-        </div>
-        <nav class="mt-8 pt-6 border-t border-white/5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-zinc-400">
-          <a href="index.html" class="hover:text-green-400 transition">Home</a>
-          <a href="suite.html" class="hover:text-green-400 transition">The System</a>
-          <a href="suite.html#tool-autotrader" class="hover:text-green-400 transition">Automation</a>
-          <a href="results.html" class="hover:text-green-400 transition">Backtest Data</a>
-          <a href="track-record.html" class="hover:text-green-400 transition">Live Track Record</a>
-          <a href="free-indicators.html" class="hover:text-green-400 transition">Free Indicators</a>
-          <a href="nightwing.html" class="hover:text-green-400 transition">Nightwing</a>
-          <a href="raven.html" class="hover:text-green-400 transition">Raven</a>
-          <a href="memberships.html" class="hover:text-green-400 transition">Membership</a>
-          <a href="compare.html" class="hover:text-green-400 transition">Compare Plans</a>
-          <a href="schedule.html" class="hover:text-green-400 transition">Live Sessions</a>
-          <a href="knowledge.html" class="hover:text-green-400 transition">Knowledge Base</a>
-          <a href="affiliates.html" class="hover:text-green-400 transition">Prop Firm Discounts</a>
-          <a href="faq.html" class="hover:text-green-400 transition">FAQ</a>
-          <a href="contact.html" class="hover:text-green-400 transition">Contact</a>
-          <a href="disclosures.html" class="hover:text-green-400 transition">Disclosures</a>
-        </nav>
+<div><span class="text-[10px] bg-zinc-900 border border-white/10 text-zinc-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">CFTC Rule 4.41 — Hypothetical Performance Disclosure</span><p class="text-xs text-zinc-400 leading-relaxed mt-2">Hypothetical or simulated performance results have certain limitations. Unlike an actual performance record, simulated results do not represent actual trading. Also, since the trades have not been executed, the results may have under-or-over compensated for the impact, if any, of certain market factors, such as lack of liquidity. Simulated trading programs in general are also subject to the fact that they are designed with the benefit of hindsight. No representation is being made that any account will or is likely to achieve profit or losses similar to those shown.</p></div>
+<div><span class="text-[10px] bg-zinc-900 border border-white/10 text-zinc-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">Futures &amp; Forex Risk Disclosure</span><p class="text-xs text-zinc-400 leading-relaxed mt-2">Futures and forex trading contains substantial risk and is not for every investor. An investor could potentially lose all or more than the initial investment. Risk capital is money that can be lost without jeopardizing ones' financial security or life style. Only risk capital should be used for trading and only those with sufficient risk capital should consider trading. Past performance is not necessarily indicative of future results.</p></div>
+<div><span class="text-[10px] bg-zinc-900 border border-white/10 text-zinc-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">Vendor Verification Disclosure</span><p class="text-xs text-zinc-400 leading-relaxed mt-2">FSD-X is an independent software provider. Our tools generate algorithmic chart signals for educational and analytical purposes, and the optional Auto Trade feature routes those signals to your own broker through a connection you configure and control. FSD-X is not a broker, futures commission merchant, commodity trading advisor, or investment adviser. We do not manage accounts, place trades on your behalf, hold customer funds, or provide personalized investment or financial advice. Performance metrics, system evaluations, and user results posted within community channels are illustrative and educational only. You are solely responsible for every order placed in your account.</p></div>
+<div><span class="text-[10px] bg-zinc-900 border border-white/10 text-zinc-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">Trademark Notice</span><p class="text-xs text-zinc-400 leading-relaxed mt-2">NinjaTrader&reg; is a registered trademark of NinjaTrader Group, LLC. No NinjaTrader company has any affiliation with the owner, developer, or provider of the products or services described herein, or any interest, ownership or otherwise, in any such product or service, or endorses, recommends or approves any such product or service.</p></div>
+        <nav class="mt-8 pt-6 border-t border-white/5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-zinc-400"><a href="index.html" class="hover:text-green-400 transition">All products</a><a href="knightfall-nt8.html" class="hover:text-green-400 transition">Knightfall Pro · NT8</a><a href="knightfall-tradingview.html" class="hover:text-green-400 transition">Knightfall Pro · TradingView</a><a href="raven-nt8.html" class="hover:text-green-400 transition">Raven · NT8</a><a href="raven-tradingview.html" class="hover:text-green-400 transition">Raven · TradingView</a><a href="copier.html" class="hover:text-green-400 transition">Copy Trader</a><a href="nightwing.html" class="hover:text-green-400 transition">Nightwing</a><a href="free-indicators.html" class="hover:text-green-400 transition">Free Indicators</a><a href="results.html" class="hover:text-green-400 transition">Backtest Data</a><a href="track-record.html" class="hover:text-green-400 transition">Live Track Record</a><a href="start-here.html" class="hover:text-green-400 transition">Start Here</a><a href="schedule.html" class="hover:text-green-400 transition">Live Sessions</a><a href="knowledge.html" class="hover:text-green-400 transition">Knowledge Base</a><a href="affiliates.html" class="hover:text-green-400 transition">Prop Firm Discounts</a><a href="releases.html" class="hover:text-green-400 transition">Releases</a><a href="faq.html" class="hover:text-green-400 transition">FAQ</a><a href="contact.html" class="hover:text-green-400 transition">Contact</a><a href="disclosures.html" class="hover:text-green-400 transition">Disclosures &amp; Terms</a></nav>
         <div class="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-500 gap-4 text-center sm:text-left">
           <div>FSD-X · Systematic Futures Trading • NinjaTrader® Ecosystem Vendor</div>
           <div>&copy; 2026 FSD-X Trading by DJ Trades. All rights reserved.</div>
         </div>
       </div>
     </footer>
-
   </main>
 
+  <script src="checkout-gate.js?v=20261210a"></script>
+  <script src="nav-loader.js?v=20261210a"></script>
   <script>
-    function toggleMobileMenu() {
-      const sidebar = document.getElementById('sidebar-panel');
-      if (sidebar.classList.contains('-translate-x-full')) { sidebar.classList.remove('-translate-x-full'); }
-      else { sidebar.classList.add('-translate-x-full'); }
-    }
+    (function () {
+      var btns = document.querySelectorAll('.st-filter button'), cards = document.querySelectorAll('.st-card');
+      function pick(f) {
+        btns.forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-f') === f ? 'true' : 'false'); });
+        cards.forEach(function (c) { c.hidden = !(f === 'all' || c.getAttribute('data-plat') === f); });
+      }
+      btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-f')); }); });
+      var h = (location.hash || '').toLowerCase();
+      if (/ninja|nt8/.test(h)) pick('nt'); else if (/tradingview/.test(h)) pick('tv'); else if (/tools/.test(h)) pick('tools');
+      // SALE tag on a card when admin has a live sale for that product (same feed as the ticker)
+      function tag(d) {
+        var now = Date.now();
+        ((d && d.sales) || []).forEach(function (s) {
+          var e = s.expiresAt || s.endsAt; if (e && new Date(e).getTime() < now) return;
+          (s.products && s.products.length ? s.products : ['membership']).forEach(function (p) {
+            document.querySelectorAll('[data-sale-tag="' + p + '"]').forEach(function (el) { el.hidden = false; el.title = (s.label || 'Sale') + (s.code ? ' · code ' + s.code : ''); });
+          });
+        });
+      }
+      var c = null; try { c = JSON.parse(sessionStorage.getItem('fsdx_ticker') || 'null'); } catch (e) {}
+      if (c && c.d) tag(c.d);
+      else fetch('https://nexus-validator.dfuentes4211.workers.dev/api/ticker').then(function (r) { return r.ok ? r.json() : null; }).then(tag).catch(function () {});
+    })();
   </script>
-  <script src="nav-loader.js?v=20261126a"></script>
-  <script src="checkout-gate.js?v=20261126a"></script>
-
-  <script>
-    fetch('https://nexus-validator.dfuentes4211.workers.dev/api/track-record?file=track-record.json&t=' + Date.now(), { cache: 'no-store' })
-      .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
-      .catch(function(){ return fetch('track-record.json?v=' + Date.now()).then(function(r){ return r.json(); }); })
-      .then(function(d){
-        var t = d.trades || [];
-        if (!t.length) return;
-        var n = document.getElementById('tr-teaser-n');
-        var days = document.getElementById('tr-teaser-d');
-        if (n) n.textContent = t.length;
-        if (days) days.textContent = new Set(t.map(function(x){ return x.date; })).size;
-      })
-      .catch(function(){});
-  </script>
-  <script src="tv-notice.js"></script>
-  <script src="platform-pick.js?v=20261126a"></script>
 </body>
 </html>
