@@ -46,8 +46,8 @@ Worker (fsdx-nexus-cloudflare) — separate zip, deploy the worker first
 - nexus-traffic.js + index.js: the "reached pricing" count (m) is recorded for every product page, not just /memberships.
 
 NinjaTrader affiliate (Dec 10, later)
-- nt-partner-468x60.png, nt-partner-400.png — NinjaTrader's partner banners (from the affiliate portal).
-- Knightfall NT8, Raven NT8 and Copy Trader pages: "Don't have NinjaTrader 8 yet?" card with the banner under
-  What's included. Store page: "New to NinjaTrader?" strip. Affiliates page: platform partner banner above the
+- nt-partner-468x60.png — NinjaTrader's 468x60 partner banner (from the affiliate portal).
+- Knightfall NT8, Raven NT8 and Copy Trader pages: "Don't have NinjaTrader 8 yet?" card with the banner at the top
+  of the buy column, above the price box. Store page: "New to NinjaTrader?" strip. Affiliates page: platform partner banner above the
   filters. NinjaTrader hub copier requirements: "Get NinjaTrader 8" link. All use your pxf.io links,
   open in a new tab, rel="sponsored", and say "Affiliate link".
