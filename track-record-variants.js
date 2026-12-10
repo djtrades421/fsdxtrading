@@ -20,6 +20,10 @@
    ========================================================================== */
 window.TR_VARIANTS = {
   recent: 50,
+  // Risk profiles shown on the public page. "files" below still lists every
+  // record so the admin importer keeps sorting uploads. Add '250' back here
+  // (or a new profile) to publish it again.
+  public: ['400'],
   variants: [
     {
       id: 'v2',
@@ -46,8 +50,10 @@ window.TR_VARIANTS = {
     {
       id: 'v1',
       label: 'Variant 1',
-      tag: 'Stock · Older',
-      desc: 'Our earlier setup. One target, fixed stop. Still tracked every session, with the longest live history. We now run Variant 2, and the results page backtests V2.',
+      tag: 'Retired',
+      // retired: date it stopped being updated. The page shows it as retired, not "Now running".
+      retired: '2026-12-10',
+      desc: 'Retired and no longer updated. Variant 1 was always going to be phased out once Variant 2 replaced it, and it no longer meets the FSD-X standard. Its record stays here, unchanged, for transparency.',
       since: '2025-12-16',
       files: { '400': 'track-record.json', '250': 'track-record-250.json' },
       versions: [

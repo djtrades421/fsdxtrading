@@ -51,7 +51,7 @@
   "@type": "Dataset",
   "@id": "https://www.fsdxtrading.com/track-record.html#live",
   "name": "FSD-X ORB Pro — Live Signal Record",
-  "description": "Every setup FSD-X ORB Pro has signaled on MNQ, tracked as a separate record for each live variant, wins and losses, nothing removed. Each trade runs unmanaged to its variant's own exits: no breakevens, no partial exits, no manual intervention. Published on the $400 and $250 risk profiles and posted after the close.",
+  "description": "Every setup FSD-X ORB Pro has signaled on MNQ, tracked as a separate record for each live variant, wins and losses, nothing removed. Each trade runs unmanaged to its variant's own exits: no breakevens, no partial exits, no manual intervention. Published on the $400 risk profile and posted after the close.",
   "url": "https://www.fsdxtrading.com/track-record.html",
   "creator": {
     "@id": "https://www.fsdxtrading.com/#organization"
@@ -171,7 +171,7 @@
           <p class="text-zinc-400 text-sm max-w-3xl mb-5">
             Every trade <span class="text-white font-semibold">FSD-X ORB Pro</span> has taken on MNQ, tracked separately for each variant.
             Each variant runs every session, whether anyone trades it that day or not. Wins and losses, nothing removed.
-            Pick a variant and a risk profile below. Backtest stats for each variant are on the
+            Pick a variant below. Records are published at the $400 risk profile. Variant 1 is retired and no longer updated. Backtest stats are on the
             <a href="results.html" class="text-green-400 hover:underline font-semibold">research data</a> page.
             Posted after the close &mdash; a record, not a signal feed.
           </p>
@@ -241,7 +241,6 @@
             <div class="trv-risk" role="group" aria-label="Risk profile">
               <span class="trv-k">Risk</span>
               <button type="button" data-rp="400" class="rp-btn">$400</button>
-              <button type="button" data-rp="250" class="rp-btn">$250</button>
             </div>
           </div>
 
@@ -331,12 +330,13 @@
 
     // ── Variants: one record per variant, from track-record-variants.js ──
     const REG      = window.TR_VARIANTS || { variants: [] };
+    const PUBLIC   = REG.public || ['400'];   // risk profiles shown here; admin still sees every file
     const VARIANTS = (REG.variants || []).filter(v => v && v.files && v.files['400']);
     const RECENT   = REG.recent || 50;
     const CACHE    = {};
     const qs       = new URLSearchParams(location.search);
     let CUR = VARIANTS.some(v => v.id === qs.get('variant')) ? qs.get('variant') : (VARIANTS[0] && VARIANTS[0].id);
-    let RP  = qs.get('risk') === '250' ? '250' : '400';
+    let RP  = PUBLIC.indexOf(qs.get('risk')) >= 0 ? qs.get('risk') : PUBLIC[0];
 
     const money  = n => (n < 0 ? '-' : '+') + '$' + Math.abs(n).toLocaleString('en-US', {maximumFractionDigits:0});
     const money2 = n => (n < 0 ? '-' : '+') + '$' + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
@@ -423,7 +423,10 @@
       document.querySelectorAll('.rp-btn').forEach(b => {
         b.setAttribute('aria-pressed', b.dataset.rp === RP);
         b.disabled = !v.files[b.dataset.rp];
+        b.style.display = PUBLIC.indexOf(b.dataset.rp) >= 0 ? '' : 'none';
       });
+      const rg = document.querySelector('.trv-risk');
+      if (rg) rg.style.display = PUBLIC.length > 1 ? '' : 'none';
 
       // Header bits that follow the risk profile
       document.querySelectorAll('.rp-amt').forEach(e => e.textContent = '$' + rp.toLocaleString());
@@ -433,7 +436,10 @@
 
       // Now running
       document.getElementById('v-running').innerHTML =
-        `<span class="now">Now running ${_e(v.label)}${ver ? ' &middot; ' + _e(ver.label) : ''}${ver && ver.build ? ' ' + _e(ver.build) : ''}${ver && ver.updated ? ' &middot; Updated ' + fmtDate(ver.updated) : ''}</span>
+        (v.retired
+          ? `<span class="now" style="color:#a1a1aa">${_e(v.label)} &middot; Retired ${fmtDate(v.retired)} &middot; No longer updated${ver ? ' &middot; Last build ' + _e(ver.label) + (ver.build ? ' ' + _e(ver.build) : '') : ''}</span>`
+          : `<span class="now">Now running ${_e(v.label)}${ver ? ' &middot; ' + _e(ver.label) : ''}${ver && ver.build ? ' ' + _e(ver.build) : ''}${ver && ver.updated ? ' &middot; Updated ' + fmtDate(ver.updated) : ''}</span>`) +
+        `
          <span class="desc">${_e(v.desc || '')}</span>
          <span class="meta"><span>Tracking since<b>${fmtDate(v.since)}</b></span>
            <span>Data through<b>${m.last_trade_date ? fmtDate(m.last_trade_date) : '—'}</b></span>
