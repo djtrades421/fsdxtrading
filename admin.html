@@ -8219,13 +8219,18 @@
       const m = new Map(parsed.map(t => [k(t), t]));
       const all = pub.trades || [];
       const nt = all.filter(t => t.source === 'nt8');
-      let hit = 0, exact = 0;
+      // Dec 2026: identify by ENTRIES + SIZE, not exits. A strategy update (e.g. the V2 trail at 97%) moves
+      // exits on old trades, but a trade's day, side, entry price and contracts never change. Exits still
+      // count as a tie-breaker. V1 vs V2 is settled by the Trail-exit rule in trbHandle.
+      let hit = 0, size = 0, exact = 0;
       (nt.length ? nt : all).forEach(t => {
         const x = m.get(k(t)); if (!x) return;
         hit++;
-        if (Number(x.contracts) === Number(t.contracts) && Math.abs(Number(x.exit) - Number(t.exit)) < 0.01) exact++;
+        if (Number(x.contracts) !== Number(t.contracts)) return;
+        size++;
+        if (Math.abs(Number(x.exit) - Number(t.exit)) < 0.01) exact++;
       });
-      return { hit, exact, agree: hit ? exact / hit : 0 };
+      return { hit, size, exact, agree: hit ? size / hit : 0 };
     }
     function trbHint(name) {
       const n = name.toLowerCase();
@@ -8299,16 +8304,19 @@
         if (!isNT && !isTV) { bad.push(file.name); continue; }
         const f = { name: file.name, rows, isNT, slot: '', auto: false, why: '', scores: {} };
         slots.forEach(s => { f.scores[s.key] = trbScore(trbConvert(f, s, pubs[s.key]), pubs[s.key]); });
-        // A "Trail" exit only exists on runner variants, so it rules the others out.
+        // A "Trail" exit only exists on runner variants (V2), and a full-history NT export of a runner always
+        // has some — so trails mean V2, no trails mean V1. Entries alone can't tell them apart: they often
+        // take the same trades.
         const trails = isNT && rows.some(r => /trail/i.test(r['Exit name'] || ''));
-        const ok = slots.filter(s => (!trails || s.v.runner) && f.scores[s.key].exact > 0 && f.scores[s.key].agree >= 0.8);
+        const ok = slots.filter(s => (!isNT || (trails ? s.v.runner : !s.v.runner)) && f.scores[s.key].hit > 0 && f.scores[s.key].agree >= 0.8);
         const ranked = ok.sort((a, b) =>
-          (f.scores[b.key].exact - f.scores[a.key].exact) || (f.scores[b.key].agree - f.scores[a.key].agree));
+          (f.scores[b.key].agree - f.scores[a.key].agree) || (f.scores[b.key].exact - f.scores[a.key].exact) || (f.scores[b.key].hit - f.scores[a.key].hit));
         const best = ranked[0], second = ranked[1];
         const bs = best && f.scores[best.key], ss = second && f.scores[second.key];
-        if (bs && (!ss || bs.exact > ss.exact || bs.agree > ss.agree)) {
+        if (bs && (!ss || bs.agree > ss.agree || bs.exact > ss.exact || bs.hit > ss.hit)) {
           f.slot = best.key; f.auto = true;
-          f.why = bs.exact + ' of ' + bs.hit + ' published trade' + (bs.hit !== 1 ? 's' : '') + ' matched exactly';
+          f.why = bs.size + ' of ' + bs.hit + ' published trade' + (bs.hit !== 1 ? 's' : '') + ' matched (entry + size)'
+            + (bs.exact < bs.size ? ' · ' + (bs.size - bs.exact) + ' exit' + (bs.size - bs.exact !== 1 ? 's' : '') + ' differ from an older build' : '');
         } else {
           const h = trbHint(file.name);
           const hs = slots.find(s => s.v.id === h.v && s.p === h.r);
