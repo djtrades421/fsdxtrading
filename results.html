@@ -276,6 +276,7 @@
   <script>
   (function () {
     var D = window.FSDX_RESULTS_PAGE; if (!D) return;
+    var API = 'https://nexus-validator.dfuentes4211.workers.dev', LIVE = false, CUR = 'steady';
     var $ = function (id) { return document.getElementById(id); };
     var usd = function (v) { return (v < 0 ? '−$' : '$') + Math.abs(Math.round(v)).toLocaleString(); };
     var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -283,7 +284,7 @@
     var md = function (iso) { var p = iso.split('-'); return (+p[1]) + '/' + (+p[2]) + '/' + p[0]; };
 
     function render(k) {
-      var d = D[k];
+      var d = D[k]; CUR = k;
       document.querySelectorAll('.kfr-tog button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.k === k ? 'true' : 'false'); });
       $('kfr-n').textContent = d.n.toLocaleString();
       $('kfr-setup').textContent = d.name + ': V2 Runner · $' + d.risk + ' risk per full-size trade · Flag Sizing on · daily loss limit $' + d.dll + ' · after commission and slippage. Every number on this page is this one setup.';
@@ -358,14 +359,27 @@
       try { localStorage.setItem(KEY, k); } catch (err) {}
     }
 
-    $('kfr-dl').innerHTML = KEYS.map(function (k) { var d = D[k]; return '<a href="' + d.csv + '" download>' + d.name + ' · $' + d.risk + ' risk · all trades (CSV)</a>'; }).join('');
-    $('kfr-upd').textContent = D.updated;
-    $('kfr-ver').textContent = D.version ? ' · Knightfall ' + D.version : '';
-    $('kfr-now').textContent = 'Now running Knightfall MK2 ' + (D.version || '') + ' · backtest updated ' + D.updated;
+    function chrome() {
+      $('kfr-dl').innerHTML = KEYS.map(function (k) {
+        var d = D[k], href = LIVE ? API + '/api/backtest-csv?setup=' + k : d.csv;
+        return '<a href="' + href + '" download="knightfall-' + k + '.csv">' + d.name + ' · $' + d.risk + ' risk · all trades (CSV)</a>';
+      }).join('');
+      document.querySelectorAll('.kfr-tog button').forEach(function (b) { var d = D[b.dataset.k]; if (d) b.textContent = d.name + ' · $' + d.risk + ' risk'; });
+      $('kfr-upd').textContent = D.updated;
+      $('kfr-ver').textContent = D.version ? ' · Knightfall ' + D.version : '';
+      $('kfr-now').textContent = 'Now running Knightfall MK2 ' + (D.version || '') + ' · backtest updated ' + D.updated;
+    }
     document.querySelectorAll('.kfr-tog button').forEach(function (b) { b.addEventListener('click', function () { render(b.dataset.k); }); });
     var q = (new URLSearchParams(location.search)).get('setup'), saved = '';
     try { saved = localStorage.getItem(KEY) || ''; } catch (err) {}
+    chrome();
     render(KEYS.indexOf(q) >= 0 ? q : KEYS.indexOf(saved) >= 0 ? saved : 'steady');
+
+    // Published from Admin → Track Record → Backtest Results. The inline data above is the fallback.
+    fetch(API + '/api/backtest-results', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (P) {
+      if (!P || !KEYS.every(function (k) { return P[k] && P[k].n && P[k].months && P[k].curve; })) return;
+      D = P; LIVE = true; chrome(); render(CUR);
+    }).catch(function () {});
   })();
   </script>
 </body>
