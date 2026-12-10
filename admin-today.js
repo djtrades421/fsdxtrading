@@ -49,6 +49,7 @@
 
   var META = {
     member_joined:   { l: 'New member',          i: '+', c: 'new',  g: 'members' },
+    member_returned: { l: 'Returning member',    i: '↺', c: 'new',  g: 'members' },
     trial_started:   { l: 'Trial started',       i: '+', c: 'new',  g: 'members' },
     trial_ending:    { l: 'Trial ending soon',   i: '⏳', c: 'can', g: 'members' },
     payment:         { l: 'Payment',             i: '$', c: 'pay',  g: 'money' },

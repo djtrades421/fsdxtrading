@@ -580,7 +580,7 @@
 
   /* ── Side panel ──────────────────────────────────────────────────────── */
   var EVLABEL = {
-    member_joined: 'Joined', trial_started: 'Trial started', trial_ending: 'Trial ending soon', payment: 'Payment',
+    member_joined: 'Joined', member_returned: 'Rejoined', trial_started: 'Trial started', trial_ending: 'Trial ending soon', payment: 'Payment',
     payment_failed: 'Payment failed', past_due: 'Past due', cancel_scheduled: 'Cancel scheduled', cancel_reverted: 'Cancel reversed',
     access_lost: 'Membership ended', refund: 'Refund', dispute: 'Dispute', nt_task: 'NinjaTrader task', nt_download: 'Downloaded NT',
     task_overdue: 'Task overdue',
