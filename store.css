@@ -100,7 +100,11 @@
 .fx-sec + section,.fx-top + section{border-top:0}
 
 /* store homepage */
-.st-hero{padding:48px 0 12px}
+.st-hero{position:relative;overflow:hidden;padding:72px 0 20px;text-align:center;background:radial-gradient(60% 80% at 50% 0,rgba(251,146,60,.09),transparent 70%)}
+.st-hero:after{content:"";position:absolute;left:50%;top:-180px;width:720px;height:420px;transform:translateX(-50%);pointer-events:none;background:radial-gradient(closest-side,rgba(255,107,31,.13),transparent)}
+.st-hero > *{position:relative;z-index:1}
+.st-hero .fx-h1,.st-hero .fx-lead{margin-left:auto;margin-right:auto}
+.st-hero .st-filter{justify-content:center}
 .st-filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .st-filter button{font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#d4d4d8}
 .st-filter button:hover{border-color:rgba(255,255,255,.3);color:#fff}
