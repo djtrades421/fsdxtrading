@@ -37,9 +37,12 @@
     .st-live-r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
     .st-live-when{font-size:12px;font-weight:700;color:#d4d4d8;white-space:nowrap}
     .st-live-btn{padding:10px 16px;border-radius:12px;background:#ef4444;color:#fff;font-weight:800;font-size:13.5px;white-space:nowrap}
-    .st-live:hover .st-live-btn{background:#f87171}
+    .st-live-btn{text-decoration:none;transition:background .15s}.st-live-btn:hover{background:#f87171}
+    .st-live-sub{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#a1a1aa;text-decoration:none;white-space:nowrap}
+    .st-live-sub svg{width:13px;height:13px;fill:#f87171}
+    .st-live-sub:hover{color:#fff}
     .st-live-cap{margin:-12px 0 22px;font-size:11px;color:#71717a;text-align:left}
-    @media (max-width:720px){.st-live{flex-wrap:wrap}.st-live-ic{width:44px;height:44px}.st-live-tx{flex-basis:calc(100% - 62px)}.st-live-r{width:100%;align-items:stretch}.st-live-when{text-align:center}.st-live-btn{text-align:center}.st-live-k{align-items:flex-start}.st-live-dot{margin-top:3px;flex:none}}
+    @media (max-width:720px){.st-live{flex-wrap:wrap}.st-live-ic{width:44px;height:44px}.st-live-tx{flex-basis:calc(100% - 62px)}.st-live-r{width:100%;align-items:stretch}.st-live-when{text-align:center}.st-live-btn{text-align:center}.st-live-sub{justify-content:center}.st-live-k{align-items:flex-start}.st-live-dot{margin-top:3px;flex:none}}
   </style>
 </head>
 
@@ -73,7 +76,7 @@
       <section class="st-grid-sec">
         <div class="fx-wrap">
           <!-- Free YouTube live band: Tue/Thu. Status line updates from Central time below. -->
-          <a href="https://www.youtube.com/@FSD-XTrading/live" target="_blank" rel="noopener noreferrer" class="st-live" id="st-live">
+          <div class="st-live" id="st-live">
             <span class="st-live-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
             <span class="st-live-tx">
               <span class="st-live-k"><span class="st-live-dot"></span><span id="st-live-k">Free live stream &middot; Tuesdays &amp; Thursdays</span></span>
@@ -82,9 +85,10 @@
             </span>
             <span class="st-live-r">
               <span class="st-live-when" id="st-live-when">Next stream: Tue &middot; 8:00 AM CT</span>
-              <span class="st-live-btn">Watch on YouTube &rarr;</span>
+              <a href="https://www.youtube.com/@FSD-XTrading/live" target="_blank" rel="noopener noreferrer" class="st-live-btn">Watch on YouTube &rarr;</a>
+              <a href="https://www.youtube.com/@FSD-XTrading?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="st-live-sub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>Subscribe &amp; turn on notifications</a>
             </span>
-          </a>
+          </div>
           <p class="st-live-cap">Educational only. Trades shown live are hypothetical and shouldn&rsquo;t be expected to be replicated in a live account. Members get the room every weekday on Discord. <a href="schedule.html" style="color:#a1a1aa;text-decoration:underline">Full schedule</a></p>
           <div class="st-grid">
             <a href="knightfall-nt8.html" class="st-card flag" data-plat="nt">
