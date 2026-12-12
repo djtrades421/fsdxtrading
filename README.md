@@ -1,3 +1,24 @@
+# Preset pages (Knightfall v1.4.19, Dec 2026) — the results page now
+
+results.html is a hub of Knightfall presets. Each preset has its own page (preset-<id>.html).
+
+## Refresh
+
+1. In NinjaTrader, Strategy Analyzer → KnightfallORB → **Preset File** = the preset, Preset Sets Risk on,
+   commission on, slippage 1, full history. Trades tab → right-click → Export.
+2. Save it as `presets-src/<id>.csv` (names are in `presets-src/presets.json`).
+3. From the site root: `python3 presets-src/build_presets.py`
+   Writes results.html, preset-<id>.html, preset-<id>.csv (public downloads) and presets-data.js
+   (cards on results.html and the members presets.html page).
+4. Update `updated` in presets.json first. Refresh monthly.
+
+New preset = a new .kfpreset in `presets/`, an entry in presets.json (with its walk-forward numbers) and an entry in
+the PRESETS list in presets.html. `presets-src/results-original.html` is the old single-setup page; the builder takes its
+styles, nav, footer and month/year/curve renderer from it. Don't delete it.
+
+build_kf.py no longer patches results.html (the gen-block markers are gone). If you still run it for kf-data.js or the
+homepage equity-curve-r.png, pass `--page presets-src/results-original.html`.
+
 # Results data (NinjaTrader)
 
 Knightfall backtest figures come from NinjaTrader 8. One export per variant drives everything.

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-fx="a">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Knightfall 150K preset — backtest | FSD-X</title>
+  <meta name="description" content="Knightfall 150K preset backtest on MNQ, NinjaTrader 8, Jun 26, 2019 to Dec 10, 2026, net of commission and slippage: 1,181 trades, 60% win rate, profit factor 1.58. Hypothetical results." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Knightfall 150K preset — backtest | FSD-X" />
+  <meta property="og:description" content="Knightfall 150K preset backtest on MNQ, NinjaTrader 8, Jun 26, 2019 to Dec 10, 2026, net of commission and slippage: 1,181 trades, 60% win rate, profit factor 1.58. Hypothetical results." />
+  <meta property="og:image" content="https://www.fsdxtrading.com/og-image-v3.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="tailwind.css">
+  <script src="fsdx-theme.js?v=20260830"></script>
+  <style>
+    body { background-color: #000; }
+    /* ── Knightfall results (kfr-) · Dec 2026 layout. One setup at a time; every number from that setup's NT export. ── */
+    .kfr { --ki:#FFFFFF; --ks:#A2AEBF; --km:#7D8B9E; --kl:#61707F; --kline:rgba(255,255,255,.1); --kcard:rgba(8,13,20,.84);
+           --ka:#FF6B1F; --kp:#34D399; --kn:#F87171; color:var(--ki); font-variant-numeric:tabular-nums; }
+    .kfr a { color:#4ade80; }
+    .kfr-wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+    .kfr-sec { padding:52px 0; border-bottom:1px solid var(--kline); }
+    .kfr-eb { font-size:11px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--ka); }
+    .kfr h1 { margin:14px 0 0; font-size:clamp(32px,5vw,50px); line-height:1.06; font-weight:900; letter-spacing:-.02em; }
+    .kfr h1 em { font-style:normal; color:var(--ka); }
+    .kfr h2 { margin:0; font-size:clamp(22px,3vw,28px); font-weight:800; line-height:1.2; }
+    .kfr-num { font-size:14px; font-weight:800; color:var(--ka); margin-right:12px; }
+    .kfr-lead { margin:14px 0 0; font-size:16px; line-height:1.65; color:var(--ks); max-width:760px; }
+    .kfr-small { font-size:12.5px; line-height:1.6; color:var(--km); }
+    .kfr-card { background:var(--kcard); border:1px solid var(--kline); border-radius:14px; }
+    .kfr-tog { display:inline-flex; border:1px solid var(--kline); border-radius:999px; padding:4px; margin-top:26px; background:rgba(255,255,255,.03); }
+    .kfr-tog button { border:0; background:none; color:var(--ks); font:700 13px Inter,system-ui,sans-serif; padding:9px 16px; border-radius:999px; cursor:pointer; }
+    .kfr-tog button[aria-selected="true"] { background:var(--ka); color:#fff; }
+    .kfr-togsub { font-size:12.5px; color:var(--km); margin-top:8px; }
+    .kfr-facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:22px; }
+    .kfr-fact { padding:18px 20px; }
+    .kfr-fact .k { font-size:10.5px; color:var(--kl); text-transform:uppercase; letter-spacing:.16em; font-weight:800; }
+    .kfr-fact .v { font-size:30px; font-weight:900; margin-top:6px; }
+    .kfr-fact .s { font-size:12.5px; color:var(--km); margin-top:4px; }
+    .kfr-gridwrap { display:grid; grid-template-columns:1fr 300px; gap:18px; margin-top:24px; }
+    .kfr-mg { padding:18px; overflow-x:auto; }
+    .kfr-mg table { border-collapse:separate; border-spacing:4px; width:100%; min-width:620px; table-layout:fixed; }
+    .kfr-mg th:first-child { width:46px; } .kfr-mg th:last-child { width:72px; }
+    .kfr-mg th { font-size:10.5px; color:var(--kl); font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:2px; }
+    .kfr-mg td.y { font-size:13px; font-weight:800; color:var(--ks); padding-right:6px; white-space:nowrap; }
+    .kfr-mg td.c { height:46px; border-radius:7px; text-align:center; font-size:12px; font-weight:800; cursor:default; }
+    .kfr-mg td.c small { display:block; font-size:10px; font-weight:600; opacity:.8; margin-top:1px; }
+    .kfr-mg td.e { background:rgba(255,255,255,.025); }
+    .kfr-mg td.c.pre { background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 6px,transparent 6px 12px); opacity:.6; }
+    .kfr-mg td.c.e { color:var(--kl); font-weight:700; font-size:11px; }
+    .kfr-mg td.c.st { box-shadow:inset 3px 0 0 var(--ka); }
+    .kfr-mg td.c.p { background:transparent; border:1px dashed rgba(255,255,255,.22); color:var(--km); font-weight:700; }
+    .kfr-mg td.tot { font-size:12.5px; font-weight:800; text-align:right; padding-left:8px; white-space:nowrap; }
+    .kfr-legend { display:flex; gap:14px; align-items:center; margin-top:12px; font-size:12px; color:var(--km); flex-wrap:wrap; }
+    .kfr-legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-2px; }
+    .kfr-side { padding:20px; display:flex; flex-direction:column; gap:14px; }
+    .kfr-stat b { display:block; font-size:24px; font-weight:900; }
+    .kfr-stat span { font-size:12.5px; color:var(--km); line-height:1.5; }
+    .kfr-callout { border-left:3px solid var(--ka); padding:12px 16px; background:rgba(255,107,31,.06); border-radius:0 10px 10px 0; margin-top:22px; font-size:14.5px; line-height:1.6; color:var(--ks); }
+    .kfr-callout b { color:#fff; }
+    .kfr-yt { width:100%; border-collapse:collapse; font-size:14px; }
+    .kfr-yt th { font-size:10.5px; color:var(--kl); text-transform:uppercase; letter-spacing:.14em; font-weight:800; text-align:right; padding:12px 14px; border-bottom:1px solid var(--kline); white-space:nowrap; }
+    .kfr-yt th:first-child, .kfr-yt td:first-child { text-align:left; }
+    .kfr-yt td { text-align:right; padding:13px 14px; border-bottom:1px solid rgba(255,255,255,.06); white-space:nowrap; }
+    .kfr-yt tr.tot td { font-weight:900; border-top:1px solid var(--kline); background:rgba(255,255,255,.03); }
+    .kfr-yt .p { color:var(--kp); } .kfr-yt .n { color:var(--kn); } .kfr-yt .m { color:var(--km); font-size:12px; }
+    .kfr-pill { display:inline-block; font-size:11px; font-weight:800; padding:2px 7px; border-radius:5px; margin-left:4px; }
+    .kfr-pill.g { background:rgba(52,211,153,.12); color:var(--kp); } .kfr-pill.r { background:rgba(248,113,113,.12); color:var(--kn); }
+    .kfr-eq { padding:22px; margin-top:22px; }
+    .kfr-eq svg { width:100%; height:auto; display:block; }
+    .kfr-eq-top { display:flex; justify-content:space-between; align-items:baseline; font-size:15px; }
+    .kfr-eq-net { font-size:22px; color:var(--kp); }
+    .kfr-dl { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .kfr-dl a { display:inline-block; padding:10px 14px; border:1px solid var(--kline); border-radius:10px; font-size:13.5px; font-weight:700; text-decoration:none; background:rgba(255,255,255,.03); }
+    .kfr-dl a:hover { border-color:rgba(74,222,128,.5); }
+    .kfr-disc { padding:36px 24px 56px; font-size:12px; line-height:1.7; color:var(--kl); }
+    .kfr noscript table, .kfr noscript td, .kfr noscript th { border:1px solid var(--kline); padding:6px 10px; font-size:13px; }
+    @media (max-width:900px) { .kfr-gridwrap { grid-template-columns:1fr; } }
+    @media (max-width:820px) { .kfr-facts { grid-template-columns:repeat(2,minmax(0,1fr)); } .kfr-wrap { padding:0 16px; } .kfr-fact .v { font-size:24px; } }
+      .kfr-net-badge { display:inline-block; margin-top:14px; padding:8px 13px; border-radius:10px; border:1px solid rgba(52,211,153,.35); background:rgba(52,211,153,.07); color:#c9f3e2; font-size:13px; font-weight:600; }
+  </style>
+  <link rel="canonical" href="https://www.fsdxtrading.com/preset-150k.html" />
+  <meta property="og:url" content="https://www.fsdxtrading.com/preset-150k.html" />
+  <script src="analytics.js"></script>
+
+  <style>
+    .kfr-hero{display:grid;grid-template-columns:1fr;gap:20px;align-items:start;margin-bottom:18px}
+    @media (min-width:1024px){.kfr-hero{grid-template-columns:minmax(0,1fr) 300px;gap:28px}}
+    .pz-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-top:26px}
+    .pz-card{display:flex;flex-direction:column;gap:10px;padding:20px;text-decoration:none;color:inherit;transition:border-color .15s}
+    .pz-card:hover{border-color:rgba(255,107,31,.6)}
+    .pz-card.feat{border-color:rgba(255,107,31,.45)}
+    .pz-tag{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--kl);font-weight:800}
+    .pz-name{font-size:20px;font-weight:900;color:#fff}
+    .pz-job{color:var(--ks);font-size:13.5px;line-height:1.55}
+    .pz-pills{display:flex;flex-wrap:wrap;gap:6px}
+    .pz-pill{font-size:11px;font-weight:800;color:#e4e4e7;border:1px solid var(--kline);border-radius:999px;padding:3px 9px}
+    .pz-pill.o{color:var(--ka);border-color:rgba(255,107,31,.4)}
+    .pz-st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border-top:1px solid var(--kline);padding-top:12px;margin-top:auto}
+    .pz-st div{font-size:10px;color:var(--kl);text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+    .pz-st b{display:block;color:#fff;font-size:15px;letter-spacing:0;text-transform:none;margin-top:3px}
+    .pz-go{font-size:13px;font-weight:800;color:var(--ka)}
+    .pz-ways{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:22px}
+    .pz-way{padding:18px}
+    .pz-way b{display:block;color:#fff;font-size:15px;margin-bottom:6px}
+    .pz-way span{color:var(--ks);font-size:13px;line-height:1.55}
+    .pz-tbl{width:100%;border-collapse:collapse;font-size:14px}
+    .pz-tbl th{font-size:10.5px;color:var(--kl);text-transform:uppercase;letter-spacing:.14em;font-weight:800;text-align:left;padding:12px 14px;border-bottom:1px solid var(--kline)}
+    .pz-tbl td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .pz-tbl td.o{color:var(--ka);font-weight:800}
+    .pz-btn{display:inline-block;padding:12px 18px;border-radius:12px;font-weight:900;font-size:14px;text-decoration:none}
+    .pz-btn.a{background:var(--ka);color:#000 !important}
+    .pz-btn.b{border:1px solid var(--kline);color:#fff !important}
+    .pz-back{font-size:13px;font-weight:700;color:var(--km) !important;text-decoration:none}
+  </style>
+</head>
+<body class="text-white bg-black min-h-screen flex flex-col md:flex-row overflow-x-hidden antialiased">
+
+  <header class="md:hidden w-full bg-zinc-950 border-b border-white/10 p-4 sticky top-0 z-50 flex items-center justify-between">
+    <div class="text-2xl font-black tracking-wider text-green-400">FSD-X</div>
+    <button onclick="toggleMobileMenu()" class="border border-white/10 bg-zinc-900 px-3 py-1.5 rounded text-xs tracking-wider hover:bg-zinc-800 transition">// MENU</button>
+  </header>
+
+  <aside id="sidebar-panel" class="w-64 fixed inset-y-0 left-0 bg-zinc-950 border-r border-white/10 flex flex-col justify-between p-6 z-50 overflow-y-auto transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+    <div id="nav-content" class="flex flex-col justify-between h-full"></div>
+  </aside>
+
+  <main class="flex-1 md:pl-64 w-full flex flex-col justify-between min-h-screen h-auto">
+    <div class="w-full flex-1">
+      <div class="kfr">
+
+      <section class="kfr-sec" style="padding-top:56px">
+        <div class="kfr-wrap">
+          <a class="pz-back" href="results.html">&larr; All presets</a>
+          <div class="kfr-hero" style="margin-top:14px">
+          <div>
+          <div class="kfr-eb">Knightfall preset · MNQ · 5-min · NY open ORB · NinjaTrader 8 backtest</div>
+          <h1>150K.<br><em>Sized for 150K accounts.</em></h1>
+          <p class="kfr-lead">150K eval or funded accounts with a larger drawdown limit.</p>
+          <p class="kfr-small" style="margin:10px 0 0;color:var(--kp);font-weight:600">Knightfall v1.4.19 · backtest updated Dec 12, 2026 · <span id="kfr-n">—</span> trades</p>
+          <div class="kfr-net-badge">Every figure is net of commission ($1.90 per contract, round trip) and 1 tick of slippage on every fill.</div>
+          <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a class="pz-btn a" href="presets.html">Members: download this preset</a><a class="pz-btn b" href="#data">Download the trades (CSV)</a></div>
+          </div>
+          <aside class="kfr-card" style="padding:18px 20px">
+            <div style="color:var(--kp);text-transform:uppercase;letter-spacing:.2em;font-size:10px;font-weight:700;margin-bottom:10px">// Settings that differ from V2 Runner</div>
+            <table class="pz-tbl" style="font-size:13px"><tr><th></th><th>V2</th><th>This</th></tr><tr><td>Risk profile</td><td>$400</td><td class="o">$800</td></tr><tr><td>Daily loss limit</td><td>$700</td><td class="o">$1,400</td></tr></table>
+            <p style="color:var(--km);font-size:11.5px;line-height:1.6;margin:10px 0 0">Everything else is the V2 Runner engine: same grading, stops, targets and trail.</p>
+          </aside>
+          </div>
+          <div class="kfr-facts">
+            <div class="kfr-card kfr-fact"><div class="k">Win rate</div><div class="v" style="color:var(--kp)" id="kfr-win"></div><div class="s" id="kfr-win-s"></div></div>
+            <div class="kfr-card kfr-fact"><div class="k">Trades</div><div class="v" id="kfr-pw"></div><div class="s" id="kfr-pw-s"></div></div>
+            <div class="kfr-card kfr-fact"><div class="k">Green months</div><div class="v" id="kfr-gm"></div><div class="s" id="kfr-gm-s"></div></div>
+            <div class="kfr-card kfr-fact"><div class="k">Net · max drawdown</div><div class="v" id="kfr-net"></div><div class="s" id="kfr-net-s"></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="kfr-sec" id="months">
+        <div class="kfr-wrap">
+          <h2><span class="kfr-num">01</span>Month by month</h2>
+          <p class="kfr-lead">Each square is one month. Green made money, red lost money. The number is that month's win rate.</p>
+          <div class="kfr-gridwrap">
+            <div class="kfr-card kfr-mg"><table id="kfr-grid"></table>
+              <div class="kfr-legend"><span><i style="background:rgba(52,211,153,.55)"></i>Green month</span><span><i style="background:rgba(248,113,113,.55)"></i>Red month</span><span><i style="background:repeating-linear-gradient(135deg,rgba(255,255,255,.25) 0 3px,transparent 3px 6px)"></i>Before the backtest starts</span><span>Darker = bigger month · hover for the dollars</span></div>
+            </div>
+            <div class="kfr-card kfr-side" id="kfr-side"></div>
+          </div>
+          <div class="kfr-callout" id="kfr-call"></div>
+        </div>
+      </section>
+
+      <section class="kfr-sec" id="years">
+        <div class="kfr-wrap">
+          <h2><span class="kfr-num">02</span>Year by year</h2>
+          <p class="kfr-lead">Every year's own win rate, profit factor and worst drawdown. Same rules every year.</p>
+          <div class="kfr-card" style="margin-top:22px;overflow-x:auto"><table class="kfr-yt" id="kfr-years"></table></div>
+          <p class="kfr-small" style="margin-top:10px" id="kfr-years-note"></p>
+        </div>
+      </section>
+
+      <section class="kfr-sec" id="curve">
+        <div class="kfr-wrap">
+          <h2><span class="kfr-num">03</span>The whole run</h2>
+          <div class="kfr-card kfr-eq"><div class="kfr-eq-top"><b>Cumulative net profit <span class="kfr-small" style="font-weight:500">· after commission and slippage</span></b><b class="kfr-eq-net" id="kfr-eq-net"></b></div><svg id="kfr-eq" viewBox="0 0 960 300" role="img" aria-label="Cumulative net profit"></svg></div>
+          <div class="kfr-callout"><b>Run it yourself.</b> In NinjaTrader&nbsp;8, open the Strategy Analyzer, pick KnightfallORB and set <b>Preset File</b> to 150K. You get this same backtest. Change a setting and the numbers change with it.</div>
+        </div>
+      </section>
+
+
+      <section class="kfr-sec" id="tested">
+        <div class="kfr-wrap">
+          <h2><span class="kfr-num">04</span>Tested on data it never saw</h2>
+          <p class="kfr-lead">Before a preset makes the list, we test it two ways on out-of-sample data: periods the settings were never tuned on.</p>
+          <div class="kfr-facts" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+            <div class="kfr-card kfr-fact"><div class="k">Rolling walk-forward</div><div class="v">11 of 11</div><div class="s">6-month unseen windows positive, May 2021 to Dec 2026 (2 years in, 6 months out, rolled forward). Unseen total $127,234 · max drawdown −$4,619 · PF 1.58.</div></div>
+            <div class="kfr-card kfr-fact"><div class="k">70 / 30 split</div><div class="v">$24,005<span style="font-size:14px;color:var(--km)"> / yr</span></div><div class="s">Unseen last 30% (Aug 2024 to Dec 2026): PF 1.62, max drawdown −$4,197. First 70%: $17,924 / yr, PF 1.56, max drawdown −$4,619.</div></div>
+            <div class="kfr-card kfr-fact"><div class="k">Other splits</div><div class="v">6 of 6</div><div class="s">Profitable in the unseen part of every split we ran: 60/40, 65/35, 70/30, 75/25, 80/20, and reversed (newest data in, oldest data out).</div></div>
+          </div>
+          <p class="kfr-small" style="margin-top:12px">Out-of-sample tests run on our research engine, which matches NinjaTrader's Strategy Analyzer on this preset within 0.4% of net profit. Out-of-sample testing lowers the risk of curve fitting; it does not remove it. The presets were chosen with the full history in view.</p>
+        </div>
+      </section>
+
+      <section class="kfr-sec" id="data">
+        <div class="kfr-wrap">
+          <h2>Check the numbers yourself</h2>
+          <p class="kfr-lead">Every trade from this preset, exported straight from NinjaTrader's Strategy Analyzer. Load the file into the <a href="converter.html">Trade Importer</a> or any spreadsheet, or run the same backtest yourself: Strategy Analyzer &rarr; KnightfallORB &rarr; Preset File &rarr; 150K.</p>
+          <div class="kfr-dl"><a href="preset-150k.csv" download>150K · all trades (CSV)</a></div>
+          <p class="kfr-small" style="margin-top:14px">The <a href="track-record.html">live track record</a> follows the All-Around preset only. Other presets take mostly the same trades at different sizes, so their results differ. Updated Dec 12, 2026 · Knightfall v1.4.19.</p>
+        </div>
+      </section>
+
+      <div class="kfr-wrap kfr-disc" id="kfr-disc"></div>
+      </div>
+    </div>
+      <section class="py-12 px-6 md:px-12 border-t border-white/10 bg-gradient-to-b from-zinc-950/40 to-black">
+        <div class="max-w-3xl mx-auto text-center">
+          <h2 class="text-2xl md:text-3xl font-black text-white leading-tight">Pick a preset. Load it in one click.</h2>
+          <p class="text-zinc-400 text-sm mt-3 leading-relaxed max-w-xl mx-auto">Knightfall on NinjaTrader&nbsp;8 comes with every preset. Run one as is, change it, or build your own.</p>
+          <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
+            <a href="knightfall-nt8.html" class="bg-green-500 hover:bg-green-400 transition text-black font-extrabold px-8 py-4 rounded-2xl shadow-lg shadow-green-500/10">See Knightfall for NinjaTrader 8 &rarr;</a>
+            <a href="presets.html" class="border border-white/20 hover:bg-white/10 transition px-6 py-4 rounded-2xl font-medium text-white">Members: download presets</a>
+          </div>
+          <p class="text-[11px] text-zinc-400 mt-5 max-w-xl mx-auto leading-relaxed">Trading futures involves substantial risk of loss and is not suitable for every investor. Past performance is not necessarily indicative of future results.</p>
+        </div>
+      </section>
+    <footer class="bg-zinc-950 border-t border-white/10 px-6 md:px-12 py-12 w-full mt-auto">
+      <div class="max-w-5xl mx-auto space-y-6">
+        <div>
+          <span class="text-[10px] bg-zinc-900 border border-white/10 text-zinc-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">CFTC Rule 4.41 — Hypothetical Performance Disclosure</span>
+          <p class="text-xs text-zinc-400 leading-relaxed mt-2">Hypothetical or simulated performance results have certain limitations. Unlike an actual performance record, simulated results do not represent actual trading. Also, since the trades have not been executed, the results may have under-or-over compensated for the impact, if any, of certain market factors, such as lack of liquidity. Simulated trading programs in general are also subject to the fact that they are designed with the benefit of hindsight. No representation is being made that any account will or is likely to achieve profit or losses similar to those shown.</p>
+        </div>
+        <div>
+          <span class="text-[10px] bg-zinc-900 border border-white/10 text-zinc-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">Futures & Forex Risk Disclosure</span>
+          <p class="text-xs text-zinc-400 leading-relaxed mt-2">Futures and forex trading contains substantial risk and is not for every investor. An investor could potentially lose all or more than the initial investment. Risk capital is money that can be lost without jeopardizing ones' financial security or life style. Only risk capital should be used for trading and only those with sufficient risk capital should consider trading. Past performance is not necessarily indicative of future results.</p>
+        </div>
+        <div>
+          <span class="text-[10px] bg-zinc-900 border border-white/10 text-zinc-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">Vendor Verification Disclosure</span>
+          <p class="text-xs text-zinc-400 leading-relaxed mt-2">FSD-X is an independent software provider. Our tools generate algorithmic chart signals for educational and analytical purposes, and the optional Auto Trade feature routes those signals to your own broker through a third-party automation service that you configure and control. FSD-X is not a broker, futures commission merchant, commodity trading advisor, or investment adviser. We do not manage accounts, place trades on your behalf, hold customer funds, or provide personalized investment or financial advice. Performance metrics, system evaluations, and user results posted within community channels are illustrative and educational only. You are solely responsible for every order placed in your account.</p>
+        </div>
+        <nav class="mt-8 pt-6 border-t border-white/5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-zinc-400">
+          <a href="index.html" class="hover:text-green-400 transition">Home</a>
+          <a href="suite.html" class="hover:text-green-400 transition">The System</a>
+          <a href="suite.html#tool-autotrader" class="hover:text-green-400 transition">Automation</a>
+          <a href="results.html" class="hover:text-green-400 transition">Backtest Data</a>
+          <a href="memberships.html" class="hover:text-green-400 transition">Membership</a>
+          <a href="schedule.html" class="hover:text-green-400 transition">Live Sessions</a>
+          <a href="knowledge.html" class="hover:text-green-400 transition">Knowledge Base</a>
+          <a href="affiliates.html" class="hover:text-green-400 transition">Prop Firm Discounts</a>
+          <a href="faq.html" class="hover:text-green-400 transition">FAQ</a>
+          <a href="contact.html" class="hover:text-green-400 transition">Contact</a>
+          <a href="disclosures.html" class="hover:text-green-400 transition">Disclosures</a>
+        </nav>
+
+        <div class="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-500 gap-4 text-center sm:text-left">
+          <div>FSD-X · Systematic Futures Trading • NinjaTrader® Ecosystem Vendor</div>
+          <div>&copy; 2026 FSD-X Trading. All rights reserved.</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <script>
+    function toggleMobileMenu() { document.getElementById('sidebar-panel').classList.toggle('-translate-x-full'); }
+  </script>
+  <script src="nav-loader.js?v=20261126a"></script>
+  <script>
+  (function () {
+    var D = { p: {"n":1181,"win":59.9,"pf":1.58,"net":150107,"dd":-4620,"perweek":3.0,"permonth":13.2,"first":"Jun 26, 2019","last":"Dec 10, 2026","start":"2019-06-26","end":"2026-12-10","green":68,"red":19,"fullmonths":87,"months":[{"m":"2019-06","n":1,"net":114,"win":100},{"m":"2019-08","n":4,"net":-1733,"win":25},{"m":"2019-09","n":2,"net":-97,"win":50},{"m":"2019-10","n":1,"net":376,"win":100},{"m":"2020-01","n":4,"net":1141,"win":75},{"m":"2020-02","n":4,"net":1654,"win":75},{"m":"2020-03","n":18,"net":-442,"win":50},{"m":"2020-04","n":13,"net":5876,"win":77},{"m":"2020-05","n":14,"net":-738,"win":57},{"m":"2020-06","n":9,"net":2777,"win":89},{"m":"2020-07","n":17,"net":-1068,"win":53},{"m":"2020-08","n":12,"net":1665,"win":50},{"m":"2020-09","n":10,"net":-529,"win":50},{"m":"2020-10","n":11,"net":2258,"win":45},{"m":"2020-11","n":13,"net":1669,"win":62},{"m":"2020-12","n":13,"net":1390,"win":69},{"m":"2021-01","n":11,"net":2996,"win":73},{"m":"2021-02","n":10,"net":2039,"win":70},{"m":"2021-03","n":18,"net":1794,"win":56},{"m":"2021-04","n":15,"net":1983,"win":67},{"m":"2021-05","n":6,"net":-1501,"win":33},{"m":"2021-06","n":10,"net":2606,"win":80},{"m":"2021-07","n":16,"net":2197,"win":56},{"m":"2021-08","n":9,"net":1425,"win":56},{"m":"2021-09","n":7,"net":1342,"win":71},{"m":"2021-10","n":16,"net":4137,"win":62},{"m":"2021-11","n":18,"net":1938,"win":61},{"m":"2021-12","n":10,"net":1067,"win":50},{"m":"2022-01","n":17,"net":3123,"win":76},{"m":"2022-02","n":16,"net":-36,"win":56},{"m":"2022-03","n":16,"net":-59,"win":56},{"m":"2022-04","n":17,"net":2196,"win":59},{"m":"2022-05","n":17,"net":200,"win":53},{"m":"2022-06","n":12,"net":1601,"win":58},{"m":"2022-07","n":13,"net":4051,"win":69},{"m":"2022-08","n":19,"net":2301,"win":74},{"m":"2022-09","n":20,"net":4011,"win":60},{"m":"2022-10","n":15,"net":1398,"win":60},{"m":"2022-11","n":13,"net":-1998,"win":46},{"m":"2022-12","n":11,"net":1536,"win":64},{"m":"2023-01","n":19,"net":3961,"win":58},{"m":"2023-02","n":13,"net":5641,"win":69},{"m":"2023-03","n":14,"net":-12,"win":50},{"m":"2023-04","n":14,"net":-940,"win":43},{"m":"2023-05","n":15,"net":5443,"win":53},{"m":"2023-06","n":18,"net":2120,"win":61},{"m":"2023-07","n":16,"net":1693,"win":62},{"m":"2023-08","n":15,"net":1778,"win":53},{"m":"2023-09","n":11,"net":-242,"win":45},{"m":"2023-10","n":13,"net":2230,"win":54},{"m":"2023-11","n":10,"net":1872,"win":60},{"m":"2023-12","n":18,"net":2664,"win":78},{"m":"2024-01","n":15,"net":1489,"win":60},{"m":"2024-02","n":16,"net":42,"win":44},{"m":"2024-03","n":16,"net":447,"win":62},{"m":"2024-04","n":7,"net":4601,"win":86},{"m":"2024-05","n":12,"net":-974,"win":50},{"m":"2024-06","n":15,"net":3750,"win":73},{"m":"2024-07","n":17,"net":5680,"win":71},{"m":"2024-08","n":21,"net":-1072,"win":43},{"m":"2024-09","n":16,"net":689,"win":69},{"m":"2024-10","n":22,"net":1521,"win":59},{"m":"2024-11","n":11,"net":5138,"win":73},{"m":"2024-12","n":17,"net":4250,"win":65},{"m":"2025-01","n":12,"net":-1618,"win":50},{"m":"2025-02","n":12,"net":1186,"win":58},{"m":"2025-03","n":14,"net":4404,"win":71},{"m":"2025-04","n":21,"net":4660,"win":67},{"m":"2025-05","n":27,"net":3905,"win":70},{"m":"2025-06","n":21,"net":1688,"win":62},{"m":"2025-07","n":18,"net":1850,"win":50},{"m":"2025-08","n":15,"net":3100,"win":67},{"m":"2025-09","n":15,"net":1258,"win":60},{"m":"2025-10","n":19,"net":2674,"win":53},{"m":"2025-11","n":8,"net":-1880,"win":38},{"m":"2025-12","n":14,"net":1471,"win":64},{"m":"2026-01","n":12,"net":6645,"win":83},{"m":"2026-02","n":5,"net":1765,"win":60},{"m":"2026-03","n":12,"net":6135,"win":83},{"m":"2026-04","n":18,"net":3258,"win":56},{"m":"2026-05","n":21,"net":311,"win":48},{"m":"2026-06","n":15,"net":3548,"win":67},{"m":"2026-07","n":13,"net":284,"win":62},{"m":"2026-08","n":8,"net":1025,"win":50},{"m":"2026-09","n":10,"net":-1031,"win":30},{"m":"2026-10","n":11,"net":1089,"win":55},{"m":"2026-11","n":16,"net":-1001,"win":50},{"m":"2026-12","n":5,"net":-1044,"win":20,"partial":true}],"years":[{"y":2019,"n":8,"win":50.0,"pf":0.39,"net":-1340,"dd":-2196,"green":2,"red":2},{"y":2020,"n":138,"win":60.1,"pf":1.54,"net":15652,"dd":-3038,"green":8,"red":4},{"y":2021,"n":146,"win":61.6,"pf":1.74,"net":22023,"dd":-2933,"green":11,"red":1},{"y":2022,"n":186,"win":61.3,"pf":1.4,"net":18323,"dd":-4620,"green":9,"red":3},{"y":2023,"n":176,"win":58.0,"pf":1.7,"net":26209,"dd":-3726,"green":9,"red":3},{"y":2024,"n":185,"win":61.1,"pf":1.68,"net":25561,"dd":-4455,"green":10,"red":2},{"y":2025,"n":196,"win":60.7,"pf":1.55,"net":22696,"dd":-2912,"green":10,"red":2},{"y":2026,"n":146,"win":56.8,"pf":1.59,"net":20983,"dd":-4198,"green":9,"red":2}],"lossstreak":6,"redstreak":2,"monthwin_min":25,"monthwin_max":100,"under50":11,"curve":[["2019-06-26",114],["2019-08-01",360],["2019-08-07",-462],["2019-08-15",-1619],["2019-09-10",-1716],["2019-10-02",-1340],["2020-01-03",-1590],["2020-01-06",-1052],["2020-01-23",-781],["2020-01-31",-199],["2020-02-06",422],["2020-02-10",1107],["2020-02-27",1455],["2020-03-05",-174],["2020-03-12",4051],["2020-03-20",3308],["2020-03-25",1620],["2020-04-03",2571],["2020-04-16",4856],["2020-04-24",5264],["2020-05-01",6636],["2020-05-08",5625],["2020-05-14",6595],["2020-05-22",6007],["2020-05-28",6151],["2020-06-05",6618],["2020-06-11",6843],["2020-06-15",8458],["2020-06-25",8732],["2020-07-01",9161],["2020-07-10",7986],["2020-07-16",7618],["2020-07-24",6954],["2020-07-30",7860],["2020-08-03",7734],["2020-08-14",8959],["2020-08-20",8943],["2020-08-27",9037],["2020-09-01",10068],["2020-09-10",9328],["2020-09-18",9006],["2020-09-24",8996],["2020-10-02",8688],["2020-10-08",10227],["2020-10-15",11337],["2020-10-30",11254],["2020-11-06",11418],["2020-11-11",11444],["2020-11-19",11980],["2020-11-24",12923],["2020-12-02",14444],["2020-12-10",14745],["2020-12-18",14937],["2020-12-24",14069],["2020-12-30",14312],["2021-01-08",15565],["2021-01-13",15575],["2021-01-21",16695],["2021-01-29",17308],["2021-02-05",17670],["2021-02-12",18925],["2021-02-18",19348],["2021-03-05",23318],["2021-03-12",22534],["2021-03-19",22932],["2021-03-25",21434],["2021-04-01",21349],["2021-04-07",21167],["2021-04-15",21721],["2021-04-23",24202],["2021-04-30",23124],["2021-05-07",21748],["2021-05-13",21788],["2021-05-17",21269],["2021-05-24",21623],["2021-06-10",21657],["2021-06-17",23428],["2021-06-23",23746],["2021-07-01",24118],["2021-07-09",23849],["2021-07-14",23188],["2021-07-23",25569],["2021-07-30",26426],["2021-08-03",25921],["2021-08-12",26438],["2021-08-18",24576],["2021-08-27",26825],["2021-09-03",27235],["2021-09-15",27713],["2021-09-23",27849],["2021-10-01",29354],["2021-10-08",30673],["2021-10-13",30686],["2021-10-22",31566],["2021-10-29",33330],["2021-11-05",34252],["2021-11-12",35565],["2021-11-19",35716],["2021-11-24",34802],["2021-12-01",34582],["2021-12-08",36067],["2021-12-13",37211],["2021-12-21",35684],["2021-12-30",36336],["2022-01-07",37191],["2022-01-13",38630],["2022-01-21",38910],["2022-01-26",39182],["2022-02-03",39768],["2022-02-11",40095],["2022-02-18",38360],["2022-02-25",39423],["2022-03-04",40279],["2022-03-11",39231],["2022-03-15",40167],["2022-03-25",40646],["2022-03-30",39364],["2022-04-04",39994],["2022-04-14",41172],["2022-04-22",43519],["2022-04-29",41559],["2022-05-06",43335],["2022-05-11",43493],["2022-05-20",42635],["2022-05-24",42625],["2022-06-03",41958],["2022-06-10",42730],["2022-06-17",43722],["2022-06-23",42355],["2022-07-01",42783],["2022-07-08",42968],["2022-07-14",42777],["2022-07-22",44024],["2022-07-29",47411],["2022-08-05",49897],["2022-08-12",49223],["2022-08-18",49317],["2022-08-25",49622],["2022-09-02",50802],["2022-09-06",50788],["2022-09-16",51006],["2022-09-23",52018],["2022-09-29",53723],["2022-10-07",54647],["2022-10-14",54649],["2022-10-21",54903],["2022-10-27",55121],["2022-11-04",52649],["2022-11-09",52064],["2022-11-17",52680],["2022-11-23",52673],["2022-12-02",52926],["2022-12-05",53603],["2022-12-14",53951],["2022-12-22",55685],["2022-12-30",54659],["2023-01-04",55152],["2023-01-13",55382],["2023-01-20",55986],["2023-01-27",58495],["2023-02-03",60397],["2023-02-10",62395],["2023-02-15",64260],["2023-03-01",63394],["2023-03-09",61759],["2023-03-17",61602],["2023-03-23",63303],["2023-03-31",64249],["2023-04-06",63992],["2023-04-14",64580],["2023-04-20",64957],["2023-04-28",63308],["2023-05-05",66411],["2023-05-11",65739],["2023-05-18",67402],["2023-05-26",69132],["2023-06-01",69614],["2023-06-09",69052],["2023-06-15",70361],["2023-06-23",69578],["2023-06-30",70871],["2023-07-07",69333],["2023-07-14",68895],["2023-07-20",70697],["2023-07-28",72565],["2023-08-04",71735],["2023-08-17",74939],["2023-08-25",74873],["2023-08-31",74343],["2023-09-05",74373],["2023-09-14",73029],["2023-09-18",72961],["2023-09-28",74101],["2023-10-05",74797],["2023-10-13",76156],["2023-10-20",76559],["2023-10-27",76633],["2023-11-03",76880],["2023-11-10",77663],["2023-11-14",77583],["2023-11-20",78436],["2023-12-01",78412],["2023-12-08",79836],["2023-12-15",79974],["2023-12-22",80655],["2023-12-26",80868],["2024-01-05",79697],["2024-01-12",82637],["2024-01-18",81054],["2024-01-25",81123],["2024-02-02",83529],["2024-02-08",84706],["2024-02-16",84678],["2024-02-22",84458],["2024-03-01",83357],["2024-03-08",83709],["2024-03-13",84013],["2024-03-20",83688],["2024-03-28",82846],["2024-04-11",83664],["2024-04-18",85046],["2024-04-24",86141],["2024-05-02",86969],["2024-05-10",86953],["2024-05-14",87335],["2024-05-20",87345],["2024-05-29",86473],["2024-06-07",86671],["2024-06-14",87946],["2024-06-21",89532],["2024-06-28",90222],["2024-07-05",93516],["2024-07-12",96601],["2024-07-16",97843],["2024-07-26",95979],["2024-08-02",96730],["2024-08-09",96319],["2024-08-16",95054],["2024-08-23",93592],["2024-08-30",94830],["2024-09-06",94666],["2024-09-13",95942],["2024-09-19",95323],["2024-09-27",95519],["2024-10-03",95429],["2024-10-10",96821],["2024-10-18",96376],["2024-10-25",97666],["2024-10-30",97040],["2024-11-08",99139],["2024-11-13",99542],["2024-11-22",101124],["2024-11-29",102179],["2024-12-06",106036],["2024-12-13",104732],["2024-12-18",105386],["2024-12-26",106429],["2025-01-03",105845],["2025-01-06",104753],["2025-01-17",104396],["2025-01-24",104434],["2025-01-31",104810],["2025-02-06",104602],["2025-02-14",106187],["2025-02-19",105996],["2025-03-07",108355],["2025-03-13",109059],["2025-03-18",108449],["2025-03-28",110399],["2025-04-04",111802],["2025-04-11",111665],["2025-04-17",111986],["2025-04-25",114904],["2025-05-02",115156],["2025-05-08",117371],["2025-05-16",118903],["2025-05-23",119343],["2025-05-30",118964],["2025-06-06",118481],["2025-06-13",117661],["2025-06-18",118258],["2025-06-27",120653],["2025-07-03",123342],["2025-07-11",121189],["2025-07-17",122265],["2025-07-25",122424],["2025-07-30",122502],["2025-08-08",125003],["2025-08-15",124894],["2025-08-28",125602],["2025-09-05",126670],["2025-09-12",126108],["2025-09-19",127116],["2025-09-25",128234],["2025-10-01",127161],["2025-10-09",128520],["2025-10-16",126468],["2025-10-24",126913],["2025-10-31",129534],["2025-11-05",129721],["2025-11-11",128544],["2025-11-21",128657],["2025-11-28",127653],["2025-12-05",126855],["2025-12-11",128601],["2025-12-19",129131],["2025-12-24",129789],["2026-01-02",128671],["2026-01-09",131317],["2026-01-13",132194],["2026-01-23",135201],["2026-01-27",135769],["2026-02-06",135269],["2026-02-12",137019],["2026-02-16",136710],["2026-02-23",137534],["2026-03-03",138257],["2026-03-13",138669],["2026-03-20",140034],["2026-03-27",142893],["2026-03-30",143669],["2026-04-10",143739],["2026-04-17",147659],["2026-04-24",146551],["2026-04-30",146927],["2026-05-07",147499],["2026-05-15",146894],["2026-05-22",146077],["2026-05-29",147238],["2026-06-04",150717],["2026-06-12",151932],["2026-06-18",150913],["2026-06-24",149578],["2026-07-02",150119],["2026-07-10",149469],["2026-07-15",149900],["2026-07-24",151596],["2026-07-31",151069],["2026-08-06",152971],["2026-08-12",152774],["2026-08-17",152145],["2026-08-28",152094],["2026-09-04",150982],["2026-09-17",150874],["2026-09-25",151943],["2026-10-02",151356],["2026-10-08",151092],["2026-10-13",150265],["2026-10-23",151830],["2026-10-30",152152],["2026-11-06",151760],["2026-11-13",152023],["2026-11-20",151531],["2026-11-27",151485],["2026-12-02",150484],["2026-12-10",150107]],"name":"150K","risk":800,"dll":1400,"csv":"preset-150k.csv"} };
+    var $ = function (id) { return document.getElementById(id); };
+    var usd = function (v) { return (v < 0 ? '−$' : '$') + Math.abs(Math.round(v)).toLocaleString(); };
+    var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var md = function (iso) { var p = iso.split('-'); return (+p[1]) + '/' + (+p[2]) + '/' + p[0]; };
+    function render(k) {
+      var d = D[k]; CUR = k;
+      
+      $('kfr-n').textContent = d.n.toLocaleString();
+            $('kfr-win').textContent = Math.round(d.win) + '%';
+      $('kfr-win-s').textContent = 'across all ' + d.n.toLocaleString() + ' trades, after costs';
+      $('kfr-pw').textContent = '~' + Math.round(d.perweek) + ' / week';
+      $('kfr-pw-s').textContent = 'about ' + Math.round(d.permonth) + ' a month';
+      $('kfr-gm').textContent = d.green + ' of ' + d.fullmonths;
+      $('kfr-gm-s').textContent = d.red + ' red months';
+      $('kfr-net').textContent = usd(d.net);
+      $('kfr-net-s').textContent = 'net of commission and slippage · worst drawdown ' + usd(d.dd) + ' · profit factor ' + d.pf.toFixed(2);
+
+      var by = {}; d.months.forEach(function (m) { by[m.m] = m; });
+      var yrs = []; d.months.forEach(function (m) { var y = m.m.slice(0, 4); if (yrs.indexOf(y) < 0) yrs.push(y); });
+      var mx = Math.max.apply(null, d.months.map(function (m) { return Math.abs(m.net); }));
+      var h = '<tr><th></th>' + MON.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '<th style="text-align:right">Year</th></tr>';
+      yrs.forEach(function (y) {
+        h += '<tr><td class="y">' + y + '</td>';
+        for (var i = 1; i <= 12; i++) {
+          var m = by[y + '-' + (i < 10 ? '0' : '') + i];
+          var ym = y + '-' + (i < 10 ? '0' : '') + i;
+          if (ym < d.start.slice(0, 7)) { h += '<td class="c pre" title="' + MON[i - 1] + ' ' + y + ' · before the backtest starts (' + md(d.start) + ')"></td>'; continue; }
+          if (ym > d.end.slice(0, 7)) { h += '<td class="c pre" title="' + MON[i - 1] + ' ' + y + ' · not yet"></td>'; continue; }
+          if (!m) { h += '<td class="c e" title="' + MON[i - 1] + ' ' + y + ' · no trades">0 tr</td>'; continue; }
+          var a = (0.18 + 0.62 * Math.min(1, Math.abs(m.net) / mx)).toFixed(2);
+          var bg = m.net >= 0 ? 'rgba(52,211,153,' + a + ')' : 'rgba(248,113,113,' + a + ')';
+          if (m.partial) { h += '<td class="c p" title="' + MON[i - 1] + ' ' + y + ' so far · ' + usd(m.net) + ' · ' + m.n + ' trades · month in progress">' + m.n + ' tr<small>so far</small></td>'; continue; }
+          var startHere = ym === d.start.slice(0, 7);
+          h += '<td class="c' + (startHere ? ' st' : '') + '" style="background:' + bg + '" title="' + MON[i - 1] + ' ' + y + (startHere ? ' (from ' + md(d.start) + ')' : '') + ' · ' + usd(m.net) + ' · ' + m.win + '% win · ' + m.n + ' trades">' + m.win + '%<small>' + (startHere ? 'from ' + md(d.start).replace(/\/\d{4}$/, '') : m.n + ' tr') + '</small></td>';
+        }
+        var Y = d.years.filter(function (z) { return String(z.y) === y; })[0];
+        h += '<td class="tot" style="color:' + (Y.net >= 0 ? 'var(--kp)' : 'var(--kn)') + '">' + usd(Y.net) + '</td></tr>';
+      });
+      $('kfr-grid').innerHTML = h;
+      $('kfr-side').innerHTML =
+        '<div class="kfr-stat"><b>' + d.monthwin_min + '% – ' + d.monthwin_max + '%</b><span>Monthly win rate, lowest to highest. ' + Math.round(d.win) + '% across all months.</span></div>' +
+        '<div class="kfr-stat"><b>' + d.under50 + ' months</b><span>won fewer than half their trades.</span></div>' +
+        '<div class="kfr-stat"><b>' + d.lossstreak + ' in a row</b><span>Longest losing streak, in trades.</span></div>' +
+        '<div class="kfr-stat"><b>' + d.redstreak + ' months</b><span>Most red months back to back.</span></div>';
+      $('kfr-call').innerHTML = '<b>About ' + Math.round(d.permonth) + ' trades a month.</b> Win rate varies from month to month; ' + d.green + ' of ' + d.fullmonths + ' complete months finished green.' + (d.months[d.months.length - 1].partial ? ' The current month is still in progress and isn\'t counted yet.' : '');
+
+      var first = d.years[0], last = d.years[d.years.length - 1];
+      var t = '<tr><th>Year</th><th>Trades</th><th>Win</th><th>Profit factor</th><th>Net</th><th>Max drawdown</th><th>Months</th></tr>';
+      d.years.forEach(function (z) {
+        var tag = z === first ? ' <span class="m">partial · from ' + md(d.start) + '</span>' : z === last ? ' <span class="m">to ' + md(d.end) + '</span>' : '';
+        t += '<tr><td><b>' + z.y + '</b>' + tag + '</td><td>' + z.n + '</td><td>' + z.win.toFixed(1) + '%</td><td>' + (z.pf == null ? '—' : z.pf.toFixed(2)) +
+             '</td><td class="' + (z.net >= 0 ? 'p' : 'n') + '">' + usd(z.net) + '</td><td class="n">' + usd(z.dd) + '</td><td><span class="kfr-pill g">' + z.green + ' green</span><span class="kfr-pill r">' + z.red + ' red</span></td></tr>';
+      });
+      t += '<tr class="tot"><td>All</td><td>' + d.n.toLocaleString() + '</td><td>' + d.win.toFixed(1) + '%</td><td>' + d.pf.toFixed(2) + '</td><td class="p">' + usd(d.net) + '</td><td class="n">' + usd(d.dd) + '</td><td><span class="kfr-pill g">' + d.green + ' green</span><span class="kfr-pill r">' + d.red + ' red</span></td></tr>';
+      $('kfr-years').innerHTML = t;
+      $('kfr-years-note').textContent = 'The backtest starts ' + md(d.start) + ', so ' + first.y + ' is a partial year. ' + last.y + ' runs through ' + md(d.end) + '. Max drawdown is closed-trade, peak to trough, within that year; the All row is the whole run. Profit factor = dollars won ÷ dollars lost. Every number is after commission ($1.90 per contract, round trip) and 1-tick slippage.';
+
+      var C = d.curve, W = 960, H = 300, L = 64, R = 10, T = 12, B = 28;
+      var t0 = new Date(C[0][0]).getTime(), t1 = new Date(C[C.length - 1][0]).getTime();
+      var vals = C.map(function (c) { return c[1]; });
+      var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max.apply(null, vals);
+      var ex = function (dt) { return L + (new Date(dt).getTime() - t0) / (t1 - t0) * (W - L - R); };
+      var ey = function (v) { return T + (hi - v) / (hi - lo) * (H - T - B); };
+      var e = '', step = hi > 60000 ? 20000 : 10000;
+      for (var v = 0; v <= hi; v += step) e += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + ey(v) + '" y2="' + ey(v) + '" stroke="rgba(255,255,255,.07)"/><text x="' + (L - 8) + '" y="' + (ey(v) + 4) + '" fill="#61707F" font-size="11" text-anchor="end">' + usd(v) + '</text>';
+      for (var yy = Number(first.y) + 1; yy <= Number(last.y); yy++) e += '<text x="' + ex(yy + '-01-01') + '" y="' + (H - 8) + '" fill="#7D8B9E" font-size="11" text-anchor="middle">' + yy + '</text>';
+      var pts = C.map(function (c) { return ex(c[0]) + ',' + ey(c[1]); }).join(' ');
+      e += '<polygon fill="rgba(52,211,153,.10)" points="' + L + ',' + ey(0) + ' ' + pts + ' ' + ex(C[C.length - 1][0]) + ',' + ey(0) + '"/><polyline fill="none" stroke="#34D399" stroke-width="2" points="' + pts + '"/>';
+      $('kfr-eq').innerHTML = e;
+      $('kfr-eq-net').textContent = usd(d.net);
+
+      $('kfr-disc').textContent = 'Hypothetical backtest, Knightfall ' + d.name + ' preset (V2 Runner engine) on MNQ, NinjaTrader 8 Strategy Analyzer, ' + d.first + ' to ' + d.last +
+        ', after commission ($1.90 per contract, round trip) and 1-tick slippage on every fill, $' + d.risk + ' risk profile, daily loss limit $' + d.dll + '. Hypothetical or simulated performance results have certain limitations. ' +
+        'Unlike an actual performance record, simulated results do not represent actual trading, and may have under- or over-compensated for the impact of certain market factors such as liquidity. ' +
+        'Simulated trading programs are designed with the benefit of hindsight. No representation is being made that any account will or is likely to achieve profits or losses similar to those shown. ' +
+        'Futures trading involves substantial risk of loss and is not suitable for every investor.';
+      
+    }
+
+    
+    render('p');
+  })();
+  </script>
+</body>
+</html>

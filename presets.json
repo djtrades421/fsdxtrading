@@ -1,0 +1,71 @@
+{
+  "_how": "Knightfall preset pages. One NinjaTrader Strategy Analyzer Trades-grid export per preset (Preset File picked, commission on, slippage 1). Put the export in presets-src/<id>.csv, then run from the site root: python3 presets-src/build_presets.py. It writes results.html (preset hub), preset-<id>.html (one page per preset), preset-<id>.csv (public trade downloads) and presets-data.js (cards on results.html and presets.html). Walk-forward numbers come from the research engine (12/11/2026) and only change when the presets change.",
+  "updated": "Dec 12, 2026",
+  "version": "v1.4.19",
+  "market": "MNQ · 5-min · NY open ORB",
+  "presets": [
+    {
+      "id": "all-around", "name": "All-Around", "file": "Knightfall All-Around V2 400.kfpreset", "csv": "all-around.csv", "feat": true,
+      "risk": 400, "dll": 700, "trades": 2, "cutoff": "1:00 PM", "close": 60,
+      "job": "The standard. Same as the built-in V2 Runner button. Built for 50K accounts.",
+      "who": "Most members. A 50K eval or funded account, or anyone starting out who wants the default Knightfall settings.",
+      "diff": [],
+      "wf": { "roll_net": 70687, "roll_dd": -2251, "roll_pf": 1.60, "win6": "11 of 11",
+              "tr_yr": 10046, "tr_pf": 1.59, "tr_dd": -2163, "te_yr": 13323, "te_pf": 1.65, "te_dd": -2251 }
+    },
+    {
+      "id": "slow-and-grow", "name": "Slow & Grow", "file": "Knightfall Slow and Grow V2 250.kfpreset", "csv": "slow-and-grow.csv",
+      "risk": 250, "dll": 450, "trades": 1, "cutoff": "10:30 AM", "close": 40,
+      "job": "Fewer trades, smaller backtested drawdown. Built to protect an account.",
+      "who": "A funded account between payouts, or anyone who would rather grow slowly than risk the account. Expect fewer trades and a slower pace.",
+      "diff": [["Max trades per day", "2", "1"], ["Entry cutoff", "1:00 PM", "10:30 AM"], ["Max close outside ORB", "60 pts", "40 pts"]],
+      "wf": { "roll_net": 39466, "roll_dd": -1532, "roll_pf": 1.68, "win6": "11 of 11",
+              "tr_yr": 5578, "tr_pf": 1.67, "tr_dd": -1301, "te_yr": 6681, "te_pf": 1.62, "te_dd": -1524 }
+    },
+    {
+      "id": "sprinter", "name": "Sprinter", "file": "Knightfall Sprinter V2 600.kfpreset", "csv": "sprinter.csv",
+      "risk": 600, "dll": 1050, "trades": 2, "cutoff": "1:00 PM", "close": 60,
+      "job": "More size per trade. Bigger swings both ways, deeper backtested drawdowns.",
+      "who": "Traders who accept deeper drawdowns for more size, e.g. a 100K account, or an eval where a bust is an acceptable cost.",
+      "diff": [],
+      "wf": { "roll_net": 97267, "roll_dd": -4114, "roll_pf": 1.58, "win6": "11 of 11",
+              "tr_yr": 13617, "tr_pf": 1.56, "tr_dd": -3274, "te_yr": 18628, "te_pf": 1.61, "te_dd": -4114 }
+    },
+    {
+      "id": "100k-500", "name": "100K · $500", "file": "Knightfall 100K V2 500 1130.kfpreset", "csv": "100k-500.csv",
+      "risk": 500, "dll": 875, "trades": 2, "cutoff": "11:30 AM", "close": 60,
+      "job": "Sized for 100K accounts. No new entries after 11:30.",
+      "who": "100K eval or funded accounts. The 11:30 cutoff kept the backtested drawdown well inside a typical 100K limit.",
+      "diff": [["Entry cutoff", "1:00 PM", "11:30 AM"]],
+      "wf": { "roll_net": 77205, "roll_dd": -3092, "roll_pf": 1.60, "win6": "11 of 11",
+              "tr_yr": 10323, "tr_pf": 1.58, "tr_dd": -2861, "te_yr": 14987, "te_pf": 1.63, "te_dd": -3092 }
+    },
+    {
+      "id": "100k-600", "name": "100K · $600", "file": "Knightfall 100K V2 600 1130.kfpreset", "csv": "100k-600.csv",
+      "risk": 600, "dll": 1050, "trades": 2, "cutoff": "11:30 AM", "close": 60,
+      "job": "The faster 100K option. No new entries after 11:30.",
+      "who": "100K accounts that want more size than the $500 version and can take a slightly deeper drawdown.",
+      "diff": [["Entry cutoff", "1:00 PM", "11:30 AM"]],
+      "wf": { "roll_net": 93974, "roll_dd": -3448, "roll_pf": 1.61, "win6": "11 of 11",
+              "tr_yr": 12937, "tr_pf": 1.59, "tr_dd": -3274, "te_yr": 17705, "te_pf": 1.63, "te_dd": -3448 }
+    },
+    {
+      "id": "150k", "name": "150K", "file": "Knightfall 150K V2 800.kfpreset", "csv": "150k.csv",
+      "risk": 800, "dll": 1400, "trades": 2, "cutoff": "1:00 PM", "close": 60,
+      "job": "Sized for 150K accounts.",
+      "who": "150K eval or funded accounts with a larger drawdown limit.",
+      "diff": [],
+      "wf": { "roll_net": 127234, "roll_dd": -4619, "roll_pf": 1.58, "win6": "11 of 11",
+              "tr_yr": 17924, "tr_pf": 1.56, "tr_dd": -4619, "te_yr": 24005, "te_pf": 1.62, "te_dd": -4197 }
+    },
+    {
+      "id": "live", "name": "Live", "file": "Knightfall Live V2 1000.kfpreset", "csv": "live.csv",
+      "risk": 1000, "dll": 1750, "trades": 2, "cutoff": "1:00 PM", "close": 60,
+      "job": "For live or large accounts that can carry a bigger drawdown.",
+      "who": "Live accounts or large prop accounts sized to carry a drawdown of several thousand dollars.",
+      "diff": [],
+      "wf": { "roll_net": 163463, "roll_dd": -5679, "roll_pf": 1.59, "win6": "11 of 11",
+              "tr_yr": 22903, "tr_pf": 1.56, "tr_dd": -5679, "te_yr": 30909, "te_pf": 1.62, "te_dd": -5134 }
+    }
+  ]
+}

@@ -25,7 +25,7 @@ window.FSDX_SCOUT_ENABLED = false;
 // those pages send them to the hub. Members who also bought the Trade Copier
 // keep their own plan and never hit this.
 window.FSDX_COPIER_BLOCKED = ['dashboard.html', 'journal.html', 'accounts.html', 'playbook.html',
-  'backtest.html', 'converter.html', 'alerts.html', 'variant-settings.html', 'course.html',
+  'backtest.html', 'converter.html', 'alerts.html', 'presets.html', 'course.html',
   'auto-trader-guide.html', 'nexus-guide.html', 'refer.html', 'how-to.html', 'setup.html'];
 (function () {
   try {
@@ -1475,7 +1475,7 @@ function prepareNavLabels(root) {
           /* Nightwing has no NT8 tools, unless they also bought the Copy
              Trader: the hub sets fsdx_nt_hub when it finds a license. */
           var ntHub = false; try { ntHub = localStorage.getItem('fsdx_nt_hub') === '1'; } catch (e) {}
-          document.querySelectorAll('#nav-content a[href="alerts.html"], #nav-content a[href="variant-settings.html"]' + (ntHub ? '' : ', #nav-content a[href="ninjatrader-members.html"]'))
+          document.querySelectorAll('#nav-content a[href="alerts.html"], #nav-content a[href="presets.html"]' + (ntHub ? '' : ', #nav-content a[href="ninjatrader-members.html"]'))
             .forEach(el => el.classList.add('hidden'));
         }
         /* Trade Copier only: the hub, Support, Profile, Book a Call. */
@@ -1494,7 +1494,7 @@ function prepareNavLabels(root) {
            NinjaTrader Hub stays visible. Scout and Variant Settings are
            Knightfall-only and stay hidden. */
         if (plan === 'raven') {
-          document.querySelectorAll('#nav-content a[href="alerts.html"], #nav-content a[href="variant-settings.html"]')
+          document.querySelectorAll('#nav-content a[href="alerts.html"], #nav-content a[href="presets.html"]')
             .forEach(el => el.classList.add('hidden'));
         }
         /* Knightfall NT8 standalone: same platform as Nightwing, plus the
@@ -1521,7 +1521,7 @@ function prepareNavLabels(root) {
           ['accounts.html', 'Accounts'], ['playbook.html', 'Playbook'],
           ['backtest.html', 'Backtest'], ['alerts.html', 'Scout Alerts'],
           ['converter.html', 'Trade Importer'], ['ninjatrader-members.html', 'NinjaTrader Hub'],
-          ['variant-settings.html', 'Variant Settings'],
+          ['presets.html', 'Presets'],
           ['refer.html', 'Refer & Earn'],
           ['profile.html', 'Profile']
         ]; } catch (e) {}
@@ -1529,10 +1529,10 @@ function prepareNavLabels(root) {
         try {
           var fbPlan = localStorage.getItem('fsdx_plan');
           if (fbPlan === 'site') {
-            vip = vip.filter(function (l) { return l[0] !== 'alerts.html' && l[0] !== 'ninjatrader-members.html' && l[0] !== 'variant-settings.html'; });
+            vip = vip.filter(function (l) { return l[0] !== 'alerts.html' && l[0] !== 'ninjatrader-members.html' && l[0] !== 'presets.html'; });
           }
           if (fbPlan === 'raven') {
-            vip = vip.filter(function (l) { return l[0] !== 'alerts.html' && l[0] !== 'variant-settings.html'; });
+            vip = vip.filter(function (l) { return l[0] !== 'alerts.html' && l[0] !== 'presets.html'; });
           }
           if (fbPlan === 'ntsolo') {
             vip = vip.filter(function (l) { return l[0] !== 'alerts.html'; });

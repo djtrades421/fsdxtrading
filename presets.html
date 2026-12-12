@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-fx="a">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Presets — FSD-X Trading</title>
+  <meta name="description" content="Download Knightfall presets for NinjaTrader 8 and load them in one click." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="tailwind.css">
+  <script src="fsdx-theme.js?v=20260830"></script>
+  <script src="fsdx-account.js?v=20261025a"></script>
+  <style>
+    body { background-color:#000; }
+    .vs-card { border:1px solid rgba(255,255,255,.1); background:rgba(9,9,11,.6); border-radius:16px; padding:22px; }
+    .vs-p { color:#a1a1aa; font-size:13.5px; line-height:1.6; }
+    .vs-p b { color:#fff; }
+    .vs-p a { color:#FF6B1F; font-weight:700; }
+    .vs-tabs { display:flex; gap:6px; flex-wrap:wrap; }
+    .vs-tabs button { min-height:44px; padding:0 16px; border-radius:10px; border:1px solid rgba(255,255,255,.12); background:transparent;
+                      color:#a1a1aa; font-size:13px; font-weight:800; cursor:pointer; }
+    .vs-tabs button:hover { color:#fff; }
+    .vs-tabs button[aria-selected="true"] { color:#fff; border-color:#FF6B1F; background:rgba(255,107,31,.10); }
+    .vs-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    .vs-table { width:100%; border-collapse:collapse; font-size:12.5px; min-width:560px; }
+    .vs-table th { text-align:left; font-size:10px; text-transform:uppercase; letter-spacing:.12em; color:#71717a; font-weight:900;
+                   padding:10px; border-bottom:1px solid rgba(255,255,255,.12); position:sticky; top:0; background:#09090b; }
+    .vs-table td { padding:9px 10px; border-bottom:1px solid rgba(255,255,255,.06); color:#e4e4e7; vertical-align:top; white-space:nowrap; }
+    .vs-table td:first-child { color:#fff; font-weight:700; white-space:normal; }
+    .vs-table td.d { color:#FF6B1F; font-weight:800; }
+    .vs-table td.y { color:#71717a; }
+    .vs-table tr.g td { color:#71717a; font-size:10px; text-transform:uppercase; letter-spacing:.12em; font-weight:900; padding-top:18px; border-bottom:0; }
+    .vs-note { display:block; color:#F5A524; font-weight:600; font-size:11.5px; margin-top:3px; white-space:normal; }
+    .vs-steps { counter-reset:s; list-style:none; padding:0; margin:0; }
+    .vs-steps li { counter-increment:s; position:relative; padding-left:30px; color:#a1a1aa; font-size:13.5px; line-height:1.6; margin-top:8px; }
+    .vs-steps li::before { content:counter(s); position:absolute; left:0; top:1px; width:20px; height:20px; border-radius:6px; background:rgba(255,107,31,.15);
+                           color:#FF6B1F; font-size:11px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+    .vs-steps b { color:#fff; }
+
+    .ps-grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
+    .ps-card { border:1px solid rgba(255,255,255,.1); background:rgba(9,9,11,.6); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:10px; }
+    .ps-card.feat { border-color:rgba(255,107,31,.45); }
+    .ps-tag { font-size:10px; text-transform:uppercase; letter-spacing:.14em; color:#71717a; font-weight:900; }
+    .ps-name { font-size:17px; font-weight:900; color:#fff; line-height:1.2; }
+    .ps-job { color:#a1a1aa; font-size:13px; line-height:1.5; }
+    .ps-pills { display:flex; flex-wrap:wrap; gap:6px; }
+    .ps-pill { font-size:11px; font-weight:800; color:#e4e4e7; border:1px solid rgba(255,255,255,.12); border-radius:999px; padding:3px 9px; }
+    .ps-pill.o { color:#FF6B1F; border-color:rgba(255,107,31,.4); }
+    .ps-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; border-top:1px solid rgba(255,255,255,.06); padding-top:10px; }
+    .ps-stats div { font-size:10px; color:#71717a; text-transform:uppercase; letter-spacing:.08em; font-weight:800; }
+    .ps-stats b { display:block; color:#fff; font-size:14px; letter-spacing:0; text-transform:none; margin-top:2px; }
+    .ps-btns { display:flex; gap:8px; margin-top:auto; }
+    .ps-dl { flex:1; min-height:42px; display:flex; align-items:center; justify-content:center; border-radius:10px; background:#FF6B1F; color:#000; font-weight:900; font-size:13px; }
+    .ps-dl:hover { background:#ff8445; }
+    .ps-more { min-height:42px; padding:0 14px; display:flex; align-items:center; border-radius:10px; border:1px solid rgba(255,255,255,.14); color:#e4e4e7; font-weight:800; font-size:13px; }
+    .ps-more:hover { color:#fff; border-color:rgba(255,255,255,.3); }
+    .ps-all { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border-radius:10px; border:1px solid #FF6B1F; color:#FF6B1F; font-weight:900; font-size:13px; }
+    .ps-all:hover { background:rgba(255,107,31,.1); }
+    .ps-disc { color:#71717a; font-size:11.5px; line-height:1.55; }
+  </style>
+  <script src="analytics.js"></script>
+</head>
+
+<body class="text-white bg-black min-h-screen flex flex-col md:flex-row overflow-x-hidden antialiased">
+
+  <header class="md:hidden w-full bg-zinc-950 border-b border-white/10 p-4 sticky top-0 z-50 flex items-center justify-between">
+    <div class="text-2xl font-black tracking-wider text-green-400">FSD-X</div>
+    <button onclick="toggleMobileMenu()" class="border border-white/10 bg-zinc-900 px-3 py-1.5 rounded text-xs tracking-wider hover:bg-zinc-800 transition">// MENU</button>
+  </header>
+
+  <aside id="sidebar-panel" class="w-64 fixed inset-y-0 left-0 bg-zinc-950 border-r border-white/10 flex flex-col justify-between p-6 z-50 overflow-y-auto transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+    <div id="nav-content" class="flex flex-col justify-between h-full"></div>
+  </aside>
+
+  <main class="flex-1 md:pl-64 w-full flex flex-col min-h-screen">
+    <div id="loading-screen" class="flex-1 flex items-center justify-center">
+      <div class="w-8 h-8 border-2 border-green-500/30 border-t-green-500 rounded-full animate-spin"></div>
+    </div>
+
+    <div id="tier-lock" class="hidden flex-1 flex items-center justify-center px-6">
+      <div class="vs-card max-w-md text-center">
+        <h2 class="text-lg font-black text-white mb-2">Part of the Membership</h2>
+        <p class="vs-p">Presets are for Knightfall, which comes with the full Membership.</p>
+        <p class="vs-p mt-3"><a href="compare.html">Compare plans &rarr;</a></p>
+      </div>
+    </div>
+
+    <div id="page-content" class="hidden flex-1 flex flex-col">
+    <section class="pt-12 pb-8 md:pt-16 px-6 md:px-12 border-b border-white/10 bg-gradient-to-b from-zinc-950 to-black">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-green-400 uppercase tracking-[0.3em] text-[10px] font-bold mb-3">// Knightfall NT8 v1.4.19 &middot; NinjaTrader 8 only for now</div>
+        <h1 class="text-3xl md:text-5xl font-black tracking-tight">Presets</h1>
+        <p class="mt-4 vs-p max-w-2xl">A preset is a full set of Knightfall settings built for one job: account size, pace, and how much drawdown you can handle. Download one, load it in the Knightfall window, and you're set. Every setting stays editable, and you can save your own.</p>
+        <div class="mt-5 flex flex-wrap gap-3 items-center">
+          <a class="ps-all" href="presets/Knightfall-presets-v1.4.19.zip" download>Download all presets (.zip)</a>
+          <a class="vs-p" href="results.html">See every preset's backtest &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-8 px-6 md:px-12">
+      <div class="max-w-5xl mx-auto space-y-5">
+
+        <div class="ps-grid" id="ps-grid"></div>
+        <p class="ps-disc">Stats are hypothetical backtest results on MNQ, NinjaTrader 8, 2019 &ndash; Dec 2026, commission and 1-tick slippage included. Max DD is the deepest backtest drawdown, not a ceiling. Past performance is not indicative of future results. Futures trading involves substantial risk of loss.</p>
+
+        <div class="vs-card">
+          <h2 class="text-base font-black text-white mb-2">Install a preset</h2>
+          <ol class="vs-steps">
+            <li><b>Download</b> the preset file (or the .zip and unzip it).</li>
+            <li>Move the .kfpreset file into <b>Documents\NinjaTrader 8\KnightfallPanel\presets</b>. Or skip this: <b>Load preset&hellip;</b> in step 4 copies it there for you.</li>
+            <li>On your Knightfall chart, open the <b>Knightfall window</b> (KF Panel gear) &rarr; <b>Settings</b>.</li>
+            <li>Pick it in the <b>My presets</b> dropdown, or click <b>Load preset&hellip;</b> and choose the file.</li>
+            <li>Keep <b>include risk ($ / loss limit)</b> ticked to load the preset's risk and daily loss limit. Untick it to keep yours.</li>
+            <li>Check the badge shows the preset name, then click <b>Save</b>. LIVE settings apply right away; anything tagged F5 applies on the next reload of the chart.</li>
+          </ol>
+        </div>
+
+        <div class="vs-card">
+          <h2 class="text-base font-black text-white mb-2">Test one first</h2>
+          <p class="vs-p">In NinjaTrader's <b>Strategy Analyzer</b>, pick KnightfallORB and set <b>Preset File</b> to the preset you want. <b>Preset Sets Risk</b> on uses its risk and loss limit; off uses the risk you type in. Don't optimize a setting the preset already sets &mdash; the preset overrides it.</p>
+        </div>
+
+        <div class="vs-card">
+          <h2 class="text-base font-black text-white mb-2">Build and share your own</h2>
+          <ol class="vs-steps">
+            <li>Start from <b>V2 Runner</b> or any preset, then change what you want. The badge shows <b>edited</b> and how many values changed.</li>
+            <li><b>Save preset&hellip;</b> writes a .kfpreset file. Saved into the presets folder, it shows up in My presets.</li>
+            <li>Share the file in the Discord. Your Discord webhook is never saved into a preset.</li>
+            <li><b>Change one thing at a time</b> and backtest it before you run it live.</li>
+          </ol>
+        </div>
+
+        <div class="vs-card">
+          <h2 class="text-base font-black text-white mb-2">Good to know</h2>
+          <p class="vs-p"><b>NinjaTrader 8 only for now.</b> Preset files load in Knightfall on NinjaTrader 8 (v1.4.19 or later).</p>
+          <p class="vs-p mt-3"><b>The live track record</b> follows the All-Around preset ($400 / $700 daily loss limit). Other presets take mostly the same trades at different sizes, so their results differ. <a href="track-record.html">Track record &rarr;</a></p>
+          <p class="vs-p mt-3">Presets may change while we test. The files on this page are always the current version. <a href="ninjatrader-members.html">NinjaTrader Hub &rarr;</a> &nbsp; <a href="releases.html">Release notes &rarr;</a></p>
+        </div>
+      </div>
+    </section>
+
+    </div><!-- end page-content -->
+
+    <footer class="px-6 md:px-12 pb-8 mt-auto">
+      <div class="max-w-5xl mx-auto pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-500 gap-4 text-center sm:text-left">
+        <div>FSD-X · Systematic Futures Trading • NinjaTrader® Ecosystem Vendor</div>
+        <div>&copy; 2026 FSD-X Trading. All rights reserved.</div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="presets-data.js"></script>
+  <script>
+    function toggleMobileMenu() { document.getElementById('sidebar-panel').classList.toggle('-translate-x-full'); }
+
+    // One entry per preset. file = the name in /presets (it is also the name the badge shows).
+    // Stats: backtest, May 2019 - Dec 11 2026, commission + slippage. Refresh with the monthly results update.
+    var PRESETS = [
+      { id:'all-around', name:'All-Around', file:'Knightfall All-Around V2 400.kfpreset', feat:true,
+        job:'The standard. Same as the built-in V2 Runner button. Built for 50K accounts.',
+        pills:['$400 risk','$700 DLL','2 trades','until 1:00 PM','close &le;60'], net:'$83,964', pf:'1.61', dd:'-$2,251', win:'60%' },
+      { id:'slow-and-grow', name:'Slow &amp; Grow', file:'Knightfall Slow and Grow V2 250.kfpreset',
+        job:'Fewer trades, smaller backtested drawdown. Built to protect an account.',
+        pills:['$250 risk','$450 DLL','1 trade','until 10:30 AM','close &le;40'], o:['1 trade','until 10:30 AM','close &le;40'], net:'$44,966', pf:'1.65', dd:'-$1,532', win:'60%' },
+      { id:'sprinter', name:'Sprinter', file:'Knightfall Sprinter V2 600.kfpreset',
+        job:'More size per trade. Bigger swings both ways, deeper backtested drawdowns.',
+        pills:['$600 risk','$1,050 DLL','2 trades','until 1:00 PM','close &le;60'], o:['$600 risk'], net:'$115,126', pf:'1.58', dd:'-$4,114', win:'60%' },
+      { id:'100k-500', name:'100K &middot; $500', file:'Knightfall 100K V2 500 1130.kfpreset',
+        job:'Sized for 100K accounts. No new entries after 11:30.',
+        pills:['$500 risk','$875 DLL','2 trades','until 11:30 AM','close &le;60'], o:['until 11:30 AM'], net:'$89,271', pf:'1.60', dd:'-$3,092', win:'60%' },
+      { id:'100k-600', name:'100K &middot; $600', file:'Knightfall 100K V2 600 1130.kfpreset',
+        job:'The faster 100K option. No new entries after 11:30.',
+        pills:['$600 risk','$1,050 DLL','2 trades','until 11:30 AM','close &le;60'], o:['until 11:30 AM'], net:'$109,394', pf:'1.61', dd:'-$3,448', win:'60%' },
+      { id:'150k', name:'150K', file:'Knightfall 150K V2 800.kfpreset',
+        job:'Sized for 150K accounts.',
+        pills:['$800 risk','$1,400 DLL','2 trades','until 1:00 PM','close &le;60'], net:'$150,346', pf:'1.58', dd:'-$4,619', win:'60%' },
+      { id:'live', name:'Live', file:'Knightfall Live V2 1000.kfpreset',
+        job:'For live or large accounts that can carry a bigger drawdown.',
+        pills:['$1,000 risk','$1,750 DLL','2 trades','until 1:00 PM','close &le;60'], net:'$192,657', pf:'1.58', dd:'-$5,679', win:'60%' }
+    ];
+    (function render() {
+      // Stats come from presets-data.js (built from the NinjaTrader exports by presets-src/build_presets.py).
+      var G = (window.FSDX_PRESETS && window.FSDX_PRESETS.presets) || [];
+      var usd = function (v) { return (v < 0 ? '-$' : '$') + Math.abs(Math.round(v)).toLocaleString(); };
+      PRESETS.forEach(function (p) {
+        var g = G.filter(function (x) { return x.id === p.id; })[0];
+        if (g) { p.net = usd(g.net); p.pf = g.pf.toFixed(2); p.dd = usd(g.dd); p.win = Math.round(g.win) + '%'; }
+      });
+      var h = '';
+      PRESETS.forEach(function (p) {
+        var o = p.o || [];
+        h += '<div class="ps-card' + (p.feat ? ' feat' : '') + '">'
+          + '<div class="ps-tag">MNQ &middot; 5-min &middot; NY open ORB' + (p.feat ? ' &middot; <span style="color:#FF6B1F">most used</span>' : '') + '</div>'
+          + '<div class="ps-name">' + p.name + '</div>'
+          + '<div class="ps-job">' + p.job + '</div>'
+          + '<div class="ps-pills">' + p.pills.map(function (x) { return '<span class="ps-pill' + (o.indexOf(x) >= 0 ? ' o' : '') + '">' + x + '</span>'; }).join('') + '</div>'
+          + '<div class="ps-stats"><div>Net<b>' + p.net + '</b></div><div>PF<b>' + p.pf + '</b></div><div>Max DD<b>' + p.dd + '</b></div><div>Win<b>' + p.win + '</b></div></div>'
+          + '<div class="ps-btns"><a class="ps-dl" href="presets/' + encodeURIComponent(p.file) + '" download="' + p.file + '">Download</a>'
+          + '<a class="ps-more" href="preset-' + p.id + '.html">Backtest</a></div>'
+          + '</div>';
+      });
+      document.getElementById('ps-grid').innerHTML = h;
+    })();
+
+    // Members only, same gate as the other Workspace pages.
+    window.addEventListener('DOMContentLoaded', async function () {
+      var token = null;
+      try { token = localStorage.getItem('fsdx_token'); } catch (e) {}
+      if (!token) { window.location.href = 'login.html'; return; }
+      var whopKey = null;
+      try {
+        var res = await fetch('https://nexus-validator.dfuentes4211.workers.dev/api/auth/profile', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (res.status === 401) { window.location.href = 'login.html'; return; }
+        var data = await res.json();
+        whopKey = data.user && data.user.whopKey;
+      } catch (e) {}
+      document.getElementById('loading-screen').classList.add('hidden');
+      if (window.fsdxIsPending && fsdxIsPending(whopKey)) {
+        fsdxRequireKey({ title: 'Presets', perks: ['Download every Knightfall preset', 'One-click load in the Knightfall window', 'Test any preset in the Strategy Analyzer'] });
+        return;
+      }
+      var plan = '';
+      try { plan = localStorage.getItem('fsdx_plan') || ''; } catch (e) {}
+      if (plan === 'site' || plan === 'raven') { document.getElementById('tier-lock').classList.remove('hidden'); return; }
+      document.getElementById('page-content').classList.remove('hidden');
+    });
+  </script>
+  <script src="nav-loader.js?v=20261126a"></script>
+</body>
+</html>
