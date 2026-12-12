@@ -21,6 +21,26 @@
   <script src="fsdx-theme.js?v=20260830"></script>
   <link rel="stylesheet" href="store.css?v=20261210e">
   <script src="analytics.js"></script>
+  <style>
+    /* Free YouTube live band (Tue/Thu) */
+    .st-live{display:flex;align-items:center;gap:18px;margin:0 0 22px;padding:18px 20px;border-radius:16px;border:1px solid rgba(239,68,68,.35);background:linear-gradient(90deg,rgba(239,68,68,.10),rgba(239,68,68,.02) 60%,transparent);text-decoration:none;color:#a1a1aa;transition:border-color .15s,background .15s}
+    .st-live:hover{border-color:rgba(239,68,68,.65);background:linear-gradient(90deg,rgba(239,68,68,.16),rgba(239,68,68,.03) 60%,transparent)}
+    .st-live-ic{flex:none;width:52px;height:52px;border-radius:14px;background:#ef4444;display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(239,68,68,.35)}
+    .st-live-ic svg{width:22px;height:22px;fill:#fff;margin-left:3px}
+    .st-live-tx{flex:1;min-width:0;text-align:left}
+    .st-live-k{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f87171}
+    .st-live-dot{width:8px;height:8px;border-radius:50%;background:#ef4444}
+    .st-live.on .st-live-dot{animation:stLivePulse 1.2s ease-in-out infinite}
+    @keyframes stLivePulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(239,68,68,.6)}50%{opacity:.6;box-shadow:0 0 0 6px rgba(239,68,68,0)}}
+    .st-live-h{margin-top:4px;font-size:20px;font-weight:900;color:#fff;letter-spacing:-.01em}
+    .st-live-s{margin-top:3px;font-size:13.5px;line-height:1.5}
+    .st-live-r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+    .st-live-when{font-size:12px;font-weight:700;color:#d4d4d8;white-space:nowrap}
+    .st-live-btn{padding:10px 16px;border-radius:12px;background:#ef4444;color:#fff;font-weight:800;font-size:13.5px;white-space:nowrap}
+    .st-live:hover .st-live-btn{background:#f87171}
+    .st-live-cap{margin:-12px 0 22px;font-size:11px;color:#71717a;text-align:left}
+    @media (max-width:720px){.st-live{flex-wrap:wrap}.st-live-ic{width:44px;height:44px}.st-live-tx{flex-basis:calc(100% - 62px)}.st-live-r{width:100%;align-items:stretch}.st-live-when{text-align:center}.st-live-btn{text-align:center}.st-live-k{align-items:flex-start}.st-live-dot{margin-top:3px;flex:none}}
+  </style>
 </head>
 
 <body class="text-white bg-black min-h-screen flex flex-col md:flex-row overflow-x-hidden antialiased">
@@ -52,6 +72,20 @@
       </section>
       <section class="st-grid-sec">
         <div class="fx-wrap">
+          <!-- Free YouTube live band: Tue/Thu. Status line updates from Central time below. -->
+          <a href="https://www.youtube.com/@FSD-XTrading/live" target="_blank" rel="noopener noreferrer" class="st-live" id="st-live">
+            <span class="st-live-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="st-live-tx">
+              <span class="st-live-k"><span class="st-live-dot"></span><span id="st-live-k">Free live stream &middot; Tuesdays &amp; Thursdays</span></span>
+              <span class="st-live-h" style="display:block">Catch us live on YouTube. Free to watch.</span>
+              <span class="st-live-s" style="display:block">On from 8:00 AM CT, trading the 8:30 open until about 10:00. Straight trading, no delay. Bring your questions to the chat.</span>
+            </span>
+            <span class="st-live-r">
+              <span class="st-live-when" id="st-live-when">Next stream: Tue &middot; 8:00 AM CT</span>
+              <span class="st-live-btn">Watch on YouTube &rarr;</span>
+            </span>
+          </a>
+          <p class="st-live-cap">Educational only. Trades shown live are hypothetical and shouldn&rsquo;t be expected to be replicated in a live account. Members get the room every weekday on Discord. <a href="schedule.html" style="color:#a1a1aa;text-decoration:underline">Full schedule</a></p>
           <div class="st-grid">
             <a href="knightfall-nt8.html" class="st-card flag" data-plat="nt">
               <div class="st-img"><img src="og-kf-panel.png" alt="" loading="lazy" decoding="async" style="object-position:78% 0"><span class="st-flag">Flagship</span></div>
@@ -233,6 +267,27 @@
       if (c && c.d) tag(c.d);
       else fetch('https://nexus-validator.dfuentes4211.workers.dev/api/ticker').then(function (r) { return r.ok ? r.json() : null; }).then(tag).catch(function () {});
     })();
+  </script>
+  <script>
+  /* Tue/Thu YouTube band: "on now" during 8:00–10:00 CT, otherwise the next stream. Schedule can vary. */
+  (function(){
+    var el=document.getElementById('st-live'); if(!el) return;
+    try{
+      var p={}; new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'})
+        .formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
+      var days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], d=days.indexOf(p.weekday), m=(+p.hour)*60+(+p.minute);
+      var isDay=function(x){return x===2||x===4;};
+      if(isDay(d)&&m>=480&&m<600){
+        el.classList.add('on');
+        document.getElementById('st-live-k').textContent='Live now \u00b7 free on YouTube';
+        document.getElementById('st-live-when').textContent='On air until ~10:00 AM CT';
+        return;
+      }
+      var add=(isDay(d)&&m<480)?0:1; while(!isDay((d+add)%7)) add++;
+      var label=add===0?'Today':add===1?'Tomorrow':days[(d+add)%7];
+      document.getElementById('st-live-when').textContent='Next stream: '+label+' \u00b7 8:00 AM CT';
+    }catch(e){}
+  })();
   </script>
 </body>
 </html>
