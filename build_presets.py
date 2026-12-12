@@ -150,10 +150,16 @@ def main():
     .pz-pills{display:flex;flex-wrap:wrap;gap:6px}
     .pz-pill{font-size:11px;font-weight:800;color:#e4e4e7;border:1px solid var(--kline);border-radius:999px;padding:3px 9px}
     .pz-pill.o{color:var(--ka);border-color:rgba(255,107,31,.4)}
-    .pz-st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border-top:1px solid var(--kline);padding-top:12px;margin-top:auto}
+    .pz-st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border-top:1px solid var(--kline);padding-top:12px}
     .pz-st div{font-size:10px;color:var(--kl);text-transform:uppercase;letter-spacing:.08em;font-weight:800}
     .pz-st b{display:block;color:#fff;font-size:15px;letter-spacing:0;text-transform:none;margin-top:3px}
     .pz-go{font-size:13px;font-weight:800;color:var(--ka)}
+    .pz-spark{position:relative;margin:auto -4px 0;height:92px;padding-bottom:16px}
+    .pz-spark svg{width:100%;height:100%;display:block;overflow:visible}
+    .pz-spark .yr{position:absolute;bottom:-2px;font-size:10px;font-weight:700;color:var(--kl)}
+    .pz-spark .net{position:absolute;top:0;right:4px;font-size:12px;font-weight:800;color:var(--kp)}
+    .pz-meta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--km);margin-top:-2px}
+    .pz-card:hover .pz-line{stroke-width:2.4}
     .pz-ways{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:22px}
     .pz-way{padding:18px}
     .pz-way b{display:block;color:#fff;font-size:15px;margin-bottom:6px}
@@ -207,7 +213,9 @@ def main():
         if p['cutoff'] != '1:00 PM': o.append(pills[3])
         if p['close'] != 60: o.append(pills[4])
         card = {'id': p['id'], 'name': p['name'], 'file': p['file'], 'job': p['job'], 'feat': bool(p.get('feat')), 'pills': pills, 'o': o,
-                'n': s['n'], 'net': s['net'], 'pf': s['pf'], 'dd': s['dd'], 'win': s['win'], 'first': s['first'], 'last': s['last']}
+                'n': s['n'], 'net': s['net'], 'pf': s['pf'], 'dd': s['dd'], 'win': s['win'], 'first': s['first'], 'last': s['last'],
+                'green': s['green'], 'fullmonths': s['fullmonths'], 'y0': s['start'][:4], 'y1': s['end'][:4],
+                'spark': [v for v in __import__('itertools').accumulate(e['net'] for e in s['months'])]}
         cards.append(card)
 
         # ---- preset page ----
@@ -337,12 +345,32 @@ def main():
   (function () {
     var P = window.FSDX_PRESETS; if (!P) return;
     var usd = function (v) { return (v < 0 ? '−$' : '$') + Math.abs(Math.round(v)).toLocaleString(); };
+    var gid = 0;
+    function spark(p) {
+      var v = [0].concat(p.spark), W = 300, H = 74, lo = Math.min.apply(null, v), hi = Math.max.apply(null, v);
+      var x = function (i) { return (i / (v.length - 1) * W).toFixed(1); };
+      var y = function (val) { return (4 + (hi - val) / ((hi - lo) || 1) * (H - 8)).toFixed(1); };
+      var pts = v.map(function (val, i) { return x(i) + ',' + y(val); }).join(' ');
+      var c = p.feat ? '#FF6B1F' : '#34D399', id = 'pzg' + (gid++);
+      // running peak = shows drawdowns as the gap under the high-water line
+      var pk = -1e12, peak = v.map(function (val, i) { pk = Math.max(pk, val); return x(i) + ',' + y(pk); }).join(' ');
+      return '<div class="pz-spark"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">'
+        + '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c + '" stop-opacity=".35"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></linearGradient></defs>'
+        + '<line x1="0" x2="' + W + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 3"/>'
+        + '<polygon fill="url(#' + id + ')" points="0,' + y(0) + ' ' + pts + ' ' + W + ',' + y(0) + '"/>'
+        + '<polyline fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1" points="' + peak + '"/>'
+        + '<polyline class="pz-line" fill="none" stroke="' + c + '" stroke-width="1.8" stroke-linejoin="round" points="' + pts + '"/>'
+        + '<circle cx="' + W + '" cy="' + y(v[v.length - 1]) + '" r="3" fill="' + c + '"/></svg>'
+        + '<span class="yr" style="left:4px">' + p.y0 + '</span><span class="yr" style="right:4px">' + p.y1 + '</span></div>';
+    }
     document.getElementById('pz-grid').innerHTML = P.presets.map(function (p) {
       return '<a class="kfr-card pz-card' + (p.feat ? ' feat' : '') + '" href="preset-' + p.id + '.html">'
         + '<div class="pz-tag">' + P.market + (p.feat ? ' · <span style="color:#FF6B1F">most used</span>' : '') + '</div>'
         + '<div class="pz-name">' + p.name.replace('&', '&amp;') + '</div>'
         + '<div class="pz-job">' + p.job + '</div>'
         + '<div class="pz-pills">' + p.pills.map(function (x) { return '<span class="pz-pill' + (p.o.indexOf(x) >= 0 ? ' o' : '') + '">' + x + '</span>'; }).join('') + '</div>'
+        + spark(p)
+        + '<div class="pz-meta"><span>' + p.green + ' of ' + p.fullmonths + ' months green</span><span>' + p.n.toLocaleString() + ' trades</span></div>'
         + '<div class="pz-st"><div>Net<b>' + usd(p.net) + '</b></div><div>PF<b>' + p.pf.toFixed(2) + '</b></div><div>Max DD<b>' + usd(p.dd) + '</b></div><div>Win<b>' + Math.round(p.win) + '%</b></div></div>'
         + '<div class="pz-go">See the full backtest &rarr;</div></a>';
     }).join('');
