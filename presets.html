@@ -92,7 +92,7 @@
         <h1 class="text-3xl md:text-5xl font-black tracking-tight">Presets</h1>
         <p class="mt-4 vs-p max-w-2xl">A preset is a full set of Knightfall settings built for one job: account size, pace, and how much drawdown you can handle. Download one, load it in the Knightfall window, and you're set. Every setting stays editable, and you can save your own.</p>
         <div class="mt-5 flex flex-wrap gap-3 items-center">
-          <a class="ps-all" href="presets/Knightfall-presets-v1.4.19.zip" download>Download all presets (.zip)</a>
+          <a class="ps-all" href="Knightfall-presets-v1.4.19.zip" download>Download all presets (.zip)</a>
           <a class="vs-p" href="results.html">See every preset's backtest &rarr;</a>
         </div>
       </div>
@@ -196,7 +196,7 @@
           + '<div class="ps-job">' + p.job + '</div>'
           + '<div class="ps-pills">' + p.pills.map(function (x) { return '<span class="ps-pill' + (o.indexOf(x) >= 0 ? ' o' : '') + '">' + x + '</span>'; }).join('') + '</div>'
           + '<div class="ps-stats"><div>Net<b>' + p.net + '</b></div><div>PF<b>' + p.pf + '</b></div><div>Max DD<b>' + p.dd + '</b></div><div>Win<b>' + p.win + '</b></div></div>'
-          + '<div class="ps-btns"><a class="ps-dl" href="presets/' + encodeURIComponent(p.file) + '" download="' + p.file + '">Download</a>'
+          + '<div class="ps-btns"><a class="ps-dl" href="kf-' + p.id + '.kfpreset" download="' + p.file + '">Download</a>'
           + '<a class="ps-more" href="preset-' + p.id + '.html">Backtest</a></div>'
           + '</div>';
       });

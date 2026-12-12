@@ -12,7 +12,7 @@ results.html is a hub of Knightfall presets. Each preset has its own page (prese
    (cards on results.html and the members presets.html page).
 4. Update `updated` in presets.json first. Refresh monthly.
 
-New preset = a new .kfpreset in `presets/`, an entry in presets.json (with its walk-forward numbers) and an entry in
+New preset = a new .kfpreset in `presets/` (master copy) plus a copy at the site root named `kf-<id>.kfpreset` (that's the file the Presets page downloads; the browser saves it under the real name), an entry in presets.json (with its walk-forward numbers) and an entry in
 the PRESETS list in presets.html. `presets-src/results-original.html` is the old single-setup page; the builder takes its
 styles, nav, footer and month/year/curve renderer from it. Don't delete it.
 
