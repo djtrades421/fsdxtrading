@@ -444,6 +444,7 @@
          <span class="meta"><span>Tracking since<b>${fmtDate(v.since)}</b></span>
            <span>Data through<b>${m.last_trade_date ? fmtDate(m.last_trade_date) : '—'}</b></span>
            <span>Instrument<b>${_e(m.instrument || 'MNQ')}</b></span></span>
+         ${v.preset ? `<span class="hist" style="color:#e4e4e7;font-size:13px">Tracks one preset: <b style="color:#fff">${_e(v.preset.name)}</b> &middot; ${_e(v.preset.engine)} &middot; $${_e(v.preset.risk)} risk &middot; $${_e(v.preset.dll)} daily loss limit. Other presets take mostly the same trades at different sizes, so their results differ. <a href="results.html" style="color:#FF6B1F;font-weight:700">See every preset&rsquo;s backtest &rarr;</a></span>` : ''}
          ${v.history ? `<span class="hist">${_e(v.history)}</span>` : ''}`;
 
       // Exit rules for this variant

@@ -28,15 +28,19 @@ window.TR_VARIANTS = {
     {
       id: 'v2',
       label: 'Variant 2',
-      tag: 'Runner · Current',
-      desc: 'Holds past TP1 for TP2, trailing the stop near TP1. What we run, and the variant the results page backtests.',
+      tag: 'All-Around · Current',
+      desc: 'Holds past TP1 for TP2, trailing the stop near TP1. What we run.',
+      // preset: the one preset this record follows (v1.4.19 presets). Shown under the banner with a link to every preset.
+      preset: { name: 'All-Around', engine: 'V2 Runner', risk: '400', dll: '700' },
       since: '2026-10-09',
       files: { '400': 'track-record-v2.json', '250': 'track-record-v2-250.json' },
       versions: [
         { label: 'MK2', start: '2026-10-09', note: 'Runner variant goes live.', build: 'v1.4.6' },
         { label: 'MK2', start: '2026-11-06', note: 'Take-profit fix. Trades through Nov 5 ran v1.4.6.', build: 'v1.4.7' },
         { label: 'MK2', start: '2026-12-03', note: 'Flag Sizing on from $250 risk.', build: 'v1.4.16' },
-        { label: 'MK2', start: '2026-12-07', updated: '2026-12-06', note: 'Current build. Trail arms at 97% of TP1 (was 100%). Trades through Dec 4 ran earlier MK2 builds.', build: 'v1.4.17' }
+        { label: 'MK2', start: '2026-12-07', updated: '2026-12-06', note: 'Trail arms at 97% of TP1 (was 100%). Trades through Dec 4 ran earlier MK2 builds.', build: 'v1.4.17' },
+        // v1.4.19: set "updated" to the release day and "start" to the first trading day on it.
+        { label: 'MK2', start: '2026-12-14', updated: '2026-12-13', note: 'Current build. Presets. Same V2 Runner engine and settings as v1.4.17. Trades through Dec 11 ran v1.4.17.', build: 'v1.4.19' }
       ],
       history: 'Knightfall is updated over time. Each trade is recorded on the version running that day, so older trades may not match a backtest of the current version.',
       runner: true,
