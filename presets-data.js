@@ -18,13 +18,13 @@ window.FSDX_PRESETS = {
     "close ≤60"
    ],
    "o": [],
-   "n": 1177,
-   "net": 84076,
-   "pf": 1.61,
-   "dd": -2163,
-   "win": 60.1,
+   "n": 1181,
+   "net": 83555,
+   "pf": 1.6,
+   "dd": -2251,
+   "win": 59.9,
    "first": "Jun 26, 2019",
-   "last": "Dec 2, 2026"
+   "last": "Dec 10, 2026"
   },
   {
    "id": "slow-and-grow",
