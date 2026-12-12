@@ -160,7 +160,7 @@
       "name": "Can Knightfall move my stop to breakeven or trail it?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, as of September 2026. A Trailing Stop group in the settings gives you four modes: Off, Breakeven Only, Trail Only, or Breakeven then Trail. Triggers can be set in points or as a percentage of that trade's own TP1, and breakeven can sit at your fill, slightly into profit, or slightly below it. It's built into the same script and works alongside every Partials Mode — your targets and contract split are never changed, only the stop moves, and only in your favour. Variant 2 (Runner), the default, uses it out of the box: Trail Only, engaging at TP1 and riding 60 points behind the best price. Variant 1 (Stock) keeps it Off. In Custom you can set it yourself. It's a trade-off rather than a free upgrade: a tight trail exits closer to the high but gets stopped out by normal pullbacks. Test it in replay before you trade it."
+        "text": "Yes, as of September 2026. A Trailing Stop group in the settings gives you four modes: Off, Breakeven Only, Trail Only, or Breakeven then Trail. Triggers can be set in points or as a percentage of that trade's own TP1, and breakeven can sit at your fill, slightly into profit, or slightly below it. It's built into the same script and works alongside every Partials Mode — your targets and contract split are never changed, only the stop moves, and only in your favour. Variant 2 (Runner), the default, uses it out of the box: Trail Only, starting at 97% of the way to TP1 and riding 60 points behind the best price. Variant 1 (Stock) keeps it Off. In Custom you can set it yourself. It's a trade-off rather than a free upgrade: a tight trail exits closer to the high but gets stopped out by normal pullbacks. Test it in replay before you trade it."
       }
     },
     {
@@ -200,7 +200,7 @@
       "name": "What settings should I use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We run V2 Runner with a daily loss limit of about 1.5–2× risk per trade, and Flag Sizing on (V2 turns it on from $250 risk up). The setup we run is $400 risk with Flag Sizing on and a $700 limit, sized with a 50K account in mind. Risk per trade is your call: size it to your own account's drawdown limit. The results page shows the drawdown at $400."
+        "text": "On NinjaTrader 8, start with a preset (v1.4.19+). There are 7 ready-made presets, each built for a job: account size, risk and how many trades a day. We run All-Around: V2 Runner, $400 risk, $700 daily loss limit, sized with a 50K account in mind. It's the one the live track record follows. Pick the preset whose backtest drawdown fits your account's limit, or build your own. Every preset has its own backtest on the results page. On TradingView, set the variant and risk yourself: we run V2 Runner at $400 risk with a $700 daily loss limit."
       }
     },
     {
@@ -208,7 +208,7 @@
       "name": "Can I take a trade the system skipped?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, on NinjaTrader 8, from v1.4.13. When the system passes on a graded breakout, TAKE on the KF Panel enters it with the system’s own stop and targets after you confirm. The panel also moves the stop to breakeven, controls the trailing stop, unlocks or half-sizes the next breakout, places manual market orders and flattens. The system’s own rules don’t change, and an override is your decision. TradingView can’t do clickable panels."
+        "text": "Yes, on NinjaTrader 8, from v1.4.13. When the system passes on a graded breakout, TAKE on the KF Panel enters it with the system’s own stop and targets after you confirm. The panel also moves the stop to breakeven, controls the trailing stop, unlocks or half-sizes the next breakout, places manual market orders and flattens. From v1.4.19, ARM takes the next breakout close on either side, at any grade, as long as you're flat and inside the entry window. The system’s own rules don’t change, and an override is your decision. TradingView can’t do clickable panels."
       }
     },
     {
@@ -801,7 +801,7 @@
                 <div class="px-5 pb-5 text-zinc-400 text-xs leading-relaxed border-t border-white/5 pt-4 space-y-2">
                   <p>Yes, as of September 2026. A <span class="text-white font-semibold">Trailing Stop</span> group in the settings gives you four modes: Off, Breakeven Only, Trail Only, or Breakeven then Trail. Triggers can be set in points or as a percentage of that trade's own TP1, and breakeven can sit at your fill, slightly into profit, or slightly below it.</p>
                   <p>It's built into the same script — nothing extra to install — and it works alongside every Partials Mode. Your targets and contract split are never changed; only the stop moves, and only in your favour.</p>
-                  <p><span class="text-white font-semibold">Variant 2 (Runner), the default, uses it out of the box:</span> Trail Only, engaging at TP1 and riding 60 points behind the best price. Variant 1 (Stock) keeps it Off. In Custom you can set it yourself. It's a trade-off rather than a free upgrade: a tight trail exits closer to the high but gets stopped out by normal pullbacks. Test it in replay before you trade it. Full walkthrough is in the <a href="course.html#ch-trailing-stop" class="text-green-400 hover:underline font-semibold">course</a>.</p>
+                  <p><span class="text-white font-semibold">Variant 2 (Runner), the default, uses it out of the box:</span> Trail Only, starting at 97% of the way to TP1 and riding 60 points behind the best price. Variant 1 (Stock) keeps it Off. In Custom you can set it yourself. It's a trade-off rather than a free upgrade: a tight trail exits closer to the high but gets stopped out by normal pullbacks. Test it in replay before you trade it. Full walkthrough is in the <a href="course.html#ch-trailing-stop" class="text-green-400 hover:underline font-semibold">course</a>.</p>
                 </div>
               </div>
             </div>
@@ -832,7 +832,7 @@
                 <span class="faq-icon text-zinc-400 text-xl font-light shrink-0">+</span>
               </button>
               <div class="faq-answer">
-                <p class="px-5 pb-5 text-zinc-400 text-xs leading-relaxed border-t border-white/5 pt-4">We run V2 Runner with a daily loss limit of about 1.5–2× risk per trade, and Flag Sizing on (V2 turns it on from $250 risk up). The setup we run is $400 risk with Flag Sizing on and a $700 limit, sized with a 50K account in mind. Risk per trade is your call: size it to your own account's drawdown limit. The <a href="results.html" class="text-green-400 hover:underline">results page</a> shows the drawdown at $400.</p>
+                <p class="px-5 pb-5 text-zinc-400 text-xs leading-relaxed border-t border-white/5 pt-4">On NinjaTrader 8, start with a <a href="presets.html" class="text-green-400 hover:underline">preset</a> (v1.4.19+). There are 7 ready-made presets, each built for a job: account size, risk and how many trades a day. We run <span class="text-white font-semibold">All-Around</span>: V2 Runner, $400 risk, $700 daily loss limit, sized with a 50K account in mind. It&rsquo;s the one the <a href="track-record.html" class="text-green-400 hover:underline">live track record</a> follows. Pick the preset whose backtest drawdown fits your account&rsquo;s limit, or build your own. Every preset has its own backtest on the <a href="results.html" class="text-green-400 hover:underline">results page</a>. On TradingView, set the variant and risk yourself: we run V2 Runner at $400 risk with a $700 daily loss limit.</p>
               </div>
             </div>
 
@@ -842,7 +842,7 @@
                 <span class="faq-icon text-zinc-400 text-xl font-light shrink-0">+</span>
               </button>
               <div class="faq-answer">
-                <p class="px-5 pb-5 text-zinc-400 text-xs leading-relaxed border-t border-white/5 pt-4">Yes, on NinjaTrader 8, from <a href="releases.html" class="text-green-400 hover:underline">v1.4.13</a>. When the system passes on a graded breakout, TAKE on the <a href="ninjatrader.html#kf-panel" class="text-green-400 hover:underline">KF Panel</a> enters it with the system&rsquo;s own stop and targets after you confirm. The panel also moves the stop to breakeven, controls the trailing stop, unlocks or half-sizes the next breakout, places manual market orders and flattens. The system&rsquo;s own rules don&rsquo;t change, and an override is your decision. TradingView can&rsquo;t do clickable panels.</p>
+                <p class="px-5 pb-5 text-zinc-400 text-xs leading-relaxed border-t border-white/5 pt-4">Yes, on NinjaTrader 8, from <a href="releases.html" class="text-green-400 hover:underline">v1.4.13</a>. When the system passes on a graded breakout, TAKE on the <a href="ninjatrader.html#kf-panel" class="text-green-400 hover:underline">KF Panel</a> enters it with the system&rsquo;s own stop and targets after you confirm. The panel also moves the stop to breakeven, controls the trailing stop, unlocks or half-sizes the next breakout, places manual market orders and flattens. From v1.4.19, <span class="text-white font-semibold">ARM</span> takes the next breakout close on either side, at any grade, as long as you&rsquo;re flat and inside the entry window. The system&rsquo;s own rules don&rsquo;t change, and an override is your decision. TradingView can&rsquo;t do clickable panels.</p>
               </div>
             </div>
 
